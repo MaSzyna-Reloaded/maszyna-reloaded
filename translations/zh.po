@@ -1283,6 +1283,9 @@ msgstr "阴影模式"
 msgid "Shadow texture quality"
 msgstr "阴影纹理质量"
 
+msgid "Lights' shadow texture quality"
+msgstr "灯光阴影纹理质量"
+
 msgid "Texture quality"
 msgstr "纹理质量"
 
@@ -1651,6 +1654,24 @@ msgstr "泛光强度"
 
 msgid "Gamma"
 msgstr "伽马"
+
+msgid "Graphics quality"
+msgstr "画质"
+
+msgid "Mid"
+msgstr "中"
+
+msgid "Filmic"
+msgstr "电影级"
+
+msgid "Custom"
+msgstr "自定义"
+
+msgid "Film grain"
+msgstr "胶片颗粒"
+
+msgid "Film grain intensity"
+msgstr "胶片颗粒强度"
 
 msgid "Vertical sync"
 msgstr "垂直同步"

@@ -1283,6 +1283,9 @@ msgstr "Režim stínů"
 msgid "Shadow texture quality"
 msgstr "Kvalita textury stínů"
 
+msgid "Lights' shadow texture quality"
+msgstr "Kvalita textury stínů světel"
+
 msgid "Texture quality"
 msgstr "Kvalita textur"
 
@@ -1651,6 +1654,24 @@ msgstr "Intenzita rozptylu světla (bloom)"
 
 msgid "Gamma"
 msgstr "Gama"
+
+msgid "Graphics quality"
+msgstr "Kvalita grafiky"
+
+msgid "Mid"
+msgstr "Střední"
+
+msgid "Filmic"
+msgstr "Filmová"
+
+msgid "Custom"
+msgstr "Vlastní"
+
+msgid "Film grain"
+msgstr "Filmové zrno"
+
+msgid "Film grain intensity"
+msgstr "Intenzita filmového zrna"
 
 msgid "Vertical sync"
 msgstr "Vertikální synchronizace"

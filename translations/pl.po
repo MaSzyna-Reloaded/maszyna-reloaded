@@ -1298,6 +1298,9 @@ msgstr "Tryb cieni"
 msgid "Shadow texture quality"
 msgstr "Jakość tekstury cieni"
 
+msgid "Lights' shadow texture quality"
+msgstr "Jakość tekstury cieni świateł"
+
 msgid "Texture quality"
 msgstr "Jakość tekstur"
 
@@ -1666,6 +1669,24 @@ msgstr "Intensywność rozbłysku (bloom)"
 
 msgid "Gamma"
 msgstr "Gamma"
+
+msgid "Graphics quality"
+msgstr "Jakość grafiki"
+
+msgid "Mid"
+msgstr "Średnia"
+
+msgid "Filmic"
+msgstr "Filmowa"
+
+msgid "Custom"
+msgstr "Własna"
+
+msgid "Film grain"
+msgstr "Ziarno filmowe"
+
+msgid "Film grain intensity"
+msgstr "Intensywność ziarna filmowego"
 
 msgid "Vertical sync"
 msgstr "Synchronizacja pionowa"

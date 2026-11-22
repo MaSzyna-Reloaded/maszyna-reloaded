@@ -1298,6 +1298,9 @@ msgstr ""
 msgid "Shadow texture quality"
 msgstr ""
 
+msgid "Lights' shadow texture quality"
+msgstr ""
+
 msgid "Texture quality"
 msgstr ""
 
@@ -1665,6 +1668,24 @@ msgid "Bloom intensity"
 msgstr ""
 
 msgid "Gamma"
+msgstr ""
+
+msgid "Graphics quality"
+msgstr ""
+
+msgid "Mid"
+msgstr ""
+
+msgid "Filmic"
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "Film grain"
+msgstr ""
+
+msgid "Film grain intensity"
 msgstr ""
 
 msgid "Vertical sync"

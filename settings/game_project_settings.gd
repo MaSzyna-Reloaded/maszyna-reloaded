@@ -3,15 +3,22 @@ extends Node
 ## The game's own project settings, each with its owner's default value, registered as the game
 ## starts - after the libraries' (ReloadedPlugins) and the plugins' servers, before the main scene
 ## reads them: the wind's turbulence the sky gives gnd-weather, and the sunshafts of gnd-skydome and
-## the rain look of gnd-weather, which those plugins register in the editor only. A value
-## project.godot gives one is kept, and the settings screen offers the project's own value as the
-## default (SettingRow.get_default_value()).
+## the rain look of gnd-weather, which those plugins register in the editor only; and the player's
+## scenery loading cache, which switches the caches of the game's data kept on disk (caches_switch()).
+## A value project.godot gives one is kept, and the settings screen offers the project's own value as
+## the default (SettingRow.get_default_value()).
 
 ## The world scene, whose Skydome node has the game's look of the sky
 const GAME: GDScript = preload("res://game.gd")
+## The player's scenery loading cache (settings.json)
+const CACHE_ENABLED_SETTING: String = "reloaded/cache/enabled"
+const CACHE_ENABLED_DEFAULT: bool = true
 
 
 func _ready() -> void:
+    ReloadedProjectSetting.add(CACHE_ENABLED_SETTING, CACHE_ENABLED_DEFAULT, TYPE_BOOL)
+    caches_switch()
+    ProjectSettings.settings_changed.connect(caches_switch)
     ReloadedProjectSetting.add(
         GndSkydomeMaszynaEnvironment.WIND_TURBULENCE_SETTING, GndSkydomeMaszynaEnvironment.WIND_TURBULENCE_DEFAULT,
         TYPE_FLOAT, PROPERTY_HINT_RANGE, "0.0,4.0,0.01,or_greater"
@@ -30,6 +37,16 @@ func _ready() -> void:
     for property: StringName in WeatherSettings.PROPERTIES:
         _add_plugin_setting(WeatherSettings.PREFIX + property, weather.get(property))
     weather.free()
+
+
+## The caches of the vehicles' FIZ and MMD files, of the models and of the sceneries switched on or
+## off together, as the player's scenery loading cache is
+func caches_switch() -> void:
+    var enabled: bool = ProjectSettings.get_setting(CACHE_ENABLED_SETTING)
+    MaszynaFizManager.cache_enabled = enabled
+    MaszynaVehicleMmdManager.cache_enabled = enabled
+    MaszynaE3DModelManager.cache_enabled = enabled
+    MaszynaSceneryProvider.set_cache_enabled(enabled)
 
 
 static func _add_plugin_setting(name: String, default_value: Variant) -> void:

@@ -9,6 +9,8 @@ extends GutHookScript
 func run() -> void:
     # no ResourceCache read or written: a test builds everything from its fixtures, never from what
     # a previous run compiled (a stale scenery cache read as a regression, FINDINGS.md 2026-10-12)
-    ProjectSettings.set_setting("reloaded/cache/enabled", false)
+    ProjectSettings.set_setting(GameProjectSettings.CACHE_ENABLED_SETTING, false)
+    GameProjectSettings.caches_switch()
+    MaszynaVehicleProfileManager.cache_enabled = false
     SimulationServer.simulation_unpause()
     SimulationServer.simulation_reset_speed()

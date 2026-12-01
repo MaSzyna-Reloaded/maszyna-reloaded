@@ -141,6 +141,42 @@ func _on_vehicle_cabin_built(vehicle_rid: RID, cabin: Cabin3D) -> void:
     cabin.add_child(rain_exclusion)
 
 
+func _process(delta: float) -> void:
+    super(delta)
+    if Engine.is_editor_hint():
+        return
+    _update_shadow_cascade_anchor()
+
+
+## The cab camera is rigidly mounted to the vehicle it rides in (player.gd places it from the same
+## VehicleServer.vehicle_get_transform() read here), and the follow/tail camera stays close to its
+## own target the same way (player.gd's own catch-up, bounded by _follow_jump_distance): anchoring
+## the sun's shadow cascades to that vehicle's own position removes the travel term 0009's
+## hysteresis margin could only buy time against, for as long as either camera is on
+## (godot-patches/0010-local-directional-shadow-cascade-anchor.patch) - the free view keeps reading
+## the plain camera frustum centroid, as every view did before 0010 existed.
+## camera_get_target() is PlayerCameraServer's FOLLOW target only - it is never set on entering
+## CABIN mode (PlayerCameraServer.cpp's camera_set_mode(), _on_player_vehicle_entered()), so the
+## driven vehicle is read from PlayerServer.player_get_vehicle() there instead.
+func _update_shadow_cascade_anchor() -> void:
+    # The headless run GUT tests under never makes sun_light a light instance (the dummy
+    # renderer's own light storage never owns it), and set_shadow_cascade_anchor() then fails the
+    # engine's base_type check every frame - never seen outside headless, where the shadow this
+    # anchors does not draw either.
+    if DisplayServer.get_name() == "headless":
+        return
+    var mode := PlayerCameraServer.camera_get_mode()
+    var vehicle: RID = RID()
+    if mode == PlayerCameraServer.CAMERA_MODE_CABIN:
+        vehicle = PlayerServer.player_get_vehicle()
+    elif mode == PlayerCameraServer.CAMERA_MODE_FOLLOW:
+        vehicle = PlayerCameraServer.camera_get_target()
+    if vehicle.is_valid():
+        set_shadow_cascade_anchor(sun_light, VehicleServer.vehicle_get_transform(vehicle).origin, true)
+    else:
+        set_shadow_cascade_anchor(sun_light, Vector3.ZERO, false)
+
+
 func pause_weather() -> void:
     weather.process_mode = Node.PROCESS_MODE_DISABLED
 

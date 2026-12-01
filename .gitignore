@@ -25,3 +25,4 @@ __pycache__/
 .comments/
 /addons/terrain_3d
 /addons/gnd_sfx
+.direnv/

@@ -159,6 +159,12 @@ func _process(delta: float) -> void:
 ## CABIN mode (PlayerCameraServer.cpp's camera_set_mode(), _on_player_vehicle_entered()), so the
 ## driven vehicle is read from PlayerServer.player_get_vehicle() there instead.
 func _update_shadow_cascade_anchor() -> void:
+    # The headless run GUT tests under never makes sun_light a light instance (the dummy
+    # renderer's own light storage never owns it), and set_shadow_cascade_anchor() then fails the
+    # engine's base_type check every frame - never seen outside headless, where the shadow this
+    # anchors does not draw either.
+    if DisplayServer.get_name() == "headless":
+        return
     var mode := PlayerCameraServer.camera_get_mode()
     var vehicle: RID = RID()
     if mode == PlayerCameraServer.CAMERA_MODE_CABIN:

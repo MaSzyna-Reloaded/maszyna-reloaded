@@ -644,6 +644,15 @@ msgstr ""
 msgid "External View Cycle"
 msgstr ""
 
+msgid "Camera Zoom In"
+msgstr ""
+
+msgid "Camera Zoom Out"
+msgstr ""
+
+msgid "Camera Zoom Hold"
+msgstr ""
+
 msgid "Hud Toggle"
 msgstr ""
 
@@ -2262,6 +2271,9 @@ msgid "Interface keys"
 msgstr ""
 
 msgid "Press a key"
+msgstr ""
+
+msgid "Press a mouse button"
 msgstr ""
 
 msgid "Press a pad button"

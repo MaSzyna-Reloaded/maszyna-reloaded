@@ -644,6 +644,15 @@ msgstr "Vezetőállás mód"
 msgid "External View Cycle"
 msgstr "Külső nézet"
 
+msgid "Camera Zoom In"
+msgstr "Kamera: közelítés"
+
+msgid "Camera Zoom Out"
+msgstr "Kamera: távolítás"
+
+msgid "Camera Zoom Hold"
+msgstr "Kamera: nagyítás (nyomva tartva)"
+
 msgid "Hud Toggle"
 msgstr "HUD"
 
@@ -2221,6 +2230,9 @@ msgstr "Felület billentyűi"
 
 msgid "Press a key"
 msgstr "Nyomj meg egy billentyűt"
+
+msgid "Press a mouse button"
+msgstr "Nyomj meg egy egérgombot"
 
 msgid "Press a pad button"
 msgstr "Nyomj meg egy gombot a kontrolleren"

@@ -644,6 +644,15 @@ msgstr "Režim kabiny"
 msgid "External View Cycle"
 msgstr "Vnější pohled"
 
+msgid "Camera Zoom In"
+msgstr "Kamera: přiblížit"
+
+msgid "Camera Zoom Out"
+msgstr "Kamera: oddálit"
+
+msgid "Camera Zoom Hold"
+msgstr "Kamera: přiblížení (držet)"
+
 msgid "Hud Toggle"
 msgstr "HUD"
 
@@ -2221,6 +2230,9 @@ msgstr "Klávesy rozhraní"
 
 msgid "Press a key"
 msgstr "Stiskněte klávesu"
+
+msgid "Press a mouse button"
+msgstr "Stiskněte tlačítko myši"
 
 msgid "Press a pad button"
 msgstr "Stiskněte tlačítko ovladače"

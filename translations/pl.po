@@ -644,6 +644,15 @@ msgstr "Tryb kabiny"
 msgid "External View Cycle"
 msgstr "Widok zewnętrzny"
 
+msgid "Camera Zoom In"
+msgstr "Kamera: przybliż"
+
+msgid "Camera Zoom Out"
+msgstr "Kamera: oddal"
+
+msgid "Camera Zoom Hold"
+msgstr "Kamera: przybliżenie (przytrzymaj)"
+
 msgid "Hud Toggle"
 msgstr "HUD"
 
@@ -2263,6 +2272,9 @@ msgstr "Klawisze interfejsu"
 
 msgid "Press a key"
 msgstr "Naciśnij klawisz"
+
+msgid "Press a mouse button"
+msgstr "Naciśnij przycisk myszy"
 
 msgid "Press a pad button"
 msgstr "Naciśnij przycisk pada"

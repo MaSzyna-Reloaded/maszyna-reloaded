@@ -644,6 +644,15 @@ msgstr "司机室模式"
 msgid "External View Cycle"
 msgstr "外部视角"
 
+msgid "Camera Zoom In"
+msgstr "镜头：拉近"
+
+msgid "Camera Zoom Out"
+msgstr "镜头：拉远"
+
+msgid "Camera Zoom Hold"
+msgstr "镜头：按住放大"
+
 msgid "Hud Toggle"
 msgstr "HUD"
 
@@ -2221,6 +2230,9 @@ msgstr "界面按键"
 
 msgid "Press a key"
 msgstr "请按一个键"
+
+msgid "Press a mouse button"
+msgstr "请按鼠标按钮"
 
 msgid "Press a pad button"
 msgstr "请按手柄按钮"

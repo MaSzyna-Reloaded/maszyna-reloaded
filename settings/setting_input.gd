@@ -1,13 +1,16 @@
 class_name SettingInput
 extends SettingRow
 
-## The bindings of one input action (InputBindings) on two buttons, the keyboard's and the pad's:
-## its keys by their names on the first, its pad's button or axis drawn as on the pad last used
-## (PadIcon) on the second, each named under the mouse. A click on one waits for the next input of
-## its kind - a key on the keyboard's, a pad button or axis on the pad's (a stick pushed, a trigger
-## pulled) - which takes the place of the action's binding of that kind; the other stays. Enter -
-## or the pad's button of menu_activate - waits on the button of the device in use
-## (InputBindings.get_device()). The trash button beside each takes its binding away.
+## The bindings of one input action (InputBindings) on two or three buttons - the keyboard's and
+## the pad's always, the mouse's only for an action whose default events take one of its buttons
+## or its wheel: its keys by their names on the first, a mouse button or the wheel by its name on
+## the second, its pad's button or axis drawn as on the pad last used (PadIcon) on the last. A
+## click on one waits for the next input of its kind - a key on the keyboard's, a mouse button or
+## the wheel on the mouse's, a pad button or axis on the pad's (a stick pushed, a trigger pulled) -
+## which takes the place of the action's binding of that kind; the others stay. Enter - or the
+## pad's button of menu_activate - waits on the button of the device in use
+## (InputBindings.get_device()), never the mouse's: a click starts that one. The trash button
+## beside each takes its binding away.
 ##
 ## A key is taken with the modifiers held with it; a modifier alone is no binding - an exact match
 ## cannot tell it pressed on every platform (X11 sets its own flag only as it is let go). A pad's
@@ -23,11 +26,13 @@ extends SettingRow
 enum Slot {
     NONE,
     KEY,
+    MOUSE,
     PAD,
 }
 
 ## The buttons' texts while they wait - msgids
 const KEY_WAITING_TEXT: String = "Press a key"
+const MOUSE_WAITING_TEXT: String = "Press a mouse button"
 const PAD_WAITING_TEXT: String = "Press a pad button"
 ## The button's text of an action bound to nothing of its kind - a msgid
 const UNBOUND_TEXT: String = "Not bound"
@@ -81,16 +86,28 @@ func wait_for_pad() -> void:
         _wait(Slot.PAD)
 
 
+## The mouse's button waits for a mouse button or its wheel - a click on it
+func wait_for_mouse() -> void:
+    if available:
+        _wait(Slot.MOUSE)
+
+
 ## The action's keys taken away - the keyboard's trash button
 func clear_keys() -> void:
     if available:
-        _clear(false)
+        _clear(Slot.KEY)
+
+
+## The action's mouse binding taken away - the mouse's trash button
+func clear_mouse() -> void:
+    if available:
+        _clear(Slot.MOUSE)
 
 
 ## The action's pad's binding taken away - the pad's trash button
 func clear_pad() -> void:
     if available:
-        _clear(true)
+        _clear(Slot.PAD)
 
 
 ## The keys of `preset` (an InputBindings.KeyboardPreset) in place of the action's keys - its pad's
@@ -98,54 +115,64 @@ func clear_pad() -> void:
 func apply_keyboard_preset(preset: int) -> void:
     if _waiting != Slot.NONE:
         _stop_waiting()
-    var events: Array = _without_kind(false)
+    var events: Array = _without_kind(Slot.KEY)
     events.append_array(InputBindings.get_preset_keys(key, preset))
     # shown again by bindings_changed, when the keys are others - the same keys look the same
     _store(events)
 
 
 ## Drawn again when another maker's pad is used, and when any binding changes - a conflict comes
-## or goes with another row's
+## or goes with another row's. The mouse's button shows only for an action whose default events
+## take one of its buttons or its wheel - the rest never bind one
 func _setup() -> void:
     InputBindings.pad_layout_changed.connect(_on_pad_layout_changed)
     InputBindings.bindings_changed.connect(_on_bindings_changed)
+    %MouseColumn.visible = InputBindings.get_default_events(key).any(InputBindings.is_mouse_event)
 
 
 func _make_compact() -> void:
     %Binding.add_theme_font_size_override(&"font_size", ADVANCED_TITLE_FONT_SIZE)
+    %MouseBinding.add_theme_font_size_override(&"font_size", ADVANCED_TITLE_FONT_SIZE)
     %PadBinding.add_theme_font_size_override(&"font_size", ADVANCED_TITLE_FONT_SIZE)
     _icon_height = COMPACT_ICON_HEIGHT
 
 
 func _enable_control(enabled: bool) -> void:
-    for button: Button in [%Binding, %PadBinding]:
+    for button: Button in [%Binding, %MouseBinding, %PadBinding]:
         button.disabled = not enabled
         button.modulate.a = 1.0 if enabled else UNAVAILABLE_ALPHA
     _update_clear_buttons()
 
 
-## The keys as text on the keyboard's button, the first pad's button or axis as the icon on the
-## pad's - a row binds one of each
+## The keys as text on the keyboard's button, a mouse button or the wheel as text on the mouse's,
+## the first pad's button or axis as the icon on the pad's - a row binds one of each
 func _show(value: Variant) -> void:
     var layout: InputEventNames.PadLayout = InputBindings.get_pad_layout()
     var keys: PackedStringArray = []
+    var mouse_names: PackedStringArray = []
     var pad_names: PackedStringArray = []
     var icon: PadIcon = null
     for event: InputEvent in value:
         var event_name: String = InputBindings.event_name(event, layout)
-        if not InputBindings.is_pad_event(event):
-            keys.append(event_name)
-            continue
-        pad_names.append(event_name)
-        if not icon:
-            icon = PadIcon.for_event(event, layout, _icon_height)
+        match InputBindings.event_kind(event):
+            InputBindings.EventKind.MOUSE:
+                mouse_names.append(event_name)
+            InputBindings.EventKind.PAD:
+                pad_names.append(event_name)
+                if not icon:
+                    icon = PadIcon.for_event(event, layout, _icon_height)
+            _:
+                keys.append(event_name)
     %Binding.text = SEPARATOR.join(keys) if keys else UNBOUND_TEXT
     %Binding.tooltip_text = SEPARATOR.join(keys)
+    %MouseBinding.text = SEPARATOR.join(mouse_names) if mouse_names else UNBOUND_TEXT
+    %MouseBinding.tooltip_text = SEPARATOR.join(mouse_names)
     %PadBinding.text = "" if icon else UNBOUND_TEXT
     %PadBinding.icon = icon
     %PadBinding.tooltip_text = SEPARATOR.join(pad_names)
-    _show_conflicts(%Binding, %KeyConflict, InputBindings.get_conflicts(key, false))
-    _show_conflicts(%PadBinding, %PadConflict, InputBindings.get_conflicts(key, true))
+    _show_conflicts(%Binding, %KeyConflict, InputBindings.get_conflicts(key, InputBindings.EventKind.KEY))
+    _show_conflicts(%MouseBinding, %MouseConflict, InputBindings.get_conflicts(key, InputBindings.EventKind.MOUSE))
+    _show_conflicts(%PadBinding, %PadConflict, InputBindings.get_conflicts(key, InputBindings.EventKind.PAD))
     _update_clear_buttons()
 
 
@@ -157,8 +184,17 @@ func _activate() -> void:
 func _wait(slot: Slot) -> void:
     _stop_waiting()
     _waiting = slot
-    var button: Button = %PadBinding if slot == Slot.PAD else %Binding
-    button.text = PAD_WAITING_TEXT if slot == Slot.PAD else KEY_WAITING_TEXT
+    var button: Button
+    match slot:
+        Slot.MOUSE:
+            button = %MouseBinding
+            button.text = MOUSE_WAITING_TEXT
+        Slot.PAD:
+            button = %PadBinding
+            button.text = PAD_WAITING_TEXT
+        _:
+            button = %Binding
+            button.text = KEY_WAITING_TEXT
     button.icon = null
     # the pad's button of menu_back is bound, not taken as Escape
     InputBindings.set_pad_capture(slot == Slot.PAD)
@@ -168,9 +204,13 @@ func _wait(slot: Slot) -> void:
 func _input(event: InputEvent) -> void:
     if _waiting == Slot.NONE:
         return
-    # the click is left to whatever it is on - a button itself starts waiting again
     if event is InputEventMouseButton and event.pressed:
-        _stop_waiting()
+        if _waiting == Slot.MOUSE:
+            get_viewport().set_input_as_handled()
+            _take_mouse_input(event as InputEventMouseButton)
+        else:
+            # the click is left to whatever it is on - a button itself starts waiting again
+            _stop_waiting()
         return
     # the key of menu_back only - its pad button is bound like any other
     if event is InputEventKey and event.is_action_pressed("menu_back", false, true):
@@ -187,6 +227,19 @@ func _input(event: InputEvent) -> void:
         get_viewport().set_input_as_handled()
         if _waiting == Slot.PAD:
             _take_pad_input(event)
+
+
+## Every mouse button binds itself, with the modifiers held with it; the wheel's "buttons" have no
+## release, so they bind on the press alone like any other
+func _take_mouse_input(mouse_event: InputEventMouseButton) -> void:
+    var bound: InputEventMouseButton = InputEventMouseButton.new()
+    bound.device = InputBindings.ALL_DEVICES
+    bound.button_index = mouse_event.button_index
+    bound.shift_pressed = mouse_event.shift_pressed
+    bound.ctrl_pressed = mouse_event.ctrl_pressed
+    bound.alt_pressed = mouse_event.alt_pressed
+    bound.meta_pressed = mouse_event.meta_pressed
+    _bind(bound)
 
 
 func _take_key(key_event: InputEventKey) -> void:
@@ -275,28 +328,35 @@ func _pad_event_of(event: InputEvent) -> InputEvent:
     return bound_motion
 
 
-## `event` in place of the action's event of its kind - a key's, or a pad's button or axis
+## `event` in place of the action's event of its kind - a key's, a mouse button's or the wheel's,
+## or a pad's button or axis
 func _bind(event: InputEvent) -> void:
-    var events: Array = _without_kind(InputBindings.is_pad_event(event))
+    var events: Array = _without_kind(_kind_of(event))
     events.append(event)
     _store(events)
     _stop_waiting()
 
 
-func _clear(pad: bool) -> void:
+func _clear(kind: Slot) -> void:
     _stop_waiting()
-    _store(_without_kind(pad))
+    _store(_without_kind(kind))
     _show(_read())
 
 
-## The action's events but those of a pad (`pad`) or the keys
-func _without_kind(pad: bool) -> Array:
-    return (_read() as Array).filter(
-        func(kept: InputEvent) -> bool:
-            if pad:
-                return not InputBindings.is_pad_event(kept)
-            return not kept is InputEventKey
-    )
+## The action's events but those of `kind`
+func _without_kind(kind: Slot) -> Array:
+    return (_read() as Array).filter(func(kept: InputEvent) -> bool: return _kind_of(kept) != kind)
+
+
+## The slot `event` belongs to
+static func _kind_of(event: InputEvent) -> Slot:
+    match InputBindings.event_kind(event):
+        InputBindings.EventKind.MOUSE:
+            return Slot.MOUSE
+        InputBindings.EventKind.PAD:
+            return Slot.PAD
+        _:
+            return Slot.KEY
 
 
 func _stop_waiting() -> void:
@@ -316,6 +376,7 @@ func _update_clear_buttons() -> void:
     %ClearKeys.disabled = not available or not events.any(
         func(event: InputEvent) -> bool: return event is InputEventKey
     )
+    %ClearMouse.disabled = not available or not events.any(InputBindings.is_mouse_event)
     %ClearPad.disabled = not available or not events.any(InputBindings.is_pad_event)
 
 

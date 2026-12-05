@@ -50,6 +50,13 @@ enum Device {
     PAD,
 }
 
+## The kind of input an event is - a key, a mouse button or its wheel, a pad's button or axis
+enum EventKind {
+    KEY,
+    MOUSE,
+    PAD,
+}
+
 ## UserSettings section of the player's bindings
 const SETTINGS_SECTION: String = "input"
 ## Project settings of the input map, "input/<action>"
@@ -66,6 +73,9 @@ const GROUPS: Dictionary = {
         "cabin_next",
         "cabin_previous",
         "external_view_cycle",
+        "camera_zoom_in",
+        "camera_zoom_out",
+        "camera_zoom_hold",
         "ai_driver_enable",
         "ai_driver_disable",
         "flashlight_toggle",
@@ -435,6 +445,20 @@ static func is_pad_event(event: InputEvent) -> bool:
     return event is InputEventJoypadButton or event is InputEventJoypadMotion
 
 
+## A mouse button or its wheel - not a key or a pad's
+static func is_mouse_event(event: InputEvent) -> bool:
+    return event is InputEventMouseButton
+
+
+## Which kind of input `event` is
+static func event_kind(event: InputEvent) -> EventKind:
+    if is_pad_event(event):
+        return EventKind.PAD
+    if is_mouse_event(event):
+        return EventKind.MOUSE
+    return EventKind.KEY
+
+
 ## The modifier a pad's binding holds with its button or axis - none for a button or axis alone
 static func get_pad_modifier(event: InputEvent) -> PadModifier:
     if not is_pad_event(event):
@@ -602,15 +626,15 @@ func _apply_bindings() -> void:
         bindings_changed.emit()
 
 
-## The other actions taking one of `action`'s inputs in effect - its pad's (`pad`) or its keys -
-## while it is in effect itself: their groups compete (_groups_compete()). Sorted by name
-func get_conflicts(action: String, pad: bool) -> PackedStringArray:
+## The other actions taking one of `action`'s inputs in effect of `kind` while it is in effect
+## itself: their groups compete (_groups_compete()). Sorted by name
+func get_conflicts(action: String, kind: EventKind) -> PackedStringArray:
     var conflicts: PackedStringArray = []
     if not _action_groups.has(action):
         return conflicts
     var group: String = _action_groups[action]
     for event: InputEvent in get_events(action):
-        if is_pad_event(event) != pad:
+        if event_kind(event) != kind:
             continue
         for other: String in _actions_by_input.get(_input_id(event), PackedStringArray()):
             if other == action or other in conflicts:
@@ -646,14 +670,17 @@ func _index_inputs() -> void:
 
 ## One text for every event of the same input: a key by its keycode - project.godot's physical
 ## ones too, as the keyboard's layout makes them - with its modifiers; a pad's button or axis
-## (_base_id()) with the modifier of its combination. Empty for anything else (the mouse)
+## (_base_id()) with the modifier of its combination; a mouse button or its wheel by its index
+## (_mouse_id())
 func _input_id(event: InputEvent) -> String:
     if is_pad_event(event):
         var modifier: PadModifier = get_pad_modifier(event)
         if modifier == PadModifier.NONE:
             return _base_id(event)
         return _combination_id(_base_id(event), modifier)
-    return _key_id(event)
+    if is_mouse_event(event):
+        return _mouse_id(event as InputEventMouseButton)
+    return _key_id(event as InputEventKey)
 
 
 func _combination_id(base_id: String, modifier: PadModifier) -> String:
@@ -671,18 +698,23 @@ func _base_id(event: InputEvent) -> String:
     return ""
 
 
-func _key_id(event: InputEvent) -> String:
-    var key: InputEventKey = event as InputEventKey
-    if key:
-        var keycode: Key = key.keycode
-        if keycode == KEY_NONE:
-            keycode = key.physical_keycode
-            # a headless display server has no keyboard layout (tests): a QWERTY key's two codes
-            # are the same
-            if DisplayServer.get_name() != HEADLESS_DISPLAY_SERVER:
-                keycode = DisplayServer.keyboard_get_keycode_from_physical(keycode)
-        return "key:%d:%d%d%d%d" % [
-            keycode, int(key.shift_pressed), int(key.ctrl_pressed), int(key.alt_pressed),
-            int(key.meta_pressed),
-        ]
-    return ""
+func _key_id(key: InputEventKey) -> String:
+    var keycode: Key = key.keycode
+    if keycode == KEY_NONE:
+        keycode = key.physical_keycode
+        # a headless display server has no keyboard layout (tests): a QWERTY key's two codes
+        # are the same
+        if DisplayServer.get_name() != HEADLESS_DISPLAY_SERVER:
+            keycode = DisplayServer.keyboard_get_keycode_from_physical(keycode)
+    return "key:%d:%d%d%d%d" % [
+        keycode, int(key.shift_pressed), int(key.ctrl_pressed), int(key.alt_pressed),
+        int(key.meta_pressed),
+    ]
+
+
+## A mouse button by its index, its wheel by its direction, with its modifiers
+func _mouse_id(mouse: InputEventMouseButton) -> String:
+    return "mouse:%d:%d%d%d%d" % [
+        mouse.button_index, int(mouse.shift_pressed), int(mouse.ctrl_pressed), int(mouse.alt_pressed),
+        int(mouse.meta_pressed),
+    ]

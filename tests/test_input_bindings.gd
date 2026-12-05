@@ -15,8 +15,12 @@ const CABIN_CONTROL_TOOLTIP: PackedScene = preload(
 const ACTION: String = "menu_up"
 ## An icon's height in the tests [px]
 const ICON_HEIGHT: int = 24
+## A text shown is compared untranslated, whatever language the game runs in
+const TEST_LOCALE: String = "en"
 
 var _row: SettingInput = null
+## The made-up actions of project.godot a test added (_made_up_row()), taken away after it
+var _made_up_actions: PackedStringArray = []
 
 
 func before_each() -> void:
@@ -33,6 +37,10 @@ func before_each() -> void:
 func after_each() -> void:
     UserSettings.load_config()
     InputBindings._set_device(InputBindings.Device.KEYBOARD)
+    for action: String in _made_up_actions:
+        InputMap.erase_action(action)
+        ProjectSettings.set_setting(InputBindings.PROJECT_PREFIX + action, null)
+    _made_up_actions.clear()
 
 
 func test_a_binding_set_is_on_the_input_map_and_restored_to_the_project_s() -> void:
@@ -84,6 +92,22 @@ func test_a_pad_button_takes_the_place_of_the_pad_button_only() -> void:
     assert_true(_key(KEY_UP, false).is_action_pressed(ACTION, false, true))
 
 
+func test_a_mouse_button_takes_the_place_of_the_mouse_s_binding_only() -> void:
+    _row.wait_for_mouse()
+    _press(_mouse(MOUSE_BUTTON_MIDDLE))
+    assert_true(_mouse(MOUSE_BUTTON_MIDDLE).is_action_pressed(ACTION, false, true))
+    assert_true(_key(KEY_UP, false).is_action_pressed(ACTION, false, true))
+    assert_true(_has_pad(ACTION, _button(JOY_BUTTON_DPAD_UP)))
+
+
+func test_the_mouse_s_button_waits_for_a_mouse_button_only() -> void:
+    _row.wait_for_mouse()
+    _press(_key(KEY_F, false))
+    _press(_button(JOY_BUTTON_A))
+    assert_true(_row.is_taking_keys())
+    assert_false(UserSettings.is_config_changed())
+
+
 ## A trigger is a modifier: it is bound alone once it is let go with nothing pressed
 func test_a_trigger_pulled_takes_the_place_of_the_pad_button_and_shows_by_its_label() -> void:
     _row.wait_for_pad()
@@ -119,6 +143,18 @@ func test_the_row_shows_its_key_by_name_and_its_pad_button_as_an_icon() -> void:
     assert_eq(pad_binding.text, "")
     # the driving preset's direction takes the d-pad's up as well: a conflict's line follows
     assert_eq(pad_binding.tooltip_text.get_slice("\n", 0), "Pad Up")
+
+
+## The mouse's column shows only for an action whose default events take a mouse button or the
+## wheel
+func test_the_mouse_s_column_shows_only_for_an_action_whose_default_events_take_one() -> void:
+    var keys: SettingInput = _made_up_row("made_up_keys", [_key(KEY_F, false)])
+    assert_false(keys.find_child("MouseColumn").visible)
+    var wheel: SettingInput = _made_up_row(
+        "made_up_wheel", [_key(KEY_F, false), _mouse(MOUSE_BUTTON_WHEEL_UP)]
+    )
+    assert_true(wheel.find_child("MouseColumn").visible)
+    assert_eq((wheel.find_child("MouseBinding") as Button).text, "Mouse Wheel Up")
 
 
 func test_the_keyboard_button_waits_for_a_key_only() -> void:
@@ -161,28 +197,70 @@ func test_the_bindings_shown_are_the_device_in_use_s_or_the_other_s() -> void:
 
 ## Two actions of one group are always in effect together
 func test_a_key_another_action_takes_is_a_conflict_of_the_keyboard_s_column() -> void:
+    _unbind_all()
     var action: String = InputBindings.get_actions("UI")[0]
     var other: String = InputBindings.get_actions("UI")[1]
     UserSettings.set_setting(
         InputBindings.SETTINGS_SECTION, action, [_key(KEY_F, true), _button(JOY_BUTTON_A)]
     )
     UserSettings.set_setting(InputBindings.SETTINGS_SECTION, other, [_key(KEY_F, true)])
-    assert_eq(InputBindings.get_conflicts(action, false), PackedStringArray([other]))
-    # the pad's button is the vehicle's too (whistle), never the other's
-    assert_does_not_have(InputBindings.get_conflicts(action, true), other)
+    assert_eq(InputBindings.get_conflicts(action, InputBindings.EventKind.KEY), PackedStringArray([other]))
+    assert_true(InputBindings.get_conflicts(action, InputBindings.EventKind.PAD).is_empty())
+
+
+## A mouse button another action takes as well is a conflict of the mouse's column only - never
+## the keyboard's or the pad's, and never another action's own, different mouse button
+func test_a_mouse_button_another_action_takes_is_a_conflict_of_the_mouse_s_column_only() -> void:
+    _unbind_all()
+    var action: String = InputBindings.get_actions("UI")[0]
+    var other: String = InputBindings.get_actions("UI")[1]
+    var elsewhere: String = InputBindings.get_actions("UI")[2]
+    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, action, [_mouse(MOUSE_BUTTON_MIDDLE)])
+    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, other, [_mouse(MOUSE_BUTTON_MIDDLE)])
+    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, elsewhere, [_mouse(MOUSE_BUTTON_RIGHT)])
+    assert_eq(InputBindings.get_conflicts(action, InputBindings.EventKind.MOUSE), PackedStringArray([other]))
+    assert_true(InputBindings.get_conflicts(action, InputBindings.EventKind.KEY).is_empty())
+    assert_true(InputBindings.get_conflicts(action, InputBindings.EventKind.PAD).is_empty())
+
+
+## A modifier with the wheel and the wheel alone are two inputs: no conflict, an exact match telling
+## them apart - the same modifier with the wheel taken by two actions is one
+func test_a_modifier_with_the_wheel_is_another_input_than_the_wheel_alone() -> void:
+    _unbind_all()
+    var action: String = InputBindings.get_actions("UI")[0]
+    var other: String = InputBindings.get_actions("UI")[1]
+    var ctrl_wheel: InputEventMouseButton = _mouse(MOUSE_BUTTON_WHEEL_UP)
+    ctrl_wheel.ctrl_pressed = true
+    var wheel: InputEventMouseButton = _mouse(MOUSE_BUTTON_WHEEL_UP)
+    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, action, [ctrl_wheel])
+    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, other, [wheel])
+    assert_true(InputBindings.get_conflicts(action, InputBindings.EventKind.MOUSE).is_empty())
+    assert_true(InputBindings.get_conflicts(other, InputBindings.EventKind.MOUSE).is_empty())
+    assert_true(ctrl_wheel.is_action_pressed(action, false, true))
+    assert_false(ctrl_wheel.is_action_pressed(other, false, true))
+    assert_true(wheel.is_action_pressed(other, false, true))
+    assert_false(wheel.is_action_pressed(action, false, true))
+    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, other, [ctrl_wheel.duplicate()])
+    assert_eq(InputBindings.get_conflicts(action, InputBindings.EventKind.MOUSE), PackedStringArray([other]))
 
 
 ## The line under the keyboard's button names the other action with its section's title
 func test_a_conflict_is_named_under_the_button_with_its_section() -> void:
+    var locale: String = TranslationServer.get_locale()
+    TranslationServer.set_locale(TEST_LOCALE)
+    _unbind_all()
+    var other: String = InputBindings.get_actions("Vehicle")[0]
     var group_titles: Dictionary[String, String] = {"Vehicle": "Vehicle keys"}
     _row.group_titles = group_titles
     var line: Label = _row.find_child("KeyConflict") as Label
-    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, "horn_low", [_key(KEY_UP, false)])
+    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, ACTION, [_key(KEY_F, false)])
+    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, other, [_key(KEY_F, false)])
     assert_true(line.visible)
-    assert_eq(line.text, "Conflict with: Vehicle keys, Horn Low")
+    assert_eq(line.text, "Conflict with: Vehicle keys, %s" % other.capitalize())
     assert_eq((_row.find_child("Binding") as UIButton).intent, UIButton.Intent.WARNING)
-    UserSettings.erase_setting(InputBindings.SETTINGS_SECTION, "horn_low")
+    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, other, [])
     assert_false(line.visible)
+    TranslationServer.set_locale(locale)
 
 
 ## The 60% keyboard binds the numpad's keys under Left Alt, the full one project.godot's again; the
@@ -330,6 +408,18 @@ func test_the_trash_buttons_take_a_binding_of_their_kind_away() -> void:
     assert_eq((_row.find_child("Binding") as Button).text, SettingInput.UNBOUND_TEXT)
 
 
+func test_the_mouse_s_trash_button_takes_the_mouse_s_binding_away_only() -> void:
+    assert_true((_row.find_child("ClearMouse") as Button).disabled)
+    _row.wait_for_mouse()
+    _press(_mouse(MOUSE_BUTTON_MIDDLE))
+    assert_false((_row.find_child("ClearMouse") as Button).disabled)
+    _row.clear_mouse()
+    assert_false(_mouse(MOUSE_BUTTON_MIDDLE).is_action_pressed(ACTION, false, true))
+    assert_true(_key(KEY_UP, false).is_action_pressed(ACTION, false, true))
+    assert_true(_has_pad(ACTION, _button(JOY_BUTTON_DPAD_UP)))
+    assert_true((_row.find_child("ClearMouse") as Button).disabled)
+
+
 ## LB+A acts on its own action, not on A's; LB tapped alone presses its own for TAP_SECONDS -
 ## long enough for the simulation to see it - unless a combination was pressed while it was held
 func test_the_pad_acts_on_a_combination_before_its_button_alone() -> void:
@@ -438,6 +528,36 @@ func test_escape_stops_waiting_with_the_binding_as_it_was() -> void:
     assert_true(_key(KEY_UP, false).is_action_pressed(ACTION, false, true))
 
 
+## Every action unbound in the player's settings: a test sees only the bindings it sets itself,
+## never project.godot's - after_each() loads the player's settings back
+func _unbind_all() -> void:
+    InputBindings.change_at_once(
+        func() -> void:
+            for group: String in InputBindings.GROUPS:
+                for action: String in InputBindings.get_actions(group):
+                    UserSettings.set_setting(InputBindings.SETTINGS_SECTION, action, [])
+    )
+
+
+## A key row of a made-up action of project.godot whose default events are `events`, taken away
+## after the test - what a row shows by its action's defaults, never the game's
+func _made_up_row(action: String, events: Array) -> SettingInput:
+    ProjectSettings.set_setting(
+        InputBindings.PROJECT_PREFIX + action, {"deadzone": 0.5, "events": events}
+    )
+    InputMap.add_action(action)
+    for event: InputEvent in events:
+        InputMap.action_add_event(action, event)
+    _made_up_actions.append(action)
+    var row: SettingInput = SETTING_INPUT.instantiate()
+    row.store = SettingRow.Store.USER
+    row.section = InputBindings.SETTINGS_SECTION
+    row.key = action
+    row.default_value = InputBindings.get_default_events(action)
+    add_child_autofree(row)
+    return row
+
+
 func _press(event: InputEvent) -> void:
     get_viewport().push_input(event)
 
@@ -480,6 +600,14 @@ func _released(index: JoyButton) -> InputEventJoypadButton:
 
 func _button(index: JoyButton) -> InputEventJoypadButton:
     var event: InputEventJoypadButton = InputEventJoypadButton.new()
+    event.button_index = index
+    event.pressed = true
+    return event
+
+
+## A mouse button pressed, or the wheel (which has no release)
+func _mouse(index: MouseButton) -> InputEventMouseButton:
+    var event: InputEventMouseButton = InputEventMouseButton.new()
     event.button_index = index
     event.pressed = true
     return event

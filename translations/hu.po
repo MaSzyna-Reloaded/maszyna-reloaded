@@ -2084,6 +2084,21 @@ msgstr "Megfordítás"
 msgid "All vehicles"
 msgstr "Minden jármű"
 
+msgid "By manufacturer designation"
+msgstr "Gyártói jelölés szerint"
+
+msgid "By carrier designation"
+msgstr "Fuvarozói jelölés szerint"
+
+msgid "What the vehicles are grouped by"
+msgstr "Mi szerint csoportosulnak a járművek"
+
+msgid "No designation"
+msgstr "Nincs jelölés"
+
+msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
+msgstr "Szavak a festés textúrájának nevéből vagy leírásából; >1990 és <1990 a revízió évére, | minden alternatív szó elé, ! a kihagyandó szó elé"
+
 msgid "Electric locos"
 msgstr "Villamosmozdonyok"
 
@@ -2117,17 +2132,17 @@ msgstr "Buszok"
 msgid "Cars"
 msgstr "Személyautók"
 
-msgid "People"
-msgstr "Emberek"
+msgid "Passenger cars"
+msgstr "Személykocsik"
 
-msgid "Animals"
-msgstr "Állatok"
+msgid "Freight cars"
+msgstr "Teherkocsik"
 
-msgid "Carriages"
-msgstr "Kocsik"
+msgid "Special vehicles"
+msgstr "Különleges járművek"
 
-msgid "Unknown"
-msgstr "Ismeretlen"
+msgid "Other vehicles"
+msgstr "Egyéb járművek"
 
 msgid "%s leaves the trainset."
 msgstr "%s kikerül a szerelvényből."

@@ -2009,6 +2009,21 @@ msgstr "Odwróć"
 msgid "All vehicles"
 msgstr "Wszystkie pojazdy"
 
+msgid "By texture group"
+msgstr "Według grupy tekstur"
+
+msgid "By vehicle type"
+msgstr "Według typu pojazdu"
+
+msgid "What the skins are grouped by"
+msgstr "Według czego grupowane są malowania"
+
+msgid "No group"
+msgstr "Bez grupy"
+
+msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
+msgstr "Słowa z nazwy tekstury malowania lub jego opisu; >1990 i <1990 dla roku rewizji, | przed każdym ze słów alternatywnych, ! przed słowem do pominięcia"
+
 msgid "Electric locos"
 msgstr "Lokomotywy elektryczne"
 

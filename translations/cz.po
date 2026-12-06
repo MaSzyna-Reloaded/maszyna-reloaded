@@ -1994,6 +1994,21 @@ msgstr "Otočit"
 msgid "All vehicles"
 msgstr "Všechna vozidla"
 
+msgid "By texture group"
+msgstr "Podle skupiny textur"
+
+msgid "By vehicle type"
+msgstr "Podle typu vozidla"
+
+msgid "What the skins are grouped by"
+msgstr "Podle čeho se nátěry seskupují"
+
+msgid "No group"
+msgstr "Bez skupiny"
+
+msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
+msgstr "Slova z názvu textury nátěru nebo jeho popisu; >1990 a <1990 pro rok revize, | před každým z alternativních slov, ! před slovem k vynechání"
+
 msgid "Electric locos"
 msgstr "Elektrické lokomotivy"
 

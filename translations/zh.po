@@ -1994,6 +1994,21 @@ msgstr "调转方向"
 msgid "All vehicles"
 msgstr "全部车辆"
 
+msgid "By texture group"
+msgstr "按纹理组"
+
+msgid "By vehicle type"
+msgstr "按车辆类型"
+
+msgid "What the skins are grouped by"
+msgstr "涂装的分组方式"
+
+msgid "No group"
+msgstr "无分组"
+
+msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
+msgstr "涂装纹理名称或描述中的词；>1990 和 <1990 表示修订年份，| 置于每个备选词前，! 置于要排除的词前"
+
 msgid "Electric locos"
 msgstr "电力机车"
 

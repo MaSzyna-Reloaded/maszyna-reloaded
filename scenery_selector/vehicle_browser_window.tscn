@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://ui/ui_action_buttons.gd" id="9_action_buttons"]
 [ext_resource type="Script" path="res://ui/ui_button.gd" id="10_button"]
 [ext_resource type="PackedScene" uid="uid://5f6cnr8et0l6" path="res://ui/selector_list.tscn" id="11_list"]
+[ext_resource type="Script" path="res://ui/ui_select.gd" id="12_select"]
 
 [node name="VehicleBrowserWindow" type="Control"]
 visible = false
@@ -31,6 +32,7 @@ title = "Vehicles"
 [node name="SearchInput" parent="Window/Frame/Layout/Body" instance=ExtResource("4_search")]
 unique_name_in_owner = true
 layout_mode = 2
+tooltip_text = "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
 placeholder_text = "Search vehicle"
 
 [node name="Columns" type="HBoxContainer" parent="Window/Frame/Layout/Body"]
@@ -41,6 +43,35 @@ size_flags_vertical = 3
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+sounds = ExtResource("6_sounds")
+
+[node name="GroupColumn" type="VBoxContainer" parent="Window/Frame/Layout/Body/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="GroupBySection" type="PanelContainer" parent="Window/Frame/Layout/Body/Columns/GroupColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FocusSection"
+script = ExtResource("8_focus")
+
+[node name="GroupBy" type="OptionButton" parent="Window/Frame/Layout/Body/Columns/GroupColumn/GroupBySection"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "What the skins are grouped by"
+selected = 0
+item_count = 2
+popup/item_0/text = "By texture group"
+popup/item_0/id = 0
+popup/item_1/text = "By vehicle type"
+popup/item_1/id = 1
+script = ExtResource("12_select")
+
+[node name="GroupList" parent="Window/Frame/Layout/Body/Columns/GroupColumn" instance=ExtResource("11_list")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
 sounds = ExtResource("6_sounds")
 
 [node name="Results" type="VBoxContainer" parent="Window/Frame/Layout/Body/Columns"]
@@ -134,11 +165,26 @@ one_shot = true
 [connection signal="focus_requested" from="Window/Frame/Layout/Body/Columns/Results/VehicleGrid" to="." method="focus_vehicles"]
 [connection signal="navigate_down" from="Window/Frame/Layout/Body/Columns/Results/VehicleGrid" to="." method="show_next_page"]
 [connection signal="navigate_up" from="Window/Frame/Layout/Body/Columns/Results/VehicleGrid" to="." method="_on_vehicle_grid_navigate_up"]
-[connection signal="navigate_left" from="Window/Frame/Layout/Body/Columns/Results/VehicleGrid" to="." method="focus_categories"]
+[connection signal="navigate_left" from="Window/Frame/Layout/Body/Columns/Results/VehicleGrid" to="." method="focus_groups"]
 [connection signal="item_selected" from="Window/Frame/Layout/Body/Columns/CategoryList" to="." method="_on_category_list_item_selected"]
 [connection signal="focus_requested" from="Window/Frame/Layout/Body/Columns/CategoryList" to="." method="focus_categories"]
-[connection signal="navigate_right" from="Window/Frame/Layout/Body/Columns/CategoryList" to="." method="focus_vehicles"]
-[connection signal="activated" from="Window/Frame/Layout/Body/Columns/CategoryList" to="." method="focus_vehicles"]
+[connection signal="navigate_right" from="Window/Frame/Layout/Body/Columns/CategoryList" to="." method="focus_groups"]
+[connection signal="activated" from="Window/Frame/Layout/Body/Columns/CategoryList" to="." method="focus_groups"]
+[connection signal="focus_requested" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupBySection" to="." method="focus_group_by"]
+[connection signal="navigate_left" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupBySection" to="." method="switch_group_by"]
+[connection signal="navigate_right" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupBySection" to="." method="switch_group_by"]
+[connection signal="navigate_down" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupBySection" to="." method="focus_groups"]
+[connection signal="activated" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupBySection" to="." method="focus_groups"]
+[connection signal="cancelled" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupBySection" to="." method="close"]
+[connection signal="pressed" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupBySection/GroupBy" to="." method="focus_group_by"]
+[connection signal="item_selected" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupBySection/GroupBy" to="." method="_on_group_by_item_selected"]
+[connection signal="item_selected" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupList" to="." method="_on_group_list_item_selected"]
+[connection signal="focus_requested" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupList" to="." method="focus_groups"]
+[connection signal="navigate_up" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupList" to="." method="focus_group_by"]
+[connection signal="navigate_left" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupList" to="." method="focus_categories"]
+[connection signal="navigate_right" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupList" to="." method="focus_vehicles"]
+[connection signal="activated" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupList" to="." method="focus_vehicles"]
+[connection signal="cancelled" from="Window/Frame/Layout/Body/Columns/GroupColumn/GroupList" to="." method="close"]
 [connection signal="cancelled" from="Window/Frame/Layout/Body/Columns/CategoryList" to="." method="close"]
 [connection signal="focus_taken" from="Window/Frame/Layout/Body/ActionsSection" to="Window/Frame/Layout/Body/ActionsSection/ActionButtons" method="grab_button_focus"]
 [connection signal="focus_released" from="Window/Frame/Layout/Body/ActionsSection" to="Window/Frame/Layout/Body/ActionsSection/ActionButtons" method="release_button_focus"]

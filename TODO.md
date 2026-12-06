@@ -10,6 +10,10 @@
   (`show_vehicle(MaszynaVehicleData)`, the selector casts the trainset's `VehicleData` to it), the
   browser lists `MaszynaVehiclesBank`. A vehicle of another catalogue provider needs the catalogue
   to give a preview model and its vehicles by category (`VehicleCatalogServer`) first.
+* The vehicle browser groups as the original's launcher does (category, texture group or vehicle,
+  skins) but shows none of its miniatures: the category's, the group's and the skin's
+  `textures/mini/<name>.bmp` (the second field of a `!=` line, the group and miniature fields of a
+  skin line, `textures/mini/other` for none - launcher/textures_scanner.cpp).
 * A tile's tooltip shows the vehicle as the catalogue finds it (`VehicleData.vehicle`,
   `dynamic/pkp/su42_v1/su42`), not the directory alone as before.
 

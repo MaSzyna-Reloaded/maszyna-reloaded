@@ -1994,6 +1994,21 @@ msgstr "Megfordítás"
 msgid "All vehicles"
 msgstr "Minden jármű"
 
+msgid "By texture group"
+msgstr "Textúracsoport szerint"
+
+msgid "By vehicle type"
+msgstr "Járműtípus szerint"
+
+msgid "What the skins are grouped by"
+msgstr "Mi szerint csoportosulnak a festések"
+
+msgid "No group"
+msgstr "Nincs csoport"
+
+msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
+msgstr "Szavak a festés textúrájának nevéből vagy leírásából; >1990 és <1990 a revízió évére, | minden alternatív szó elé, ! a kihagyandó szó elé"
+
 msgid "Electric locos"
 msgstr "Villamosmozdonyok"
 

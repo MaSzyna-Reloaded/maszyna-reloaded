@@ -2084,6 +2084,21 @@ msgstr "调转方向"
 msgid "All vehicles"
 msgstr "全部车辆"
 
+msgid "By manufacturer designation"
+msgstr "按制造商型号"
+
+msgid "By carrier designation"
+msgstr "按运营商编号"
+
+msgid "What the vehicles are grouped by"
+msgstr "车辆的分组方式"
+
+msgid "No designation"
+msgstr "无编号"
+
+msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
+msgstr "涂装纹理名称或描述中的词；>1990 和 <1990 表示修订年份，| 置于每个备选词前，! 置于要排除的词前"
+
 msgid "Electric locos"
 msgstr "电力机车"
 
@@ -2117,17 +2132,17 @@ msgstr "公共汽车"
 msgid "Cars"
 msgstr "汽车"
 
-msgid "People"
-msgstr "人物"
+msgid "Passenger cars"
+msgstr "客车"
 
-msgid "Animals"
-msgstr "动物"
+msgid "Freight cars"
+msgstr "货车"
 
-msgid "Carriages"
-msgstr "车厢"
+msgid "Special vehicles"
+msgstr "特种车辆"
 
-msgid "Unknown"
-msgstr "未知"
+msgid "Other vehicles"
+msgstr "其他车辆"
 
 msgid "%s leaves the trainset."
 msgstr "%s 将从编组中移除。"

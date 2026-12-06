@@ -627,9 +627,8 @@ func open_vehicle_browser_to_add() -> void:
     %VehicleBrowser.open()
 
 
-## The browser chooses among MaSzyna's vehicles (MaszynaVehiclesBank), by their files and skin
-func _on_vehicle_browser_vehicle_chosen(data_path: String, file_name: String, skin: String) -> void:
-    var chosen: VehicleData = SelectorVehicle.of(data_path, file_name, skin, "")
+## The browser chooses among the catalogue's vehicles (VehicleCatalogServer), in their livery
+func _on_vehicle_browser_vehicle_chosen(chosen: VehicleData) -> void:
     match _vehicle_choice:
         VehicleChoice.CHANGE:
             change_vehicle(chosen)

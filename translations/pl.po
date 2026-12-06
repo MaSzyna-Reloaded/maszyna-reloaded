@@ -2099,6 +2099,21 @@ msgstr "Odwróć"
 msgid "All vehicles"
 msgstr "Wszystkie pojazdy"
 
+msgid "By manufacturer designation"
+msgstr "Według oznaczenia producenta"
+
+msgid "By carrier designation"
+msgstr "Według oznaczenia przewoźnika"
+
+msgid "What the vehicles are grouped by"
+msgstr "Według czego grupowane są pojazdy"
+
+msgid "No designation"
+msgstr "Bez oznaczenia"
+
+msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
+msgstr "Słowa z nazwy tekstury malowania lub jego opisu; >1990 i <1990 dla roku rewizji, | przed każdym ze słów alternatywnych, ! przed słowem do pominięcia"
+
 msgid "Electric locos"
 msgstr "Lokomotywy elektryczne"
 
@@ -2132,17 +2147,17 @@ msgstr "Autobusy"
 msgid "Cars"
 msgstr "Samochody"
 
-msgid "People"
-msgstr "Ludzie"
+msgid "Passenger cars"
+msgstr "Wagony osobowe"
 
-msgid "Animals"
-msgstr "Zwierzęta"
+msgid "Freight cars"
+msgstr "Wagony towarowe"
 
-msgid "Carriages"
-msgstr "Wagony"
+msgid "Special vehicles"
+msgstr "Pojazdy specjalne"
 
-msgid "Unknown"
-msgstr "Nieznane"
+msgid "Other vehicles"
+msgstr "Inne pojazdy"
 
 msgid "%s leaves the trainset."
 msgstr "%s zostanie usunięty ze składu."

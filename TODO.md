@@ -5,11 +5,14 @@
 
 ## Scenery selector
 
-* The selector lists the providers' sceneries (`SceneryServer.scenery_list()`), but its vehicle
-  viewer and vehicle browser are MaSzyna's: the viewer builds MaSzyna's model and skins
-  (`show_vehicle(MaszynaVehicleData)`, the selector casts the trainset's `VehicleData` to it), the
-  browser lists `MaszynaVehiclesBank`. A vehicle of another catalogue provider needs the catalogue
-  to give a preview model and its vehicles by category (`VehicleCatalogServer`) first.
+* The selector lists the providers' sceneries (`SceneryServer.scenery_list()`) and the vehicle
+  browser the catalogue's types of vehicle (`VehicleCatalogServer.class_list()`), but its vehicle
+  viewer is MaSzyna's: it builds MaSzyna's model and skins (`show_vehicle(MaszynaVehicleData)`, the
+  selector casts the trainset's `VehicleData` to it). A vehicle of another catalogue provider needs
+  the catalogue to give a preview model first.
+* The vehicle browser shows none of the original launcher's miniatures: the category's, the
+  group's and the skin's `textures/mini/<name>.bmp` (the second field of a `!=` line, the group and
+  miniature fields of a skin line, `textures/mini/other` for none - launcher/textures_scanner.cpp).
 * A tile's tooltip shows the vehicle as the catalogue finds it (`VehicleData.vehicle`,
   `dynamic/pkp/su42_v1/su42`), not the directory alone as before.
 

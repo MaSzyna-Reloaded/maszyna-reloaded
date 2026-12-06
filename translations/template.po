@@ -2009,6 +2009,21 @@ msgstr ""
 msgid "All vehicles"
 msgstr ""
 
+msgid "By texture group"
+msgstr ""
+
+msgid "By vehicle type"
+msgstr ""
+
+msgid "What the skins are grouped by"
+msgstr ""
+
+msgid "No group"
+msgstr ""
+
+msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
+msgstr ""
+
 msgid "Electric locos"
 msgstr ""
 

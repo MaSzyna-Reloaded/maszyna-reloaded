@@ -1305,6 +1305,22 @@
                     "type": "float",
                     "hint": "range",
                     "hint_string": "100,100000,100,suffix:m"
+                },
+                {
+                    "title": "Held zoom",
+                    "store": "project",
+                    "key": "reloaded/camera/zoom_hold",
+                    "type": "float",
+                    "hint": "range",
+                    "hint_string": "1.5,8,0.1,suffix:×"
+                },
+                {
+                    "title": "Zoom step",
+                    "store": "project",
+                    "key": "reloaded/camera/zoom_step",
+                    "type": "float",
+                    "hint": "range",
+                    "hint_string": "2,50,1,suffix:%"
                 }
             ]
         },

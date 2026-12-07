@@ -1610,6 +1610,12 @@ msgstr "外部视角最大距离"
 msgid "Follow jump distance"
 msgstr "跟随跳转距离"
 
+msgid "Held zoom"
+msgstr "按住时的放大倍数"
+
+msgid "Zoom step"
+msgstr "缩放步长"
+
 msgid "Simulation"
 msgstr "模拟"
 

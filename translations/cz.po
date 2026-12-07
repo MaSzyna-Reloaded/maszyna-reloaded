@@ -1610,6 +1610,12 @@ msgstr "Maximální vzdálenost vnějšího pohledu"
 msgid "Follow jump distance"
 msgstr "Vzdálenost skoku při sledování"
 
+msgid "Held zoom"
+msgstr "Přiblížení při podržení"
+
+msgid "Zoom step"
+msgstr "Krok přiblížení"
+
 msgid "Simulation"
 msgstr "Simulace"
 

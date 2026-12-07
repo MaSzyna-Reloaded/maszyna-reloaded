@@ -1625,6 +1625,12 @@ msgstr ""
 msgid "Follow jump distance"
 msgstr ""
 
+msgid "Held zoom"
+msgstr ""
+
+msgid "Zoom step"
+msgstr ""
+
 msgid "Simulation"
 msgstr ""
 

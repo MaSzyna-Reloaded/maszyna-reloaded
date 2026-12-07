@@ -1610,6 +1610,12 @@ msgstr "Külső nézet legnagyobb távolsága"
 msgid "Follow jump distance"
 msgstr "Követési ugrás távolsága"
 
+msgid "Held zoom"
+msgstr "Nagyítás nyomva tartáskor"
+
+msgid "Zoom step"
+msgstr "Nagyítási lépésköz"
+
 msgid "Simulation"
 msgstr "Szimuláció"
 

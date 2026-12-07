@@ -1625,6 +1625,12 @@ msgstr "Maksymalna odległość widoku zewnętrznego"
 msgid "Follow jump distance"
 msgstr "Odległość przeskoku przy śledzeniu"
 
+msgid "Held zoom"
+msgstr "Przybliżenie po przytrzymaniu"
+
+msgid "Zoom step"
+msgstr "Krok przybliżenia"
+
 msgid "Simulation"
 msgstr "Symulacja"
 

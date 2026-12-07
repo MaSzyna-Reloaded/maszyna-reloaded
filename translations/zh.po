@@ -1616,6 +1616,12 @@ msgstr "按住时的放大倍数"
 msgid "Zoom step"
 msgstr "缩放步长"
 
+msgid "Invert mouse horizontally"
+msgstr "水平反转鼠标"
+
+msgid "Invert mouse vertically"
+msgstr "垂直反转鼠标"
+
 msgid "Simulation"
 msgstr "模拟"
 

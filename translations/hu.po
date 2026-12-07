@@ -1616,6 +1616,12 @@ msgstr "Nagyítás nyomva tartáskor"
 msgid "Zoom step"
 msgstr "Nagyítási lépésköz"
 
+msgid "Invert mouse horizontally"
+msgstr "Egér vízszintes megfordítása"
+
+msgid "Invert mouse vertically"
+msgstr "Egér függőleges megfordítása"
+
 msgid "Simulation"
 msgstr "Szimuláció"
 

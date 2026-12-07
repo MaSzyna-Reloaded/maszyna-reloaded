@@ -1616,6 +1616,12 @@ msgstr "Přiblížení při podržení"
 msgid "Zoom step"
 msgstr "Krok přiblížení"
 
+msgid "Invert mouse horizontally"
+msgstr "Obrátit myš vodorovně"
+
+msgid "Invert mouse vertically"
+msgstr "Obrátit myš svisle"
+
 msgid "Simulation"
 msgstr "Simulace"
 

@@ -1631,6 +1631,12 @@ msgstr "Przybliżenie po przytrzymaniu"
 msgid "Zoom step"
 msgstr "Krok przybliżenia"
 
+msgid "Invert mouse horizontally"
+msgstr "Odwróć mysz w poziomie"
+
+msgid "Invert mouse vertically"
+msgstr "Odwróć mysz w pionie"
+
 msgid "Simulation"
 msgstr "Symulacja"
 

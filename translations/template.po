@@ -1631,6 +1631,12 @@ msgstr ""
 msgid "Zoom step"
 msgstr ""
 
+msgid "Invert mouse horizontally"
+msgstr ""
+
+msgid "Invert mouse vertically"
+msgstr ""
+
 msgid "Simulation"
 msgstr ""
 

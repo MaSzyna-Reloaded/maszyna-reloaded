@@ -1321,6 +1321,18 @@
                     "type": "float",
                     "hint": "range",
                     "hint_string": "2,50,1,suffix:%"
+                },
+                {
+                    "title": "Invert mouse horizontally",
+                    "store": "project",
+                    "key": "reloaded/camera/invert_mouse_x",
+                    "type": "bool"
+                },
+                {
+                    "title": "Invert mouse vertically",
+                    "store": "project",
+                    "key": "reloaded/camera/invert_mouse_y",
+                    "type": "bool"
                 }
             ]
         },

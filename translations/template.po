@@ -2400,6 +2400,24 @@ msgstr ""
 msgid "Lower pantograph B"
 msgstr ""
 
+msgid "Select pantograph A"
+msgstr ""
+
+msgid "Select pantograph B"
+msgstr ""
+
+msgid "Raise pantograph A with the switch in the cab"
+msgstr ""
+
+msgid "Lower pantograph A with the switch in the cab"
+msgstr ""
+
+msgid "Raise pantograph B with the switch in the cab"
+msgstr ""
+
+msgid "Lower pantograph B with the switch in the cab"
+msgstr ""
+
 msgid "Switch on converter"
 msgstr ""
 

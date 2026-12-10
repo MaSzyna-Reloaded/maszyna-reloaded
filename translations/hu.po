@@ -2299,3 +2299,21 @@ msgstr ""
 
 msgid "Permanently coupled"
 msgstr ""
+
+msgid "Select pantograph A"
+msgstr "A áramszedő kiválasztása"
+
+msgid "Select pantograph B"
+msgstr "B áramszedő kiválasztása"
+
+msgid "Raise pantograph A with the switch in the cab"
+msgstr "A áramszedő felengedése a vezetőfülke kapcsolójával"
+
+msgid "Lower pantograph A with the switch in the cab"
+msgstr "A áramszedő leeresztése a vezetőfülke kapcsolójával"
+
+msgid "Raise pantograph B with the switch in the cab"
+msgstr "B áramszedő felengedése a vezetőfülke kapcsolójával"
+
+msgid "Lower pantograph B with the switch in the cab"
+msgstr "B áramszedő leeresztése a vezetőfülke kapcsolójával"

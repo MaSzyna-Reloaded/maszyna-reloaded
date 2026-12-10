@@ -26,3 +26,5 @@ __pycache__/
 /addons/terrain_3d
 /addons/gnd_sfx
 .direnv/
+# JetBrains IDE project settings
+/.idea/

@@ -2323,3 +2323,21 @@ msgstr ""
 
 msgid "Permanently coupled"
 msgstr ""
+
+msgid "Select pantograph A"
+msgstr "选择受电弓 A"
+
+msgid "Select pantograph B"
+msgstr "选择受电弓 B"
+
+msgid "Raise pantograph A with the switch in the cab"
+msgstr "用司机室内的开关升起受电弓 A"
+
+msgid "Lower pantograph A with the switch in the cab"
+msgstr "用司机室内的开关降下受电弓 A"
+
+msgid "Raise pantograph B with the switch in the cab"
+msgstr "用司机室内的开关升起受电弓 B"
+
+msgid "Lower pantograph B with the switch in the cab"
+msgstr "用司机室内的开关降下受电弓 B"

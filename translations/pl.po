@@ -2424,6 +2424,24 @@ msgstr "Podnieść pantograf B"
 msgid "Lower pantograph B"
 msgstr "Opuścić pantograf B"
 
+msgid "Select pantograph A"
+msgstr "Wybrać pantograf A"
+
+msgid "Select pantograph B"
+msgstr "Wybrać pantograf B"
+
+msgid "Raise pantograph A with the switch in the cab"
+msgstr "Podnieść pantograf A przełącznikiem w kabinie"
+
+msgid "Lower pantograph A with the switch in the cab"
+msgstr "Opuścić pantograf A przełącznikiem w kabinie"
+
+msgid "Raise pantograph B with the switch in the cab"
+msgstr "Podnieść pantograf B przełącznikiem w kabinie"
+
+msgid "Lower pantograph B with the switch in the cab"
+msgstr "Opuścić pantograf B przełącznikiem w kabinie"
+
 msgid "Switch on converter"
 msgstr "Włączyć przetwornicę"
 

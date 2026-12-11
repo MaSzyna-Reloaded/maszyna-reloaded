@@ -1301,6 +1301,33 @@ msgstr "Textúraminőség"
 msgid "Cab texture quality"
 msgstr "Fülketextúra-minőség"
 
+msgid "Multi-bounce ambient occlusion"
+msgstr "Többszörös visszaverődésű környezeti takarás"
+
+msgid "Sun contact shadows"
+msgstr "Napfény kontaktárnyékai"
+
+msgid "Texture streaming"
+msgstr "Textúrastreamelés"
+
+msgid "Texture memory budget"
+msgstr "Textúramemória-keret"
+
+msgid "Texture memory budget size"
+msgstr "Textúramemória-keret mérete"
+
+msgid "512 MB"
+msgstr "512 MB"
+
+msgid "1 GB"
+msgstr "1 GB"
+
+msgid "2 GB"
+msgstr "2 GB"
+
+msgid "4 GB"
+msgstr "4 GB"
+
 msgid "Low"
 msgstr "Alacsony"
 

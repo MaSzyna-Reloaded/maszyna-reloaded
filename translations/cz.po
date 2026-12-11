@@ -1301,6 +1301,33 @@ msgstr "Kvalita textur"
 msgid "Cab texture quality"
 msgstr "Kvalita textur kabiny"
 
+msgid "Multi-bounce ambient occlusion"
+msgstr "Vícenásobné odrazy okluze okolí"
+
+msgid "Sun contact shadows"
+msgstr "Kontaktní stíny slunce"
+
+msgid "Texture streaming"
+msgstr "Streamování textur"
+
+msgid "Texture memory budget"
+msgstr "Limit paměti textur"
+
+msgid "Texture memory budget size"
+msgstr "Velikost limitu paměti textur"
+
+msgid "512 MB"
+msgstr "512 MB"
+
+msgid "1 GB"
+msgstr "1 GB"
+
+msgid "2 GB"
+msgstr "2 GB"
+
+msgid "4 GB"
+msgstr "4 GB"
+
 msgid "Low"
 msgstr "Nízká"
 

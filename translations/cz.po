@@ -1358,6 +1358,30 @@ msgstr "Dělení stínů 2"
 msgid "Shadow split 3"
 msgstr "Dělení stínů 3"
 
+msgid "Cab shadow distance"
+msgstr "Dosah stínů v kabině"
+
+msgid "Cab shadow blur"
+msgstr "Rozostření stínů v kabině"
+
+msgid "Cab shadow opacity"
+msgstr "Krytí stínů v kabině"
+
+msgid "Cab shadow bias"
+msgstr "Posun stínů v kabině"
+
+msgid "Cab shadow normal bias"
+msgstr "Posun stínů podél normály v kabině"
+
+msgid "Cab shadow split 1"
+msgstr "Dělení stínů v kabině 1"
+
+msgid "Cab shadow split 2"
+msgstr "Dělení stínů v kabině 2"
+
+msgid "Cab shadow split 3"
+msgstr "Dělení stínů v kabině 3"
+
 msgid "Lights off"
 msgstr "Světla vypnuta"
 

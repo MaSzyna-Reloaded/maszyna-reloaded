@@ -757,6 +757,78 @@
                     "hint": "range",
                     "hint_string": "0.05,4,0.05,suffix:m",
                     "advanced": true
+                },
+                {
+                    "title": "Cab shadow distance",
+                    "store": "project",
+                    "key": "reloaded/cabin/shadows/max_distance",
+                    "type": "float",
+                    "hint": "range",
+                    "hint_string": "0,10000,1,suffix:m",
+                    "advanced": true
+                },
+                {
+                    "title": "Cab shadow blur",
+                    "store": "project",
+                    "key": "reloaded/cabin/shadows/blur",
+                    "type": "float",
+                    "hint": "range",
+                    "hint_string": "0,10,0.01,or_greater",
+                    "advanced": true
+                },
+                {
+                    "title": "Cab shadow opacity",
+                    "store": "project",
+                    "key": "reloaded/cabin/shadows/opacity",
+                    "type": "float",
+                    "hint": "range",
+                    "hint_string": "0,1,0.01",
+                    "advanced": true
+                },
+                {
+                    "title": "Cab shadow bias",
+                    "store": "project",
+                    "key": "reloaded/cabin/shadows/bias",
+                    "type": "float",
+                    "hint": "range",
+                    "hint_string": "0,10,0.001,or_greater",
+                    "advanced": true
+                },
+                {
+                    "title": "Cab shadow normal bias",
+                    "store": "project",
+                    "key": "reloaded/cabin/shadows/normal_bias",
+                    "type": "float",
+                    "hint": "range",
+                    "hint_string": "0,32,0.001,or_greater",
+                    "advanced": true
+                },
+                {
+                    "title": "Cab shadow split 1",
+                    "store": "project",
+                    "key": "reloaded/cabin/shadows/split_1",
+                    "type": "float",
+                    "hint": "range",
+                    "hint_string": "0,1,0.001",
+                    "advanced": true
+                },
+                {
+                    "title": "Cab shadow split 2",
+                    "store": "project",
+                    "key": "reloaded/cabin/shadows/split_2",
+                    "type": "float",
+                    "hint": "range",
+                    "hint_string": "0,1,0.001",
+                    "advanced": true
+                },
+                {
+                    "title": "Cab shadow split 3",
+                    "store": "project",
+                    "key": "reloaded/cabin/shadows/split_3",
+                    "type": "float",
+                    "hint": "range",
+                    "hint_string": "0,1,0.001",
+                    "advanced": true
                 }
             ]
         },

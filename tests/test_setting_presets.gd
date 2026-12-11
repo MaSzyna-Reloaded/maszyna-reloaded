@@ -27,6 +27,10 @@ const FILMIC_OWN: PackedStringArray = [
     "render/film_grain_enabled",
     "project_settings/reloaded/shadows/texture_quality",
     "project_settings/reloaded/shadows/positional_texture_quality",
+    "project_settings/reloaded/cabin/shadows/max_distance",
+    "project_settings/reloaded/cabin/shadows/split_1",
+    "project_settings/reloaded/cabin/shadows/split_2",
+    "project_settings/reloaded/cabin/shadows/split_3",
     "project_settings/maszyna/scenery/lights/mode",
 ]
 ## A value of a range hint_string may pass its maximum

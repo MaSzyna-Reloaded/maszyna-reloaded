@@ -1358,6 +1358,30 @@ msgstr "Árnyékfelosztás 2"
 msgid "Shadow split 3"
 msgstr "Árnyékfelosztás 3"
 
+msgid "Cab shadow distance"
+msgstr "Árnyéktávolság a vezetőfülkében"
+
+msgid "Cab shadow blur"
+msgstr "Árnyékelmosás a vezetőfülkében"
+
+msgid "Cab shadow opacity"
+msgstr "Árnyék átlátszatlansága a vezetőfülkében"
+
+msgid "Cab shadow bias"
+msgstr "Árnyékeltolás a vezetőfülkében"
+
+msgid "Cab shadow normal bias"
+msgstr "Árnyék normál menti eltolása a vezetőfülkében"
+
+msgid "Cab shadow split 1"
+msgstr "Árnyékfelosztás a vezetőfülkében 1"
+
+msgid "Cab shadow split 2"
+msgstr "Árnyékfelosztás a vezetőfülkében 2"
+
+msgid "Cab shadow split 3"
+msgstr "Árnyékfelosztás a vezetőfülkében 3"
+
 msgid "Lights off"
 msgstr "Fények kikapcsolva"
 

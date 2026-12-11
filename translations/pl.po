@@ -1373,6 +1373,30 @@ msgstr "Podział cieni 2"
 msgid "Shadow split 3"
 msgstr "Podział cieni 3"
 
+msgid "Cab shadow distance"
+msgstr "Zasięg cieni w kabinie"
+
+msgid "Cab shadow blur"
+msgstr "Rozmycie cieni w kabinie"
+
+msgid "Cab shadow opacity"
+msgstr "Krycie cieni w kabinie"
+
+msgid "Cab shadow bias"
+msgstr "Przesunięcie cieni w kabinie"
+
+msgid "Cab shadow normal bias"
+msgstr "Przesunięcie cieni wzdłuż normalnej w kabinie"
+
+msgid "Cab shadow split 1"
+msgstr "Podział cieni w kabinie 1"
+
+msgid "Cab shadow split 2"
+msgstr "Podział cieni w kabinie 2"
+
+msgid "Cab shadow split 3"
+msgstr "Podział cieni w kabinie 3"
+
 msgid "Lights off"
 msgstr "Światła wyłączone"
 

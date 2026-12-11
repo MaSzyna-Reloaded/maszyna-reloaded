@@ -1373,6 +1373,30 @@ msgstr ""
 msgid "Shadow split 3"
 msgstr ""
 
+msgid "Cab shadow distance"
+msgstr ""
+
+msgid "Cab shadow blur"
+msgstr ""
+
+msgid "Cab shadow opacity"
+msgstr ""
+
+msgid "Cab shadow bias"
+msgstr ""
+
+msgid "Cab shadow normal bias"
+msgstr ""
+
+msgid "Cab shadow split 1"
+msgstr ""
+
+msgid "Cab shadow split 2"
+msgstr ""
+
+msgid "Cab shadow split 3"
+msgstr ""
+
 msgid "Lights off"
 msgstr ""
 

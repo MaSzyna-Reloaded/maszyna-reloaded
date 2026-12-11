@@ -1358,6 +1358,30 @@ msgstr "阴影分割 2"
 msgid "Shadow split 3"
 msgstr "阴影分割 3"
 
+msgid "Cab shadow distance"
+msgstr "驾驶室阴影距离"
+
+msgid "Cab shadow blur"
+msgstr "驾驶室阴影模糊"
+
+msgid "Cab shadow opacity"
+msgstr "驾驶室阴影不透明度"
+
+msgid "Cab shadow bias"
+msgstr "驾驶室阴影偏移"
+
+msgid "Cab shadow normal bias"
+msgstr "驾驶室阴影法线偏移"
+
+msgid "Cab shadow split 1"
+msgstr "驾驶室阴影分割 1"
+
+msgid "Cab shadow split 2"
+msgstr "驾驶室阴影分割 2"
+
+msgid "Cab shadow split 3"
+msgstr "驾驶室阴影分割 3"
+
 msgid "Lights off"
 msgstr "关闭灯光"
 

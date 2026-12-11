@@ -1316,6 +1316,33 @@ msgstr ""
 msgid "Cab texture quality"
 msgstr ""
 
+msgid "Multi-bounce ambient occlusion"
+msgstr ""
+
+msgid "Sun contact shadows"
+msgstr ""
+
+msgid "Texture streaming"
+msgstr ""
+
+msgid "Texture memory budget"
+msgstr ""
+
+msgid "Texture memory budget size"
+msgstr ""
+
+msgid "512 MB"
+msgstr ""
+
+msgid "1 GB"
+msgstr ""
+
+msgid "2 GB"
+msgstr ""
+
+msgid "4 GB"
+msgstr ""
+
 msgid "Low"
 msgstr ""
 

@@ -1301,6 +1301,33 @@ msgstr "纹理质量"
 msgid "Cab texture quality"
 msgstr "驾驶室纹理质量"
 
+msgid "Multi-bounce ambient occlusion"
+msgstr "多次反弹环境光遮蔽"
+
+msgid "Sun contact shadows"
+msgstr "太阳接触阴影"
+
+msgid "Texture streaming"
+msgstr "纹理流式加载"
+
+msgid "Texture memory budget"
+msgstr "纹理内存预算"
+
+msgid "Texture memory budget size"
+msgstr "纹理内存预算大小"
+
+msgid "512 MB"
+msgstr "512 MB"
+
+msgid "1 GB"
+msgstr "1 GB"
+
+msgid "2 GB"
+msgstr "2 GB"
+
+msgid "4 GB"
+msgstr "4 GB"
+
 msgid "Low"
 msgstr "低"
 

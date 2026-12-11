@@ -139,6 +139,13 @@
                     "default": true
                 },
                 {
+                    "title": "Multi-bounce ambient occlusion",
+                    "store": "project",
+                    "key": "rendering/lights_and_shadows/multi_bounce_occlusion/enabled",
+                    "type": "bool",
+                    "restart_required": true
+                },
+                {
                     "title": "Indirect lighting (SSIL)",
                     "store": "user",
                     "section": "render",
@@ -153,6 +160,12 @@
                     "key": "ssr_enabled",
                     "type": "bool",
                     "default": true
+                },
+                {
+                    "title": "Sun contact shadows",
+                    "store": "project",
+                    "key": "rendering/lights_and_shadows/contact_shadow/enabled",
+                    "type": "bool"
                 },
                 {
                     "title": "Volumetric fog",
@@ -374,6 +387,32 @@
                     "hint_string": "Low:1024,Medium:2048,High:4096,Maximum:8192",
                     "advanced": true,
                     "restart_required": true
+                },
+                {
+                    "title": "Texture streaming",
+                    "store": "project",
+                    "key": "rendering/textures/streaming/enabled",
+                    "type": "bool",
+                    "advanced": true,
+                    "restart_required": true
+                },
+                {
+                    "title": "Texture memory budget",
+                    "store": "project",
+                    "key": "rendering/textures/streaming/memory_budget_enabled",
+                    "type": "bool",
+                    "advanced": true,
+                    "depends_on": "rendering/textures/streaming/enabled"
+                },
+                {
+                    "title": "Texture memory budget size",
+                    "store": "project",
+                    "key": "rendering/textures/streaming/memory_budget_mb",
+                    "type": "int",
+                    "hint": "enum",
+                    "hint_string": "512 MB:512,1 GB:1024,2 GB:2048,4 GB:4096",
+                    "advanced": true,
+                    "depends_on": "rendering/textures/streaming/memory_budget_enabled"
                 }
             ]
         },
@@ -1419,7 +1458,11 @@
                     "reloaded/smoke/dynamic/distance": 600.0,
                     "reloaded/smoke/dynamic/max_particles": 500,
                     "reloaded/smoke/static/distance": 600.0,
-                    "reloaded/smoke/static/max_particles": 125
+                    "reloaded/smoke/static/max_particles": 125,
+                    "rendering/lights_and_shadows/multi_bounce_occlusion/enabled": false,
+                    "rendering/lights_and_shadows/contact_shadow/enabled": false,
+                    "rendering/textures/streaming/memory_budget_enabled": true,
+                    "rendering/textures/streaming/memory_budget_mb": 512
                 }
             }
         },
@@ -1462,7 +1505,11 @@
                     "reloaded/smoke/dynamic/distance": 1000.0,
                     "reloaded/smoke/dynamic/max_particles": 1000,
                     "reloaded/smoke/static/distance": 1000.0,
-                    "reloaded/smoke/static/max_particles": 250
+                    "reloaded/smoke/static/max_particles": 250,
+                    "rendering/lights_and_shadows/multi_bounce_occlusion/enabled": true,
+                    "rendering/lights_and_shadows/contact_shadow/enabled": true,
+                    "rendering/textures/streaming/memory_budget_enabled": true,
+                    "rendering/textures/streaming/memory_budget_mb": 1024
                 }
             }
         },
@@ -1505,7 +1552,11 @@
                     "reloaded/smoke/dynamic/distance": 1500.0,
                     "reloaded/smoke/dynamic/max_particles": 2000,
                     "reloaded/smoke/static/distance": 1500.0,
-                    "reloaded/smoke/static/max_particles": 500
+                    "reloaded/smoke/static/max_particles": 500,
+                    "rendering/lights_and_shadows/multi_bounce_occlusion/enabled": true,
+                    "rendering/lights_and_shadows/contact_shadow/enabled": true,
+                    "rendering/textures/streaming/memory_budget_enabled": false,
+                    "rendering/textures/streaming/memory_budget_mb": 2048
                 }
             }
         },
@@ -1548,7 +1599,11 @@
                     "reloaded/smoke/dynamic/distance": 2500.0,
                     "reloaded/smoke/dynamic/max_particles": 4000,
                     "reloaded/smoke/static/distance": 2500.0,
-                    "reloaded/smoke/static/max_particles": 1000
+                    "reloaded/smoke/static/max_particles": 1000,
+                    "rendering/lights_and_shadows/multi_bounce_occlusion/enabled": true,
+                    "rendering/lights_and_shadows/contact_shadow/enabled": true,
+                    "rendering/textures/streaming/memory_budget_enabled": false,
+                    "rendering/textures/streaming/memory_budget_mb": 4096
                 }
             }
         },
@@ -1591,7 +1646,11 @@
                     "reloaded/smoke/dynamic/distance": 2500.0,
                     "reloaded/smoke/dynamic/max_particles": 4000,
                     "reloaded/smoke/static/distance": 2500.0,
-                    "reloaded/smoke/static/max_particles": 1000
+                    "reloaded/smoke/static/max_particles": 1000,
+                    "rendering/lights_and_shadows/multi_bounce_occlusion/enabled": true,
+                    "rendering/lights_and_shadows/contact_shadow/enabled": true,
+                    "rendering/textures/streaming/memory_budget_enabled": false,
+                    "rendering/textures/streaming/memory_budget_mb": 4096
                 }
             }
         }

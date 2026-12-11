@@ -2323,3 +2323,21 @@ msgstr ""
 
 msgid "Permanently coupled"
 msgstr ""
+
+msgid "Select pantograph A"
+msgstr "Zvolit pantograf A"
+
+msgid "Select pantograph B"
+msgstr "Zvolit pantograf B"
+
+msgid "Raise pantograph A with the switch in the cab"
+msgstr "Zvednout pantograf A přepínačem v kabině"
+
+msgid "Lower pantograph A with the switch in the cab"
+msgstr "Spustit pantograf A přepínačem v kabině"
+
+msgid "Raise pantograph B with the switch in the cab"
+msgstr "Zvednout pantograf B přepínačem v kabině"
+
+msgid "Lower pantograph B with the switch in the cab"
+msgstr "Spustit pantograf B přepínačem v kabině"

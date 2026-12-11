@@ -1316,6 +1316,33 @@ msgstr "Jakość tekstur"
 msgid "Cab texture quality"
 msgstr "Jakość tekstur kabiny"
 
+msgid "Multi-bounce ambient occlusion"
+msgstr "Wielokrotne odbicia okluzji otoczenia"
+
+msgid "Sun contact shadows"
+msgstr "Cienie kontaktowe słońca"
+
+msgid "Texture streaming"
+msgstr "Strumieniowanie tekstur"
+
+msgid "Texture memory budget"
+msgstr "Limit pamięci tekstur"
+
+msgid "Texture memory budget size"
+msgstr "Wielkość limitu pamięci tekstur"
+
+msgid "512 MB"
+msgstr "512 MB"
+
+msgid "1 GB"
+msgstr "1 GB"
+
+msgid "2 GB"
+msgstr "2 GB"
+
+msgid "4 GB"
+msgstr "4 GB"
+
 msgid "Low"
 msgstr "Niska"
 

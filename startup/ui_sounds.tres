@@ -15,7 +15,7 @@ volume_db = -6.0
 [sub_resource type="SfxEvent" id="Resource_03dbj"]
 clips = Array[SfxClip]([SubResource("Resource_oh0eu")])
 master_track = SubResource("Resource_vevx3")
-name = &"apply_skin"
+event_name = &"apply_skin"
 
 [sub_resource type="SfxClip" id="Resource_7ro3s"]
 stream = ExtResource("7_hfnyv")
@@ -26,7 +26,7 @@ track_name = &"Master"
 [sub_resource type="SfxEvent" id="Resource_y5u82"]
 clips = Array[SfxClip]([SubResource("Resource_7ro3s")])
 master_track = SubResource("Resource_kr74s")
-name = &"list_item_click"
+event_name = &"list_item_click"
 
 [sub_resource type="SfxClip" id="Resource_37mny"]
 stream = ExtResource("7_hfnyv")
@@ -37,7 +37,7 @@ track_name = &"Master"
 [sub_resource type="SfxEvent" id="Resource_oaw4f"]
 clips = Array[SfxClip]([SubResource("Resource_37mny")])
 master_track = SubResource("Resource_j33e7")
-name = &"back_button"
+event_name = &"back_button"
 
 [sub_resource type="SfxClip" id="Resource_8w68i"]
 stream = ExtResource("8_7ro3s")
@@ -48,7 +48,7 @@ track_name = &"Master"
 [sub_resource type="SfxEvent" id="Resource_1iwg4"]
 clips = Array[SfxClip]([SubResource("Resource_8w68i")])
 master_track = SubResource("Resource_lbdpe")
-name = &"list_item_hover"
+event_name = &"list_item_hover"
 
 [sub_resource type="SfxClip" id="Resource_vclkc"]
 stream = ExtResource("7_hfnyv")
@@ -59,7 +59,7 @@ track_name = &"Master"
 [sub_resource type="SfxEvent" id="Resource_vclke"]
 clips = Array[SfxClip]([SubResource("Resource_vclkc")])
 master_track = SubResource("Resource_vclkt")
-name = &"vehicle_click"
+event_name = &"vehicle_click"
 
 [sub_resource type="SfxClip" id="Resource_sclkc"]
 stream = ExtResource("7_hfnyv")
@@ -70,7 +70,7 @@ track_name = &"Master"
 [sub_resource type="SfxEvent" id="Resource_sclke"]
 clips = Array[SfxClip]([SubResource("Resource_sclkc")])
 master_track = SubResource("Resource_sclkt")
-name = &"skin_click"
+event_name = &"skin_click"
 
 [sub_resource type="SfxClip" id="Resource_vhovc"]
 stream = ExtResource("8_7ro3s")
@@ -81,7 +81,7 @@ track_name = &"Master"
 [sub_resource type="SfxEvent" id="Resource_vhove"]
 clips = Array[SfxClip]([SubResource("Resource_vhovc")])
 master_track = SubResource("Resource_vhovt")
-name = &"vehicle_hover"
+event_name = &"vehicle_hover"
 
 [sub_resource type="SfxClip" id="Resource_shovc"]
 stream = ExtResource("8_7ro3s")
@@ -92,7 +92,7 @@ track_name = &"Master"
 [sub_resource type="SfxEvent" id="Resource_shove"]
 clips = Array[SfxClip]([SubResource("Resource_shovc")])
 master_track = SubResource("Resource_shovt")
-name = &"skin_hover"
+event_name = &"skin_hover"
 
 [sub_resource type="SfxClip" id="Resource_ldscc"]
 stream = ExtResource("4_j33e7")
@@ -104,7 +104,7 @@ volume_db = -6.0
 [sub_resource type="SfxEvent" id="Resource_ldsce"]
 clips = Array[SfxClip]([SubResource("Resource_ldscc")])
 master_track = SubResource("Resource_ldsct")
-name = &"load_scenery"
+event_name = &"load_scenery"
 
 [sub_resource type="SfxClip" id="Resource_kstrc"]
 stream = ExtResource("9_kstrk")
@@ -115,7 +115,7 @@ track_name = &"Master"
 [sub_resource type="SfxEvent" id="Resource_kstre"]
 clips = Array[SfxClip]([SubResource("Resource_kstrc")])
 master_track = SubResource("Resource_kstrt")
-name = &"keystroke"
+event_name = &"keystroke"
 
 [sub_resource type="SfxClip" id="Resource_cfocc"]
 stream = ExtResource("9_kstrk")
@@ -126,7 +126,7 @@ track_name = &"Master"
 [sub_resource type="SfxEvent" id="Resource_cfoce"]
 clips = Array[SfxClip]([SubResource("Resource_cfocc")])
 master_track = SubResource("Resource_cfoct")
-name = &"change_focus"
+event_name = &"change_focus"
 
 [sub_resource type="SfxClip" id="Resource_nackc"]
 stream = ExtResource("4_j33e7")
@@ -138,7 +138,7 @@ volume_db = -6.0
 [sub_resource type="SfxEvent" id="Resource_nacke"]
 clips = Array[SfxClip]([SubResource("Resource_nackc")])
 master_track = SubResource("Resource_nackt")
-name = &"notice_acknowledged"
+event_name = &"notice_acknowledged"
 
 [resource]
 events = Array[SfxEvent]([SubResource("Resource_03dbj"), SubResource("Resource_y5u82"), SubResource("Resource_oaw4f"), SubResource("Resource_1iwg4"), SubResource("Resource_vclke"), SubResource("Resource_sclke"), SubResource("Resource_vhove"), SubResource("Resource_shove"), SubResource("Resource_ldsce"), SubResource("Resource_kstre"), SubResource("Resource_cfoce"), SubResource("Resource_nacke")])

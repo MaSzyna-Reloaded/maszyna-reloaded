@@ -135,7 +135,7 @@ compile-debug compile-release compile-profiling compile-release-symbols compile-
 # RELOADED_TERRAIN of reloaded-terrain (github.com/MaSzyna-Reloaded/reloaded-terrain, tags
 # YYMMDDHHMM) - its reloaded-terrain-<tag>.zip, of which addons/terrain_3d is unzipped here. Nothing
 # here builds Terrain3D.
-RELOADED_TERRAIN:=2610152101
+RELOADED_TERRAIN:=2612131351
 RELOADED_TERRAIN_ZIP:=https://github.com/MaSzyna-Reloaded/reloaded-terrain/releases/download/$(RELOADED_TERRAIN)/reloaded-terrain-$(RELOADED_TERRAIN).zip
 terrain3d:
 	curl -fsSL -o .reloaded-terrain.zip $(RELOADED_TERRAIN_ZIP)

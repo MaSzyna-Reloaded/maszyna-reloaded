@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dihs5l1flau0e" path="res://ui/switch_off_small.svg" id="8_switch_off_small"]
 [ext_resource type="FontVariation" path="res://ui/fonts/vend_sans_medium.tres" id="9_font"]
 [ext_resource type="StyleBox" path="res://ui/ui_tooltip.tres" id="10_tooltip"]
+[ext_resource type="Texture2D" uid="uid://bmk4ssn3fhmu5" path="res://ui/reset_icon.svg" id="11_reset"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup_hover"]
 bg_color = Color(0.35, 0.55, 0.9, 0.22)
@@ -415,6 +416,33 @@ PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
 PopupMenu/font_sizes/font_size = 15
 PopupMenu/styles/hover = SubResource("StyleBoxFlat_popup_hover")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_popup")
+SettingAdvanced/base_type = &"UIFoldable"
+SettingAdvancedSelected/base_type = &"UIFoldableSelected"
+SettingLine/base_type = &"HBoxContainer"
+SettingLine/constants/separation = 8
+SettingLines/base_type = &"VBoxContainer"
+SettingLines/constants/separation = 4
+SettingResetButton/base_type = &"UIIconButton"
+SettingResetButton/icons/icon = ExtResource("11_reset")
+SettingSelect/base_type = &"UISelect"
+SettingSelectCompact/base_type = &"UISelectCompact"
+SettingSlider/base_type = &"UISlider"
+SettingSliderCompact/base_type = &"UISliderCompact"
+SettingSwitch/base_type = &"UISwitch"
+SettingSwitchCompact/base_type = &"UISwitchCompact"
+SettingTitle/base_type = &"Label"
+SettingTitle/font_sizes/font_size = 16
+SettingTitleCompact/base_type = &"SettingTitle"
+SettingTitleCompact/font_sizes/font_size = 14
+SettingUnit/base_type = &"Label"
+SettingUnit/colors/font_color = Color(0.81, 0.88, 1, 0.8)
+SettingUnit/font_sizes/font_size = 14
+SettingUnitCompact/base_type = &"SettingUnit"
+SettingUnitCompact/font_sizes/font_size = 12
+SettingValueField/base_type = &"UITextField"
+SettingValueFieldCompact/base_type = &"UITextFieldCompact"
+SettingsRows/base_type = &"VBoxContainer"
+SettingsRows/constants/separation = 6
 TooltipLabel/colors/font_color = Color(0.92, 0.95, 1, 1)
 TooltipLabel/font_sizes/font_size = 14
 TooltipPanel/styles/panel = ExtResource("10_tooltip")

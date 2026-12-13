@@ -3,7 +3,7 @@ extends MaszynaGutTest
 ## The caches' settings: the maximum size chosen from the core's sizes, and the scenery loading
 ## cache, which is the core's switch of every cache
 
-const SETTING_CACHE_SIZE: PackedScene = preload("res://settings/setting_cache_size.tscn")
+const SETTING_CACHE_SIZE: PackedScene = preload("res://addons/libreloaded/settings_ui/setting_cache_size.tscn")
 const DECLARATIONS_SETTING: String = "reloaded/user_settings/declarations"
 ## UserSettings.hpp PROJECT_SETTINGS_SECTION
 const PROJECT_SETTINGS_SECTION: String = "project_settings"

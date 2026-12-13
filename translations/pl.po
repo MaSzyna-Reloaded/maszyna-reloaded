@@ -1724,9 +1724,6 @@ msgstr "Średnia"
 msgid "Filmic"
 msgstr "Filmowa"
 
-msgid "Custom"
-msgstr "Własna"
-
 msgid "Film grain"
 msgstr "Ziarno filmowe"
 
@@ -1765,12 +1762,6 @@ msgstr "Odrzucić zmiany?"
 
 msgid "Save the changes?"
 msgstr "Zapisać zmiany?"
-
-msgid "Advanced"
-msgstr "Zaawansowane"
-
-msgid "Reset to default"
-msgstr "Przywróć domyślną"
 
 msgid "Display"
 msgstr "Ekran"

@@ -1724,9 +1724,6 @@ msgstr ""
 msgid "Filmic"
 msgstr ""
 
-msgid "Custom"
-msgstr ""
-
 msgid "Film grain"
 msgstr ""
 
@@ -1764,12 +1761,6 @@ msgid "Discard the changes?"
 msgstr ""
 
 msgid "Save the changes?"
-msgstr ""
-
-msgid "Advanced"
-msgstr ""
-
-msgid "Reset to default"
 msgstr ""
 
 msgid "Display"

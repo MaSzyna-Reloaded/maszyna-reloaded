@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://settings/settings_page_section.gd" id="1_section"]
+[ext_resource type="Theme" uid="uid://cspx65q3xftyl" path="res://ui/ui_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://addons/libreloaded/settings_ui/settings_page.tscn" id="3_page"]
+
+[node name="SettingsPageSection" type="PanelContainer"]
+size_flags_horizontal = 3
+theme = ExtResource("2_theme")
+theme_type_variation = &"FocusSection"
+script = ExtResource("1_section")
+
+[node name="Page" parent="." instance=ExtResource("3_page")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="advanced_folded" from="Page" to="." method="_on_page_advanced_folded"]

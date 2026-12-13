@@ -7,7 +7,7 @@ extends MaszynaGutTest
 ## The choice stands above every section, shows the preset the settings match, "Custom" while they
 ## match none, and a choice of it sets the whole preset.
 
-const SETTING_PRESET: PackedScene = preload("res://settings/setting_preset.tscn")
+const SETTING_PRESET: PackedScene = preload("res://addons/libreloaded/settings_ui/setting_preset.tscn")
 const SETTINGS_SCREEN: PackedScene = preload("res://settings/settings_screen.tscn")
 ## The settings beside a game (F11)
 const SETTINGS_PANEL: PackedScene = preload("res://settings/settings_panel.tscn")

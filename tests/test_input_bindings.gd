@@ -337,7 +337,7 @@ func test_a_row_is_found_by_its_name_in_any_language() -> void:
 
 
 func test_the_search_shows_only_the_rows_found_and_the_keyboard_walks_them() -> void:
-    var page: SettingsPage = preload("res://settings/settings_page.tscn").instantiate()
+    var page: SettingsPage = preload("res://addons/libreloaded/settings_ui/settings_page.tscn").instantiate()
     remove_child(_row)
     page.add_row(_row)
     var other: SettingInput = SETTING_INPUT.instantiate()
@@ -351,7 +351,7 @@ func test_the_search_shows_only_the_rows_found_and_the_keyboard_walks_them() -> 
     page.filter_rows("dół")
     assert_false(_row.visible)
     assert_true(other.visible)
-    assert_eq(page._items(), [other] as Array[Control])
+    assert_eq(page.get_items(), [other] as Array[Control])
     page.filter_rows("")
     assert_true(_row.visible)
 

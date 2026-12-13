@@ -28,6 +28,14 @@ no global theme (Godot's defaults stay for libmaszyna's debug HUD and the addons
 | `SelectorList` | `FocusSection` | A list section of the selector: rows, their search, the selection |
 | `TileGrid` | `Container` | Tiles of vehicle side views - a trainset in a row, the skins of a vehicle |
 
+The settings' rows and pages are libreloaded's (`addons/libreloaded/settings_ui/`: `SettingRow`,
+`SettingToggle`, `SettingOption`, `SettingSlider`, `SettingPreset`, `SettingCacheSize`,
+`SettingsPage`), plain controls drawn by the theme around them: their `Setting*` type variations are
+declared in `ui/ui_theme.tres` on the components' own looks (`SettingSwitch` on `UISwitch`,
+`SettingSelect` on `UISelect`, ...), and the settings' sections (`SettingsPageSection`) and preset
+carry that theme. The keyboard, the sounds and the game's own rows (keys, resolution, folder, game
+directory, text) are the game's, in `settings/`.
+
 The keyboard focus of the game is virtual (`FocusSection`, `UIActionButtons`): a screen keeps
 Godot's focus in its search field, so buttons never rely on it. Every key is an input action of
 `project.godot`, tested with an exact match.

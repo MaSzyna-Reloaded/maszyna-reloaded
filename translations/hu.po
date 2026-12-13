@@ -1709,9 +1709,6 @@ msgstr "Közepes"
 msgid "Filmic"
 msgstr "Filmes"
 
-msgid "Custom"
-msgstr "Egyéni"
-
 msgid "Film grain"
 msgstr "Filmszemcse"
 
@@ -1750,12 +1747,6 @@ msgstr "Elveti a módosításokat?"
 
 msgid "Save the changes?"
 msgstr "Menti a módosításokat?"
-
-msgid "Advanced"
-msgstr "Speciális"
-
-msgid "Reset to default"
-msgstr "Alapértelmezés visszaállítása"
 
 msgid "Display"
 msgstr "Megjelenítés"

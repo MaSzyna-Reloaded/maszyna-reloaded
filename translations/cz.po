@@ -1709,9 +1709,6 @@ msgstr "Střední"
 msgid "Filmic"
 msgstr "Filmová"
 
-msgid "Custom"
-msgstr "Vlastní"
-
 msgid "Film grain"
 msgstr "Filmové zrno"
 
@@ -1750,12 +1747,6 @@ msgstr "Zahodit změny?"
 
 msgid "Save the changes?"
 msgstr "Uložit změny?"
-
-msgid "Advanced"
-msgstr "Pokročilé"
-
-msgid "Reset to default"
-msgstr "Obnovit výchozí"
 
 msgid "Display"
 msgstr "Zobrazení"

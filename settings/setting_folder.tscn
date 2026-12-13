@@ -18,7 +18,7 @@ theme_override_constants/separation = 8
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
+theme_type_variation = &"SettingTitle"
 autowrap_mode = 3
 
 [node name="Path" type="Label" parent="Line"]

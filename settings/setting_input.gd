@@ -51,6 +51,8 @@ const AXIS_PRESSED: float = 0.5
 ## Height of the pad's icon [px] - of a main row, and of an advanced one
 const ICON_HEIGHT: int = 24
 const COMPACT_ICON_HEIGHT: int = 20
+## The bindings' text of an advanced row, as small as its name (SettingTitleCompact of ui_theme.tres)
+const COMPACT_BINDING_FONT_SIZE: int = 14
 
 ## The titles of the sections holding each group's actions (msgids) - a conflict names the other
 ## action's section by it, a group of no section by the group's own name
@@ -131,9 +133,9 @@ func _setup() -> void:
 
 
 func _make_compact() -> void:
-    %Binding.add_theme_font_size_override(&"font_size", ADVANCED_TITLE_FONT_SIZE)
-    %MouseBinding.add_theme_font_size_override(&"font_size", ADVANCED_TITLE_FONT_SIZE)
-    %PadBinding.add_theme_font_size_override(&"font_size", ADVANCED_TITLE_FONT_SIZE)
+    %Binding.add_theme_font_size_override(&"font_size", COMPACT_BINDING_FONT_SIZE)
+    %MouseBinding.add_theme_font_size_override(&"font_size", COMPACT_BINDING_FONT_SIZE)
+    %PadBinding.add_theme_font_size_override(&"font_size", COMPACT_BINDING_FONT_SIZE)
     _icon_height = COMPACT_ICON_HEIGHT
 
 

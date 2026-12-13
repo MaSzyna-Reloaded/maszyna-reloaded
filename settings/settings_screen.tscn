@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://ui/ui_window.tscn" id="7_window"]
 [ext_resource type="Script" path="res://ui/ui_button.gd" id="8_button"]
 [ext_resource type="Script" path="res://ui/ui_action_buttons.gd" id="9_action_buttons"]
-[ext_resource type="PackedScene" path="res://settings/setting_preset.tscn" id="10_preset"]
+[ext_resource type="PackedScene" path="res://addons/libreloaded/settings_ui/setting_preset.tscn" id="10_preset"]
 
 [node name="SettingsScreen" type="Control" node_paths=PackedStringArray("window")]
 visible = false

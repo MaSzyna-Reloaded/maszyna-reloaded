@@ -1709,9 +1709,6 @@ msgstr "中"
 msgid "Filmic"
 msgstr "电影级"
 
-msgid "Custom"
-msgstr "自定义"
-
 msgid "Film grain"
 msgstr "胶片颗粒"
 
@@ -1750,12 +1747,6 @@ msgstr "放弃更改？"
 
 msgid "Save the changes?"
 msgstr "保存更改？"
-
-msgid "Advanced"
-msgstr "高级"
-
-msgid "Reset to default"
-msgstr "恢复默认值"
 
 msgid "Display"
 msgstr "显示"

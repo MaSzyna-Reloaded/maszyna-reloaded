@@ -8,30 +8,21 @@ extends Control
 ## screen opened - and closes; the close button and Escape ask whether to save or to discard, or
 ## close at once when nothing was changed. Tab
 ## and Shift+Tab walk the preset, the sidebar, the page and the buttons. The project's settings that a server
-## reads at its init take effect on the next start (setting_row.gd). The window (UIWindow) keeps
+## reads at its init take effect on the next start (SettingRow). The window (UIWindow) keeps
 ## the keys and the mouse to itself.
 ##
-## settings.json lists "sections", each with a "title" and its "settings". A setting has a "title",
-## a "store" ("project": "key" is the full name of a project setting; "user": "section" and "key"
-## of UserSettings), a "type" ("bool", "int", "float", "String" - a text typed into a field), a
-## "default" for a "user" one (a project setting has the project's own: SettingRow.get_default_value())
-## and, for a number, a "hint"
-## with its "hint_string" as a property hint of that kind has it: "range" "min,max,step,suffix:m",
-## "enum" "Name:value,Name:value"; "hint": "resolution" is the window's size, its choices made from
-## the screen, and "folder" a project setting naming a file, shown as its folder with a button that
-## opens it in the file manager, and "game_dir" the game directory (a "user" String), changed in the
-## GameDirWindow, and "cache_size" the caches' maximum size in bytes, its choices the core's
-## (ResourceCacheServer.max_size_get_choices()). Titles and choice names are msgids. "advanced":
-## true puts a setting under the section's folded "Advanced". "excludes" names the keys of the section's settings that
-## cannot be switched on while this one is on (TAA or MSAA and FXAA); "depends_on" the key of the
-## one that has to be on for this one to be changed; "disabled_by" the key of the one that keeps it
-## from being changed while it is on - or, with "disabled_by_values", while it has one of them
-## (TAA while the upscaling is FSR 2.2). "restart_required": true marks one that takes effect only after
-## the game restarts - a change of it lights the note above the buttons, and Save asks whether to
-## restart.
+## settings.json lists "sections", each with a "title" and its "settings", a page each (libreloaded's
+## SettingsPage, which says what a setting declares and makes the rows of the settings it knows). The
+## game's own rows are of a setting of type "String" - a text typed into a field - and of the "hint"s
+## "resolution", the window's size, its choices made from the screen, "folder", a project setting
+## naming a file, shown as its folder with a button that opens it in the file manager, and
+## "game_dir", the game directory (a "user" String), changed in the GameDirWindow (ROW_SCENES).
+## Titles and choice names are msgids. A change of a setting of "restart_required" lights the note
+## above the buttons, and Save asks whether to restart.
 ##
 ## settings.json's "presets" (UserSettings.preset_list(), each a "name", a "title" and its "values"
-## by section and key) are chosen above every section, at the top of the window (SettingPreset):
+## by section and key) are chosen above every section, at the top of the window (libreloaded's
+## SettingPreset):
 ## every value of the chosen one is set at once and shown on every page (apply_preset()).
 ##
 ## A section with an "input_group" in place of its "settings" holds the keys of the input actions
@@ -40,16 +31,15 @@ extends Control
 ## any key section sets the keys of every key section at once.
 
 const DEFINITION: JSON = preload("settings.json")
-const PAGE: PackedScene = preload("settings_page.tscn")
-const TOGGLE: PackedScene = preload("setting_toggle.tscn")
-const SLIDER: PackedScene = preload("setting_slider.tscn")
-const OPTION: PackedScene = preload("setting_option.tscn")
-const RESOLUTION: PackedScene = preload("setting_resolution.tscn")
-const CACHE_SIZE: PackedScene = preload("setting_cache_size.tscn")
-const FOLDER: PackedScene = preload("setting_folder.tscn")
-const GAME_DIR: PackedScene = preload("setting_game_dir.tscn")
-const TEXT: PackedScene = preload("setting_text.tscn")
-const INPUT: PackedScene = preload("setting_input.tscn")
+const PAGE: PackedScene = preload("settings_page_section.tscn")
+## The game's own rows, by a setting's "hint" or "type" (SettingsPage.row_scenes)
+const ROW_SCENES: Dictionary[String, PackedScene] = {
+    "input": preload("setting_input.tscn"),
+    "resolution": preload("setting_resolution.tscn"),
+    "folder": preload("setting_folder.tscn"),
+    "game_dir": preload("setting_game_dir.tscn"),
+    "String": preload("setting_text.tscn"),
+}
 ## Above a key section's rows: the search of its actions and the titles of their keyboard's and
 ## pad's columns
 const INPUT_HEADER: PackedScene = preload("setting_input_header.tscn")
@@ -79,7 +69,7 @@ const WINDOW_RATIO: float = 0.76
 @export var window: UIWindow = null
 
 ## One page per section, in the order of the sidebar, and the sections' titles in the same order
-var _pages: Array[SettingsPage] = []
+var _pages: Array[SettingsPageSection] = []
 var _titles: PackedStringArray = []
 ## The rows of every key section - a keyboard preset sets them all
 var _input_rows: Array[SettingInput] = []
@@ -114,58 +104,22 @@ func _ready() -> void:
                     "type": "input",
                     "default": InputBindings.get_default_events(action),
                 })
-        var page: SettingsPage = PAGE.instantiate()
+        var page: SettingsPageSection = PAGE.instantiate()
         page.sounds = sounds
         page.visible = false
         if section.has("input_group"):
             var header: SettingInputHeader = INPUT_HEADER.instantiate()
             header.search_changed.connect(page.filter_rows)
             header.keyboard_preset_chosen.connect(apply_keyboard_preset)
-            page.add_header(header)
-        # a setting names the ones it excludes or depends on by their key; the rows are known once
-        # all are built
-        var rows: Dictionary[String, SettingRow] = {}
-        for setting: Dictionary in settings:
-            var row: SettingRow = (
-                TOGGLE if setting["type"] == "bool"
-                else INPUT if setting["type"] == "input"
-                else SLIDER if setting.get("hint") == "range"
-                else RESOLUTION if setting.get("hint") == "resolution"
-                else CACHE_SIZE if setting.get("hint") == "cache_size"
-                else FOLDER if setting.get("hint") == "folder"
-                else GAME_DIR if setting.get("hint") == "game_dir"
-                else TEXT if setting["type"] == "String"
-                else OPTION
-            ).instantiate()
-            row.title = setting["title"]
-            row.store = SettingRow.STORES[setting["store"]]
-            row.section = setting.get("section", "")
-            row.key = setting["key"]
-            row.default_value = SettingRow.get_default_value(setting)
-            row.hint_string = setting.get("hint_string", "")
-            row.restart_required = setting.get("restart_required", false)
-            if setting.get("advanced", false):
-                page.add_advanced_row(row)
-            else:
-                page.add_row(row)
-            rows[row.key] = row
+            page.get_page().add_header(header)
+        page.get_page().row_scenes = ROW_SCENES
+        page.get_page().add_settings(settings)
+        for row: SettingRow in page.get_page().get_rows():
             if row is SettingGameDir:
                 row.game_dir_chosen.connect(choose_game_dir.bind(row))
             if row is SettingInput:
                 row.group_titles = group_titles
                 _input_rows.append(row)
-        for setting: Dictionary in settings:
-            var row: SettingRow = rows[setting["key"]]
-            for excluded: String in setting.get("excludes", []):
-                rows[excluded].excluding_rows.append(row)
-                row.affected_rows.append(rows[excluded])
-            if setting.has("depends_on"):
-                row.required_rows.append(rows[setting["depends_on"]])
-                rows[setting["depends_on"]].affected_rows.append(row)
-            if setting.has("disabled_by"):
-                row.disabling_rows.append(rows[setting["disabled_by"]])
-                rows[setting["disabled_by"]].affected_rows.append(row)
-                row.disabling_values = setting.get("disabled_by_values", [])
         page.cancelled.connect(ask_save_or_discard)
         page.navigate_down.connect(focus_actions)
         page.navigate_left.connect(focus_section_list)
@@ -176,8 +130,8 @@ func _ready() -> void:
         notes.append(str(settings.filter(
             func(setting: Dictionary) -> bool: return not setting.get("advanced", false)
         ).size()))
-    for page: SettingsPage in _pages:
-        page.remember_values()
+    for page: SettingsPageSection in _pages:
+        page.get_page().remember_values()
     # the list selects its first row and reports it back, so the first page shows from here on
     %SectionList.set_rows(_titles, notes)
 
@@ -186,9 +140,9 @@ func _ready() -> void:
 func open() -> void:
     _ui_sounds.play(&"list_item_click")
     %Preset.revert()
-    for page: SettingsPage in _pages:
-        page.revert()
-        page.remember_values()
+    for page: SettingsPageSection in _pages:
+        page.get_page().revert()
+        page.get_page().remember_values()
     _update_restart_note()
     visible = true
     if window:
@@ -200,7 +154,7 @@ func open() -> void:
 func save() -> void:
     _ui_sounds.play(&"load_scenery")
     UserSettings.save_config()
-    if _pages.any(func(page: SettingsPage) -> bool: return page.needs_restart()):
+    if _pages.any(func(page: SettingsPageSection) -> bool: return page.get_page().needs_restart()):
         %RestartDialog.ask()
         return
     _close()
@@ -221,8 +175,8 @@ func restart() -> void:
 ## "Discard changes" brings back what the file holds
 func restore_defaults() -> void:
     _ui_sounds.play(&"list_item_click")
-    for page: SettingsPage in _pages:
-        page.restore_defaults()
+    for page: SettingsPageSection in _pages:
+        page.get_page().restore_defaults()
 
 
 ## The keys of every key section set for a keyboard - an InputBindings.KeyboardPreset - in effect at
@@ -241,8 +195,8 @@ func apply_keyboard_preset(preset: int) -> void:
 func apply_preset(preset: String) -> void:
     _ui_sounds.play(&"list_item_click")
     UserSettings.preset_set(preset)
-    for page: SettingsPage in _pages:
-        page.revert()
+    for page: SettingsPageSection in _pages:
+        page.get_page().revert()
 
 
 ## "Discard changes": the changes go once the player confirms it
@@ -264,8 +218,8 @@ func ask_save_or_discard() -> void:
 func discard() -> void:
     _ui_sounds.play(&"back_button")
     UserSettings.load_config()
-    for page: SettingsPage in _pages:
-        page.revert()
+    for page: SettingsPageSection in _pages:
+        page.get_page().revert()
     _close()
 
 
@@ -310,7 +264,7 @@ func focus_actions() -> void:
 
 
 func _update_restart_note() -> void:
-    %Note.visible = _pages.any(func(page: SettingsPage) -> bool: return page.needs_restart())
+    %Note.visible = _pages.any(func(page: SettingsPageSection) -> bool: return page.get_page().needs_restart())
 
 
 func _close() -> void:

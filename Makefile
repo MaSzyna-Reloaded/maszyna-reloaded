@@ -56,14 +56,15 @@ BUILD_BRANCH_FILE:=$(PROJECT_DIR)/build_branch.txt
 BUILD_TAG?=$(shell git -C $(PROJECT_DIR) describe --tags --exact-match HEAD 2>/dev/null)
 BUILD_BRANCH?=$(if $(BUILD_TAG),,$(shell git -C $(PROJECT_DIR) rev-parse --abbrev-ref HEAD))
 export BUILD_TAG BUILD_BRANCH
-# The extension is built against double precision godot-cpp, so only a Godot built the same way
-# can load it (libreloaded's Makefile). Override when your double precision build is named
-# differently: make release-linux GODOT=godot-double
-GODOT?=godot-double
 # The engine the release is exported with - libreloaded's; the export looks its template up by its
 # version, and libreloaded builds it once per machine, outside its checkout, and says where
 GODOT_VERSION:=$(shell sed -n 's/^GODOT_VERSION:=//p' $(LIBRELOADED)/Makefile)
 GODOT_BIN:=$(shell MAKEFLAGS= $(MAKE) -s --no-print-directory -C $(LIBRELOADED) godot-bin)
+GODOT_EDITOR_BIN:=$(GODOT_BIN)/godot.linuxbsd.editor.double.x86_64
+# The extension is built against double precision godot-cpp, so only a Godot built the same way
+# can load it. An upgrade asks for libreloaded's patched editor, from the same build as its export
+# template; an ordinary local build may still override GODOT or use the system double build.
+GODOT?=$(if $(GODOT_EDITOR),$(GODOT_EDITOR_BIN),godot-double)
 LINUX_TEMPLATE:=$(GODOT_BIN)/godot.linuxbsd.template_release.double.x86_64
 LINUX_TEMPLATE_INSTALLED:=$(HOME)/.local/share/godot/export_templates/$(GODOT_VERSION).stable.double/linux_release.x86_64
 WINDOWS_TEMPLATE:=$(GODOT_BIN)/godot.windows.template_release.double.x86_64.exe
@@ -176,7 +177,7 @@ release-clear-godot-cache:
 # one missing (its Makefile), which takes hours and is done once per build (vendor/libreloaded/
 # ci/fetch-godot.sh fetches CI's instead), and the one newer than the installed one is installed -
 # a patch added is a new template, which upgrade-linux.sh and upgrade-windows.sh export with
-$(LINUX_TEMPLATE) $(WINDOWS_TEMPLATE):
+$(GODOT_EDITOR_BIN) $(LINUX_TEMPLATE) $(WINDOWS_TEMPLATE):
 	$(MAKE) -C $(LIBRELOADED) $(patsubst $(LIBRELOADED)/%,%,$@)
 
 
@@ -203,7 +204,7 @@ windows-installer-image-push: windows-installer-image
 # the Linux SDK container: no Docker, no ghcr.io and no network, but the release starts only on a
 # glibc as new as the host's - a build for this machine, never one to ship
 RELEASE_LINUX_LIBRARY=$(if $(LINUX_HOST),compile-release,compile-release-linux)
-release-linux-nopython: release-clear-godot-cache compile-debug $(RELEASE_LINUX_LIBRARY) $(LINUX_TEMPLATE_INSTALLED)
+release-linux-nopython: release-clear-godot-cache compile-debug $(RELEASE_LINUX_LIBRARY) $(LINUX_TEMPLATE_INSTALLED) $(if $(GODOT_EDITOR),$(GODOT_EDITOR_BIN))
 	mkdir -p bin/linux
 	$(GODOT) --headless --path . --export-release "linux_x86_64" bin/linux/reloaded.zip
 	mv bin/linux/reloaded.zip $(LINUX_NOPYTHON_ZIP)

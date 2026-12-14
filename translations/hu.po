@@ -17,6 +17,9 @@ msgstr ""
 msgid "Load"
 msgstr "Betöltés"
 
+msgid "Scenario start"
+msgstr "A forgatókönyv kezdete"
+
 msgid "Apply skin"
 msgstr "Festés alkalmazása"
 

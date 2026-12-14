@@ -17,6 +17,9 @@ msgstr ""
 msgid "Load"
 msgstr "载入"
 
+msgid "Scenario start"
+msgstr "场景开始时间"
+
 msgid "Apply skin"
 msgstr "应用涂装"
 

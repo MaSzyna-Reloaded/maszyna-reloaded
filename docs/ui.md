@@ -19,6 +19,7 @@ no global theme (Godot's defaults stay for libmaszyna's debug HUD and the addons
 | `UISwitch` | `CheckButton` | On / off |
 | `UISlider` | `HSlider` | A value in a range |
 | `UISelect` | `OptionButton` | One of a few named values |
+| `UIDateTime` (`ui/ui_date_time.tscn`) | `FocusSection` | A date and a time of day set field by field - day, month, year, hour, minute: left and right choose the field, up and down, the mouse wheel and "-" / "+" change it; `set_datetime()` / `get_datetime()` as Time's date-time dictionary, `changed` (the selector's scenario start) |
 | `UITextField` | `LineEdit` | A text the player types - the only control taking Godot's focus |
 | `UISearchInput` | `Control` | A search field: frame, magnifier, field, clear button |
 | `UIFoldable` | `Container` | A group folding away under its title (the settings' "Advanced", a vehicle card's sections) |

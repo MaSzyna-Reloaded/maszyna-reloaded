@@ -24,6 +24,7 @@
 [ext_resource type="Script" path="res://ui/ui_action_buttons.gd" id="22_action_buttons"]
 [ext_resource type="PackedScene" path="res://scenery_selector/vehicle_browser_window.tscn" id="20_vehicle_browser"]
 [ext_resource type="Script" path="res://ui/ui_select.gd" id="23_select"]
+[ext_resource type="PackedScene" path="res://ui/ui_date_time.tscn" id="24_date_time"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_background"]
 shader = ExtResource("2_shader")
@@ -332,19 +333,36 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
 
-[node name="ActionsSection" type="PanelContainer" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer" unique_id=772301999]
+[node name="LoadRow" type="HBoxContainer" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 12
+
+[node name="StartLabel" type="Label" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Scenario start"
+
+[node name="StartDateTime" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow" instance=ExtResource("24_date_time")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ActionsSection" type="PanelContainer" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow" unique_id=772301999]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
+size_flags_horizontal = 10
+size_flags_vertical = 4
 theme_type_variation = &"FocusSection"
 script = ExtResource("8_focus")
 
-[node name="Buttons" type="HBoxContainer" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer/ActionsSection" unique_id=1156773783]
+[node name="Buttons" type="HBoxContainer" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/ActionsSection" unique_id=1156773783]
 layout_mode = 2
 alignment = 2
 
-[node name="LoadButton" type="Button" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer/ActionsSection/Buttons" unique_id=1928215619]
+[node name="LoadButton" type="Button" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/ActionsSection/Buttons" unique_id=1928215619]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 48)
 layout_mode = 2
@@ -549,11 +567,17 @@ layout_mode = 1
 [connection signal="pressed" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/TrainsetRow/TrainsetEditSection/TrainsetEditButtons/AddVehicleButton" to="." method="open_vehicle_browser_to_add"]
 [connection signal="confirmed" from="RestoreTrainsetQuestion" to="." method="restore_trainset"]
 [connection signal="confirmed" from="RemoveVehicleQuestion" to="." method="_on_remove_vehicle_question_confirmed"]
-[connection signal="activated" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/ActionsSection" to="." method="load_selected_scenery"]
-[connection signal="cancelled" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/ActionsSection" to="." method="focus_trainset_vehicles"]
-[connection signal="navigate_left" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/ActionsSection" to="." method="focus_scenery_list"]
-[connection signal="navigate_up" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/ActionsSection" to="." method="focus_trainset_vehicles"]
-[connection signal="pressed" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/ActionsSection/Buttons/LoadButton" to="." method="load_selected_scenery"]
+[connection signal="activated" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/ActionsSection" to="." method="load_selected_scenery"]
+[connection signal="cancelled" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/ActionsSection" to="." method="focus_trainset_vehicles"]
+[connection signal="navigate_left" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/ActionsSection" to="." method="focus_start"]
+[connection signal="focus_requested" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="focus_start"]
+[connection signal="activated" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="load_selected_scenery"]
+[connection signal="cancelled" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="focus_trainset_vehicles"]
+[connection signal="navigate_left" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="focus_scenery_list"]
+[connection signal="navigate_right" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="focus_actions"]
+[connection signal="navigate_up" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="focus_trainset_vehicles"]
+[connection signal="navigate_up" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/ActionsSection" to="." method="focus_trainset_vehicles"]
+[connection signal="pressed" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/ActionsSection/Buttons/LoadButton" to="." method="load_selected_scenery"]
 [connection signal="confirmed" from="DevelopmentNotice" to="." method="_on_development_notice_acknowledged"]
 [connection signal="dismissed" from="DevelopmentNotice" to="." method="_on_development_notice_acknowledged"]
 [connection signal="pressed" from="SettingsButton" to="." method="request_settings"]

@@ -374,9 +374,20 @@ func _push_time(snap: bool) -> void:
     )
     var day_of_year: int = (Time.get_unix_time_from_datetime_dict(solar_date) - year_start) / SECONDS_PER_DAY + 1
 
-    _set_skydome_param(&"year", solar_date["year"])
-    _set_skydome_param(&"latitude", environment_node.latitude)
-    _set_skydome_param(&"longitude", environment_node.longitude)
-    _set_skydome_param(&"day_of_year", day_of_year)
-    _set_skydome_param(&"time_of_day", solar_hours - solar_day_offset * 24.0)
-    _set_skydome_param(&"time_transition_duration", transition_duration)
+    # The setters recalculate Skydome's ambient light and fog immediately.
+    var solar_place_and_date: Dictionary[StringName, Variant] = {
+        &"year": solar_date["year"],
+        &"latitude": environment_node.latitude,
+        &"longitude": environment_node.longitude,
+        &"day_of_year": day_of_year,
+    }
+    for property: StringName in solar_place_and_date:
+        var value: Variant = solar_place_and_date[property]
+        if not value == SkydomeServer.skydome_get_param(skydome.get_rid(), property):
+            _set_skydome_param(property, value)
+
+    var time_of_day: float = solar_hours - solar_day_offset * 24.0
+    if snap or not time_of_day == SkydomeServer.skydome_get_param(skydome.get_rid(), &"time_of_day"):
+        _set_skydome_param(&"time_of_day", time_of_day)
+    if snap:
+        _set_skydome_param(&"time_transition_duration", transition_duration)

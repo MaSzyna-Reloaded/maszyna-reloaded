@@ -17,6 +17,9 @@ msgstr ""
 msgid "Load"
 msgstr ""
 
+msgid "Scenario start"
+msgstr ""
+
 msgid "Apply skin"
 msgstr ""
 

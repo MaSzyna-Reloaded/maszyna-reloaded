@@ -10,7 +10,11 @@ extends Control
 
 ## info: the scenery as its provider described it, which loads it (SceneryProvider.create_scenery());
 ## trainset: the shown trainset as arranged here (SceneryContentNode.trainset_override)
-signal scenery_selected(info: SceneryInfo, vehicle_id: String, trainset: Array[TrainsetMemberData])
+## start: the date and time the scenario starts at, as Time's date-time dictionary has them
+## (SceneryContentNode.start_datetime_override)
+signal scenery_selected(
+    info: SceneryInfo, vehicle_id: String, trainset: Array[TrainsetMemberData], start: Dictionary
+)
 ## Escape - the game fades out and quits
 signal quit_requested
 ## The gear - the settings are the game's, not this screen's
@@ -27,7 +31,7 @@ const UI_SOUNDS: SfxBank = preload("res://startup/ui_sounds.tres")
 const VehicleViewer = preload("res://scenery_selector/vehicle_viewer.gd")
 ## Sections the keyboard walks through with Tab. The focus is virtual - the search field keeps the
 ## Godot focus, so typing filters the list whichever section is current.
-enum Section { PROVIDER_FILTER, SCENERY, TRAINSETS, VEHICLES, TRAINSET_EDIT, VEHICLE_ACTIONS, SKINS, ACTIONS }
+enum Section { PROVIDER_FILTER, SCENERY, TRAINSETS, VEHICLES, TRAINSET_EDIT, VEHICLE_ACTIONS, SKINS, START, ACTIONS }
 ## What the vehicle chosen in the browser is for: the place of the vehicle open in the viewer, or
 ## a new one after the selected vehicle
 enum VehicleChoice { CHANGE, ADD }
@@ -100,7 +104,8 @@ func _ready() -> void:
     add_child(_ui_sounds)
     _sections.assign([
         %ProviderFilterSection, %SceneryList, %TrainsetList, %TrainsetGrid, %TrainsetEditSection,
-        %VehicleViewer.get_vehicle_actions_section(), %VehicleViewer.get_skins_section(), %ActionsSection
+        %VehicleViewer.get_vehicle_actions_section(), %VehicleViewer.get_skins_section(), %StartDateTime,
+        %ActionsSection
     ])
     # the viewer's sections live in another scene, so the screen wires them here, and the rows of
     # buttons have no player of their own to play their focus with
@@ -110,6 +115,7 @@ func _ready() -> void:
     %VehicleViewer.get_vehicle_actions_section().navigate_up.connect(focus_trainset_vehicles)
     %VehicleViewer.get_vehicle_actions_section().focus_taken.connect(_ui_sounds.play.bind(&"change_focus"))
     %ActionsSection.focus_taken.connect(_ui_sounds.play.bind(&"change_focus"))
+    %StartDateTime.focus_taken.connect(_ui_sounds.play.bind(&"change_focus"))
     %TrainsetEditSection.focus_taken.connect(_ui_sounds.play.bind(&"change_focus"))
     MaszynaGameDirectory.game_dir_changed.connect(list_sceneries)
     MaszynaGameDirectory.game_dir_changed.connect(update_game_dir_warning)
@@ -250,7 +256,7 @@ func _input(event: InputEvent) -> void:
 
 ## Sections that have something to walk right now: the scenery list is gone under the viewer, the
 ## trainsets need a scenery, the vehicles and "+" a trainset, the vehicle's buttons and skins an
-## open viewer, and "Load" needs a scenery to load
+## open viewer, and the scenario's start and "Load" need a scenery to load
 func _available_sections() -> Array[int]:
     var sections: Array[int] = []
     if %ListPanel.visible:
@@ -265,6 +271,8 @@ func _available_sections() -> Array[int]:
     if %VehicleViewer.visible:
         sections.append(Section.VEHICLE_ACTIONS)
         sections.append(Section.SKINS)
+    if %StartDateTime.visible:
+        sections.append(Section.START)
     if not %LoadButton.disabled:
         sections.append(Section.ACTIONS)
     return sections
@@ -327,6 +335,10 @@ func focus_skins() -> void:
     activate_section(Section.SKINS)
 
 
+func focus_start() -> void:
+    activate_section(Section.START)
+
+
 func focus_actions() -> void:
     activate_section(Section.ACTIONS)
 
@@ -364,7 +376,9 @@ func load_selected_scenery() -> void:
         return
     _ui_sounds.play(&"load_scenery")
     %Content.visible = false
-    scenery_selected.emit(_info, _get_selected_vehicle_id(), _get_arranged_trainset())
+    scenery_selected.emit(
+        _info, _get_selected_vehicle_id(), _get_arranged_trainset(), %StartDateTime.get_datetime()
+    )
     var tween: Tween = create_tween()
     tween.tween_property(%Background.material, "shader_parameter/dissolve", 1.0, DISSOLVE_TIME)
     tween.tween_callback(hide)
@@ -410,6 +424,8 @@ func _show_details(index: int) -> void:
         %TrainsetsHeader.visible = false
         %AllTrainsetsSwitch.visible = false
         %TrainsetList.visible = false
+        %StartLabel.visible = false
+        %StartDateTime.visible = false
         _listed_trainsets.clear()
         # an empty list reports no selection, which takes the vehicles and "Load" down with it
         %TrainsetList.set_rows(PackedStringArray(), PackedStringArray())
@@ -423,6 +439,15 @@ func _show_details(index: int) -> void:
         if image:
             %Image.texture = ImageTexture.create_from_image(image)
             %Image.visible = true
+    # the date and time the scenery declares its scenario to start at, for the player to change: its
+    # clock, and its date - today's where it declares none, as the original starts it
+    var start: Dictionary = _info.start_date.duplicate() if _info.start_date else Time.get_date_dict_from_system()
+    var minutes: int = roundi(_info.start_time * Units.MINUTES_PER_HOUR)
+    start["hour"] = floori(float(minutes) / Units.MINUTES_PER_HOUR) % Units.HOURS_PER_DAY
+    start["minute"] = minutes % Units.MINUTES_PER_HOUR
+    %StartDateTime.set_datetime(start)
+    %StartLabel.visible = true
+    %StartDateTime.visible = true
     var has_trainsets: bool = _info.trainsets.size() > 0
     %TrainsetsHeader.visible = has_trainsets
     %AllTrainsetsSwitch.visible = has_trainsets

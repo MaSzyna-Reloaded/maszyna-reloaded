@@ -24,11 +24,15 @@ var _start_vehicle_id: String = ""
 
 
 ## Loads the scenery `info` by its provider, the player's trainset as arranged
-## (SceneryContentNode.trainset_override), and starts its scenario and the player in `vehicle_id` -
-## done once the player stands there with its camera (Player.camera_changed)
-func load_scenery(info: SceneryInfo, trainset: Array[TrainsetMemberData], vehicle_id: String = "") -> void:
+## (SceneryContentNode.trainset_override) and the date and time chosen for its start
+## (SceneryContentNode.start_datetime_override), and starts its scenario and the player in
+## `vehicle_id` - done once the player stands there with its camera (Player.camera_changed)
+func load_scenery(
+    info: SceneryInfo, trainset: Array[TrainsetMemberData], vehicle_id: String = "", start: Dictionary = {}
+) -> void:
     var scenery: SceneryContentNode = _open_scenery(info)
     scenery.trainset_override.assign(trainset)
+    scenery.start_datetime_override = start
     PlayerServer.player_stop()
     _start_vehicle_id = vehicle_id
     scenery.load()

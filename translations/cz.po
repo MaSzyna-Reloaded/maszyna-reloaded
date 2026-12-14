@@ -17,6 +17,9 @@ msgstr ""
 msgid "Load"
 msgstr "Načíst"
 
+msgid "Scenario start"
+msgstr "Začátek scénáře"
+
 msgid "Apply skin"
 msgstr "Použít vzhled"
 

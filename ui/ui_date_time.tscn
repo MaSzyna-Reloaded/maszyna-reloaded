@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/ui_date_time.gd" id="1_date_time"]
+[ext_resource type="Script" path="res://ui/ui_button.gd" id="2_button"]
+
+[node name="UIDateTime" type="PanelContainer"]
+theme_type_variation = &"FocusSection"
+script = ExtResource("1_date_time")
+
+[node name="Fields" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Day" type="Button" parent="Fields"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+script = ExtResource("2_button")
+
+[node name="DaySeparator" type="Label" parent="Fields"]
+layout_mode = 2
+text = "."
+
+[node name="Month" type="Button" parent="Fields"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+script = ExtResource("2_button")
+
+[node name="MonthSeparator" type="Label" parent="Fields"]
+layout_mode = 2
+text = "."
+
+[node name="Year" type="Button" parent="Fields"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+script = ExtResource("2_button")
+
+[node name="Hour" type="Button" parent="Fields"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+script = ExtResource("2_button")
+
+[node name="HourSeparator" type="Label" parent="Fields"]
+layout_mode = 2
+text = ":"
+
+[node name="Minute" type="Button" parent="Fields"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+script = ExtResource("2_button")
+
+[node name="StepDownButton" type="Button" parent="Fields"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+script = ExtResource("2_button")
+text = "−"
+
+[node name="StepUpButton" type="Button" parent="Fields"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+script = ExtResource("2_button")
+text = "+"
+
+[connection signal="pressed" from="Fields/Day" to="." method="_on_field_pressed" binds= [0]]
+[connection signal="gui_input" from="Fields/Day" to="." method="_on_field_gui_input" binds= [0]]
+[connection signal="pressed" from="Fields/Month" to="." method="_on_field_pressed" binds= [1]]
+[connection signal="gui_input" from="Fields/Month" to="." method="_on_field_gui_input" binds= [1]]
+[connection signal="pressed" from="Fields/Year" to="." method="_on_field_pressed" binds= [2]]
+[connection signal="gui_input" from="Fields/Year" to="." method="_on_field_gui_input" binds= [2]]
+[connection signal="pressed" from="Fields/Hour" to="." method="_on_field_pressed" binds= [3]]
+[connection signal="gui_input" from="Fields/Hour" to="." method="_on_field_gui_input" binds= [3]]
+[connection signal="pressed" from="Fields/Minute" to="." method="_on_field_pressed" binds= [4]]
+[connection signal="gui_input" from="Fields/Minute" to="." method="_on_field_gui_input" binds= [4]]
+[connection signal="pressed" from="Fields/StepDownButton" to="." method="step_field" binds= [-1]]
+[connection signal="pressed" from="Fields/StepUpButton" to="." method="step_field" binds= [1]]

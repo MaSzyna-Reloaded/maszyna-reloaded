@@ -71,6 +71,8 @@ const GAME_LOG_LEVELS: Dictionary[String, GameLog.LogLevel] = {
 
 ## The trainsets as the scenery declares them - a start without the selector arranges none
 const DECLARED_TRAINSET: Array[TrainsetMemberData] = []
+## The date and time the scenery declares - a start without the selector chooses none
+const DECLARED_START: Dictionary = {}
 
 ## A scenery started at once, without the selector - as "-s" on the command line does
 @export var scenery: String = ""
@@ -126,9 +128,11 @@ func _ready() -> void:
                     break
         # in lower case, as the original takes -v (application.cpp:1142) - the scenery's vehicles
         # are named so
-        start_scenery(_find_scenery(args[scenery_at + 1]), vehicle_id.to_lower(), DECLARED_TRAINSET)
+        start_scenery(
+            _find_scenery(args[scenery_at + 1]), vehicle_id.to_lower(), DECLARED_TRAINSET, DECLARED_START
+        )
     elif scenery:
-        start_scenery(_find_scenery(scenery), "", DECLARED_TRAINSET)
+        start_scenery(_find_scenery(scenery), "", DECLARED_TRAINSET, DECLARED_START)
     else:
         $ScenerySelectorScreen.open()
         $BugReport.show_edge_button()
@@ -147,8 +151,11 @@ func _find_scenery(id: String) -> SceneryInfo:
 ## Loads the scenery `info` by its provider and puts the player in vehicle_id (none: the scenery's
 ## own driver) - chosen in the selector, or given on the command line; trainset is the player's
 ## trainset as the selector arranged it (SceneryContentNode.trainset_override), empty for the
-## declared one
-func start_scenery(info: SceneryInfo, vehicle_id: String, trainset: Array[TrainsetMemberData]) -> void:
+## declared one; start is the date and time the selector chose
+## (SceneryContentNode.start_datetime_override), empty for the declared ones
+func start_scenery(
+    info: SceneryInfo, vehicle_id: String, trainset: Array[TrainsetMemberData], start: Dictionary
+) -> void:
     # a name on the command line no provider has: the selector instead
     if not info:
         $ScenerySelectorScreen.open()
@@ -198,7 +205,7 @@ func start_scenery(info: SceneryInfo, vehicle_id: String, trainset: Array[Trains
             log_files.append(handler.get_path())
     $GamePlayLogRecorder.start()
     $BugReport.attach_world(_world, log_files)
-    await _world.load_scenery(info, trainset, vehicle_id)
+    await _world.load_scenery(info, trainset, vehicle_id, start)
     await _build_surroundings()
     var tween: Tween = create_tween()
     tween.tween_property($LoadingScreen, "modulate:a", 0.0, LOADING_FADE_OUT_TIME)

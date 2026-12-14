@@ -17,6 +17,9 @@ msgstr "Pokaż wszystkie składy scenariusza"
 msgid "Load"
 msgstr "Wczytaj"
 
+msgid "Scenario start"
+msgstr "Start scenariusza"
+
 msgid "Apply skin"
 msgstr "Zatwierdź skin"
 

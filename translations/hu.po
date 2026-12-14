@@ -20,6 +20,21 @@ msgstr "Betöltés"
 msgid "Scenario start"
 msgstr "A forgatókönyv kezdete"
 
+msgid "As the scenery declares"
+msgstr "A díszlet szerint"
+
+msgid "Clear"
+msgstr "Derült"
+
+msgid "Cloudy"
+msgstr "Felhős"
+
+msgid "Snow"
+msgstr "Hó"
+
+msgid "The weather the scenario starts in"
+msgstr "Az időjárás, amellyel a forgatókönyv indul"
+
 msgid "Apply skin"
 msgstr "Festés alkalmazása"
 

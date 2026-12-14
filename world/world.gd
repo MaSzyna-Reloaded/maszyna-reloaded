@@ -15,6 +15,18 @@ signal scenery_loaded(first_vehicle_id: String)
 ## (SceneryProvider.scenario_start())
 signal scenario_progress(progress: float)
 
+## The weather a scenario starts in: as the scenery declares it, or one of the core's weathers
+## with its preset (SceneryContentNode.weather_override)
+enum StartWeather { DECLARED, CLEAR, CLOUDY, RAIN, SNOW }
+
+## The core's weather of each StartWeather but DECLARED
+const START_WEATHERS: Dictionary[StartWeather, SimulationServer.Weather] = {
+    StartWeather.CLEAR: SimulationServer.WEATHER_CLEAR,
+    StartWeather.CLOUDY: SimulationServer.WEATHER_CLOUDY,
+    StartWeather.RAIN: SimulationServer.WEATHER_RAIN,
+    StartWeather.SNOW: SimulationServer.WEATHER_SNOW,
+}
+
 ## The scenery's node its provider made (SceneryProvider.create_scenery()); null while there is none
 var _scenery: SceneryContentNode = null
 ## The provider of the scenery, which runs its scenario from its load until it unloads
@@ -25,14 +37,22 @@ var _start_vehicle_id: String = ""
 
 ## Loads the scenery `info` by its provider, the player's trainset as arranged
 ## (SceneryContentNode.trainset_override) and the date and time chosen for its start
-## (SceneryContentNode.start_datetime_override), and starts its scenario and the player in
-## `vehicle_id` - done once the player stands there with its camera (Player.camera_changed)
+## (SceneryContentNode.start_datetime_override) and the weather chosen for it, and starts its
+## scenario and the player in `vehicle_id` - done once the player stands there with its camera
+## (Player.camera_changed)
 func load_scenery(
-    info: SceneryInfo, trainset: Array[TrainsetMemberData], vehicle_id: String = "", start: Dictionary = {}
+    info: SceneryInfo,
+    trainset: Array[TrainsetMemberData],
+    vehicle_id: String = "",
+    start: Dictionary = {},
+    weather: StartWeather = StartWeather.DECLARED
 ) -> void:
     var scenery: SceneryContentNode = _open_scenery(info)
     scenery.trainset_override.assign(trainset)
     scenery.start_datetime_override = start
+    scenery.weather_overridden = START_WEATHERS.has(weather)
+    if scenery.weather_overridden:
+        scenery.weather_override = START_WEATHERS[weather]
     PlayerServer.player_stop()
     _start_vehicle_id = vehicle_id
     scenery.load()

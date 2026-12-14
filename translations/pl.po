@@ -20,6 +20,21 @@ msgstr "Wczytaj"
 msgid "Scenario start"
 msgstr "Start scenariusza"
 
+msgid "As the scenery declares"
+msgstr "Jak w scenerii"
+
+msgid "Clear"
+msgstr "Bezchmurnie"
+
+msgid "Cloudy"
+msgstr "Pochmurno"
+
+msgid "Snow"
+msgstr "Śnieg"
+
+msgid "The weather the scenario starts in"
+msgstr "Pogoda, przy której zaczyna się scenariusz"
+
 msgid "Apply skin"
 msgstr "Zatwierdź skin"
 

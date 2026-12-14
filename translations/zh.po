@@ -20,6 +20,21 @@ msgstr "载入"
 msgid "Scenario start"
 msgstr "场景开始时间"
 
+msgid "As the scenery declares"
+msgstr "按场景设定"
+
+msgid "Clear"
+msgstr "晴"
+
+msgid "Cloudy"
+msgstr "多云"
+
+msgid "Snow"
+msgstr "雪"
+
+msgid "The weather the scenario starts in"
+msgstr "场景开始时的天气"
+
 msgid "Apply skin"
 msgstr "应用涂装"
 

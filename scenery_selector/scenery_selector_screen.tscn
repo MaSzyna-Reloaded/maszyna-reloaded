@@ -333,6 +333,41 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
 
+[node name="WeatherRow" type="HBoxContainer" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 12
+
+[node name="WeatherLabel" type="Label" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow"]
+layout_mode = 2
+text = "Weather"
+
+[node name="WeatherSection" type="PanelContainer" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FocusSection"
+script = ExtResource("8_focus")
+
+[node name="WeatherSelect" type="OptionButton" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow/WeatherSection"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "The weather the scenario starts in"
+script = ExtResource("23_select")
+selected = 0
+item_count = 5
+popup/item_0/text = "As the scenery declares"
+popup/item_0/id = 0
+popup/item_1/text = "Clear"
+popup/item_1/id = 1
+popup/item_2/text = "Cloudy"
+popup/item_2/id = 2
+popup/item_3/text = "Rain"
+popup/item_3/id = 3
+popup/item_4/text = "Snow"
+popup/item_4/id = 4
+
 [node name="LoadRow" type="HBoxContainer" parent="Content/HBoxContainer/DetailsPanel/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 8
@@ -575,7 +610,15 @@ layout_mode = 1
 [connection signal="cancelled" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="focus_trainset_vehicles"]
 [connection signal="navigate_left" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="focus_scenery_list"]
 [connection signal="navigate_right" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="focus_actions"]
-[connection signal="navigate_up" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="focus_trainset_vehicles"]
+[connection signal="navigate_up" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/StartDateTime" to="." method="focus_weather"]
+[connection signal="focus_requested" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow/WeatherSection" to="." method="focus_weather"]
+[connection signal="navigate_left" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow/WeatherSection" to="." method="select_previous_weather"]
+[connection signal="navigate_right" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow/WeatherSection" to="." method="select_next_weather"]
+[connection signal="navigate_up" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow/WeatherSection" to="." method="focus_trainset_vehicles"]
+[connection signal="navigate_down" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow/WeatherSection" to="." method="focus_start"]
+[connection signal="activated" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow/WeatherSection" to="." method="load_selected_scenery"]
+[connection signal="cancelled" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow/WeatherSection" to="." method="focus_trainset_vehicles"]
+[connection signal="pressed" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/WeatherRow/WeatherSection/WeatherSelect" to="." method="focus_weather"]
 [connection signal="navigate_up" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/ActionsSection" to="." method="focus_trainset_vehicles"]
 [connection signal="pressed" from="Content/HBoxContainer/DetailsPanel/VBoxContainer/LoadRow/ActionsSection/Buttons/LoadButton" to="." method="load_selected_scenery"]
 [connection signal="confirmed" from="DevelopmentNotice" to="." method="_on_development_notice_acknowledged"]

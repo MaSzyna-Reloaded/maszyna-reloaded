@@ -20,6 +20,21 @@ msgstr "Načíst"
 msgid "Scenario start"
 msgstr "Začátek scénáře"
 
+msgid "As the scenery declares"
+msgstr "Podle scenérie"
+
+msgid "Clear"
+msgstr "Jasno"
+
+msgid "Cloudy"
+msgstr "Zataženo"
+
+msgid "Snow"
+msgstr "Sníh"
+
+msgid "The weather the scenario starts in"
+msgstr "Počasí, ve kterém scénář začíná"
+
 msgid "Apply skin"
 msgstr "Použít vzhled"
 

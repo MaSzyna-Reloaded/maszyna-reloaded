@@ -40,7 +40,7 @@
               git
               python3
               scons
-              clang-tools
+              llvmPackages_22.clang-tools
               godotDoubleWrapper
             ];
 

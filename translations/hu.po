@@ -1745,6 +1745,21 @@ msgstr "Filmszemcse"
 msgid "Film grain intensity"
 msgstr "Filmszemcse erőssége"
 
+msgid "Motion blur"
+msgstr "Mozgáselmosás"
+
+msgid "Motion blur intensity"
+msgstr "Mozgáselmosás intenzitása"
+
+msgid "Object motion blur intensity"
+msgstr "Objektumok mozgáselmosásának intenzitása"
+
+msgid "Camera movement motion blur intensity"
+msgstr "Kameramozgás elmosásának intenzitása"
+
+msgid "Camera rotation motion blur intensity"
+msgstr "Kameraforgás elmosásának intenzitása"
+
 msgid "Vertical sync"
 msgstr "Függőleges szinkronizálás"
 

@@ -11,9 +11,14 @@ extends Control
 ## info: the scenery as its provider described it, which loads it (SceneryProvider.create_scenery());
 ## trainset: the shown trainset as arranged here (SceneryContentNode.trainset_override)
 ## start: the date and time the scenario starts at, as Time's date-time dictionary has them
-## (SceneryContentNode.start_datetime_override)
+## (SceneryContentNode.start_datetime_override); weather: the weather it starts in, DECLARED for the
+## scenery's own
 signal scenery_selected(
-    info: SceneryInfo, vehicle_id: String, trainset: Array[TrainsetMemberData], start: Dictionary
+    info: SceneryInfo,
+    vehicle_id: String,
+    trainset: Array[TrainsetMemberData],
+    start: Dictionary,
+    weather: SceneryWorld.StartWeather
 )
 ## Escape - the game fades out and quits
 signal quit_requested
@@ -31,7 +36,7 @@ const UI_SOUNDS: SfxBank = preload("res://startup/ui_sounds.tres")
 const VehicleViewer = preload("res://scenery_selector/vehicle_viewer.gd")
 ## Sections the keyboard walks through with Tab. The focus is virtual - the search field keeps the
 ## Godot focus, so typing filters the list whichever section is current.
-enum Section { PROVIDER_FILTER, SCENERY, TRAINSETS, VEHICLES, TRAINSET_EDIT, VEHICLE_ACTIONS, SKINS, START, ACTIONS }
+enum Section { PROVIDER_FILTER, SCENERY, TRAINSETS, VEHICLES, TRAINSET_EDIT, VEHICLE_ACTIONS, SKINS, WEATHER, START, ACTIONS }
 ## What the vehicle chosen in the browser is for: the place of the vehicle open in the viewer, or
 ## a new one after the selected vehicle
 enum VehicleChoice { CHANGE, ADD }
@@ -104,7 +109,8 @@ func _ready() -> void:
     add_child(_ui_sounds)
     _sections.assign([
         %ProviderFilterSection, %SceneryList, %TrainsetList, %TrainsetGrid, %TrainsetEditSection,
-        %VehicleViewer.get_vehicle_actions_section(), %VehicleViewer.get_skins_section(), %StartDateTime,
+        %VehicleViewer.get_vehicle_actions_section(), %VehicleViewer.get_skins_section(), %WeatherSection,
+        %StartDateTime,
         %ActionsSection
     ])
     # the viewer's sections live in another scene, so the screen wires them here, and the rows of
@@ -115,6 +121,7 @@ func _ready() -> void:
     %VehicleViewer.get_vehicle_actions_section().navigate_up.connect(focus_trainset_vehicles)
     %VehicleViewer.get_vehicle_actions_section().focus_taken.connect(_ui_sounds.play.bind(&"change_focus"))
     %ActionsSection.focus_taken.connect(_ui_sounds.play.bind(&"change_focus"))
+    %WeatherSection.focus_taken.connect(_ui_sounds.play.bind(&"change_focus"))
     %StartDateTime.focus_taken.connect(_ui_sounds.play.bind(&"change_focus"))
     %TrainsetEditSection.focus_taken.connect(_ui_sounds.play.bind(&"change_focus"))
     MaszynaGameDirectory.game_dir_changed.connect(list_sceneries)
@@ -203,6 +210,15 @@ func _select_provider(step: int) -> void:
     _on_provider_filter_item_selected(%ProviderFilter.selected)
 
 
+## Left and right on the weather: the one before or after the chosen one, wrapping around
+func select_previous_weather() -> void:
+    %WeatherSelect.select(wrapi(%WeatherSelect.selected - 1, 0, %WeatherSelect.item_count))
+
+
+func select_next_weather() -> void:
+    %WeatherSelect.select(wrapi(%WeatherSelect.selected + 1, 0, %WeatherSelect.item_count))
+
+
 ## The build caption is composed, not a msgid a Label translates itself; the tree sends this on
 ## entering it as well as on every change of the language
 func _notification(what:int) -> void:
@@ -256,7 +272,7 @@ func _input(event: InputEvent) -> void:
 
 ## Sections that have something to walk right now: the scenery list is gone under the viewer, the
 ## trainsets need a scenery, the vehicles and "+" a trainset, the vehicle's buttons and skins an
-## open viewer, and the scenario's start and "Load" need a scenery to load
+## open viewer, and the scenario's weather, start and "Load" need a scenery to load
 func _available_sections() -> Array[int]:
     var sections: Array[int] = []
     if %ListPanel.visible:
@@ -271,6 +287,8 @@ func _available_sections() -> Array[int]:
     if %VehicleViewer.visible:
         sections.append(Section.VEHICLE_ACTIONS)
         sections.append(Section.SKINS)
+    if %WeatherRow.visible:
+        sections.append(Section.WEATHER)
     if %StartDateTime.visible:
         sections.append(Section.START)
     if not %LoadButton.disabled:
@@ -335,6 +353,10 @@ func focus_skins() -> void:
     activate_section(Section.SKINS)
 
 
+func focus_weather() -> void:
+    activate_section(Section.WEATHER)
+
+
 func focus_start() -> void:
     activate_section(Section.START)
 
@@ -377,7 +399,11 @@ func load_selected_scenery() -> void:
     _ui_sounds.play(&"load_scenery")
     %Content.visible = false
     scenery_selected.emit(
-        _info, _get_selected_vehicle_id(), _get_arranged_trainset(), %StartDateTime.get_datetime()
+        _info,
+        _get_selected_vehicle_id(),
+        _get_arranged_trainset(),
+        %StartDateTime.get_datetime(),
+        %WeatherSelect.get_selected_id() as SceneryWorld.StartWeather
     )
     var tween: Tween = create_tween()
     tween.tween_property(%Background.material, "shader_parameter/dissolve", 1.0, DISSOLVE_TIME)
@@ -426,6 +452,7 @@ func _show_details(index: int) -> void:
         %TrainsetList.visible = false
         %StartLabel.visible = false
         %StartDateTime.visible = false
+        %WeatherRow.visible = false
         _listed_trainsets.clear()
         # an empty list reports no selection, which takes the vehicles and "Load" down with it
         %TrainsetList.set_rows(PackedStringArray(), PackedStringArray())
@@ -448,6 +475,8 @@ func _show_details(index: int) -> void:
     %StartDateTime.set_datetime(start)
     %StartLabel.visible = true
     %StartDateTime.visible = true
+    # the weather chosen stays from one scenery to the next
+    %WeatherRow.visible = true
     var has_trainsets: bool = _info.trainsets.size() > 0
     %TrainsetsHeader.visible = has_trainsets
     %AllTrainsetsSwitch.visible = has_trainsets

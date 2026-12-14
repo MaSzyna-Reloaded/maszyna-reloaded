@@ -20,6 +20,21 @@ msgstr ""
 msgid "Scenario start"
 msgstr ""
 
+msgid "As the scenery declares"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Cloudy"
+msgstr ""
+
+msgid "Snow"
+msgstr ""
+
+msgid "The weather the scenario starts in"
+msgstr ""
+
 msgid "Apply skin"
 msgstr ""
 

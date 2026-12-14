@@ -129,10 +129,13 @@ func _ready() -> void:
         # in lower case, as the original takes -v (application.cpp:1142) - the scenery's vehicles
         # are named so
         start_scenery(
-            _find_scenery(args[scenery_at + 1]), vehicle_id.to_lower(), DECLARED_TRAINSET, DECLARED_START
+            _find_scenery(args[scenery_at + 1]), vehicle_id.to_lower(), DECLARED_TRAINSET, DECLARED_START,
+            SceneryWorld.StartWeather.DECLARED
         )
     elif scenery:
-        start_scenery(_find_scenery(scenery), "", DECLARED_TRAINSET, DECLARED_START)
+        start_scenery(
+            _find_scenery(scenery), "", DECLARED_TRAINSET, DECLARED_START, SceneryWorld.StartWeather.DECLARED
+        )
     else:
         $ScenerySelectorScreen.open()
         $BugReport.show_edge_button()
@@ -152,9 +155,14 @@ func _find_scenery(id: String) -> SceneryInfo:
 ## own driver) - chosen in the selector, or given on the command line; trainset is the player's
 ## trainset as the selector arranged it (SceneryContentNode.trainset_override), empty for the
 ## declared one; start is the date and time the selector chose
-## (SceneryContentNode.start_datetime_override), empty for the declared ones
+## (SceneryContentNode.start_datetime_override), empty for the declared ones; weather is the
+## weather the selector chose, DECLARED for the scenery's own
 func start_scenery(
-    info: SceneryInfo, vehicle_id: String, trainset: Array[TrainsetMemberData], start: Dictionary
+    info: SceneryInfo,
+    vehicle_id: String,
+    trainset: Array[TrainsetMemberData],
+    start: Dictionary,
+    weather: SceneryWorld.StartWeather
 ) -> void:
     # a name on the command line no provider has: the selector instead
     if not info:
@@ -205,7 +213,7 @@ func start_scenery(
             log_files.append(handler.get_path())
     $GamePlayLogRecorder.start()
     $BugReport.attach_world(_world, log_files)
-    await _world.load_scenery(info, trainset, vehicle_id, start)
+    await _world.load_scenery(info, trainset, vehicle_id, start, weather)
     await _build_surroundings()
     var tween: Tween = create_tween()
     tween.tween_property($LoadingScreen, "modulate:a", 0.0, LOADING_FADE_OUT_TIME)

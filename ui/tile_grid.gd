@@ -409,6 +409,8 @@ func _create_tile(index: int) -> Control:
     var label := Label.new()
     label.text = tile.caption
     label.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    # up from the tile's bottom edge, into its own room - grown down it would hang over the row below
+    label.grow_vertical = Control.GROW_DIRECTION_BEGIN
     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
     label.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -148,7 +148,9 @@ line per happening: `<time> <simulation time> <kind> <subject>
 * `trainset` - the vehicles coupled together, in their order, whenever they change;
 * `command` - a command to a vehicle (it carries no sender): to the player's vehicle in
   `gameplay.log`, to any other in `ai.log`; a command repeated without a pause is one line with
-  `repeats=`, the last one's `until=` simulation time and `last=` values;
+  `repeats=`, the last one's `until=` simulation time and `last=` values; the brake shares an
+  induction motor trainset's ED/EP blending sends its vehicles (`ed_brake_blending`,
+  `ep_brake_blending`) are left out - the simulation's own, every frame while it brakes;
 * `event` - a launched event and the vehicle that set it off, in `scenario.log` and in
   `gameplay.log` (from INFO);
 * `scenery left` when the player leaves the scenery, `game closed` when the game quits with it

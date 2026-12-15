@@ -611,6 +611,9 @@ msgstr "Pompa paliwa"
 msgid "Radio Toggle"
 msgstr "Radio"
 
+msgid "Ep Brake Control Toggle"
+msgstr "Hamulec EP"
+
 msgid "Main Switch Off"
 msgstr "Wyłącznik szybki: wyłącz"
 

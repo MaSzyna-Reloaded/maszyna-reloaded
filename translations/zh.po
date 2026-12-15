@@ -611,6 +611,9 @@ msgstr "燃油泵"
 msgid "Radio Toggle"
 msgstr "无线电"
 
+msgid "Ep Brake Control Toggle"
+msgstr "电空制动"
+
 msgid "Main Switch Off"
 msgstr "断路器：断开"
 

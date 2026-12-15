@@ -611,6 +611,9 @@ msgstr ""
 msgid "Radio Toggle"
 msgstr ""
 
+msgid "Ep Brake Control Toggle"
+msgstr ""
+
 msgid "Main Switch Off"
 msgstr ""
 

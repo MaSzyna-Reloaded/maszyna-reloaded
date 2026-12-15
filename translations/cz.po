@@ -611,6 +611,9 @@ msgstr "Palivové čerpadlo"
 msgid "Radio Toggle"
 msgstr "Vysílačka"
 
+msgid "Ep Brake Control Toggle"
+msgstr "Brzda EP"
+
 msgid "Main Switch Off"
 msgstr "Hlavní vypínač: vypnout"
 

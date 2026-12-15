@@ -611,6 +611,9 @@ msgstr "Üzemanyag-szivattyú"
 msgid "Radio Toggle"
 msgstr "Rádió"
 
+msgid "Ep Brake Control Toggle"
+msgstr "EP fék"
+
 msgid "Main Switch Off"
 msgstr "Főmegszakító: ki"
 

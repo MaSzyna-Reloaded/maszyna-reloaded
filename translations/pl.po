@@ -560,6 +560,9 @@ msgstr "Hamulec zespolony: napełnianie"
 msgid "Brake Level Drive"
 msgstr "Hamulec zespolony: jazda"
 
+msgid "Brake Level Emergency"
+msgstr "Hamulec zespolony: nagłe hamowanie"
+
 msgid "Local Brake Increase"
 msgstr "Hamulec pomocniczy: więcej"
 

@@ -560,6 +560,9 @@ msgstr "Fékezőszelep: töltés"
 msgid "Brake Level Drive"
 msgstr "Fékezőszelep: menet"
 
+msgid "Brake Level Emergency"
+msgstr "Fékezőszelep: vészfékezés"
+
 msgid "Local Brake Increase"
 msgstr "Mozdonyfék: több"
 

@@ -560,6 +560,9 @@ msgstr ""
 msgid "Brake Level Drive"
 msgstr ""
 
+msgid "Brake Level Emergency"
+msgstr ""
+
 msgid "Local Brake Increase"
 msgstr ""
 

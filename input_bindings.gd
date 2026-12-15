@@ -131,9 +131,9 @@ enum KeyboardPreset {
 
 ## The keys of the COMPACT preset in place of the numpad's - the rest are project.godot's. Left Alt
 ## held is the Fn of a laptop's built-in keypad, its keys where they are on one: 7 8 9 0 is the
-## numpad's 7 8 9 /, U I O P its 4 5 6 *, J K L ; its 1 2 3 -, . its . and / its +; a key with Ctrl on
-## the numpad has Ctrl and Alt. The numpad's Enter is the keypad's + key (/), Pause is Backspace -
-## the radio's call - with its modifiers
+## numpad's 7 8 9 /, U I O P its 4 5 6 *, J K L ; its 1 2 3 -, M its 0, . its . and / its +; a key
+## with Ctrl on the numpad has Ctrl and Alt. The numpad's Enter is the keypad's + key (/), Pause is
+## Backspace - the radio's call - with its modifiers
 const COMPACT_KEYS: Dictionary[String, Dictionary] = {
     "local_brake_decrease": {"keycode": KEY_7, "alt": true},
     "manual_brake_decrease": {"keycode": KEY_7, "alt": true, "ctrl": true},
@@ -149,6 +149,7 @@ const COMPACT_KEYS: Dictionary[String, Dictionary] = {
     "brake_level_increase": {"keycode": KEY_L, "alt": true},
     "main_controller_decrease": {"keycode": KEY_SEMICOLON, "alt": true},
     "brake_level_charging": {"keycode": KEY_PERIOD, "alt": true},
+    "brake_level_emergency": {"keycode": KEY_M, "alt": true},
     "main_controller_increase": {"keycode": KEY_SLASH, "alt": true},
     "spring_brake_toggle": {"keycode": KEY_SLASH, "alt": true, "shift": true},
     "radio_stop_send": {"keycode": KEY_BACKSPACE, "ctrl": true, "shift": true},

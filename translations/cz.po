@@ -560,6 +560,9 @@ msgstr "Kombinovaná brzda: plnění"
 msgid "Brake Level Drive"
 msgstr "Kombinovaná brzda: jízda"
 
+msgid "Brake Level Emergency"
+msgstr "Kombinovaná brzda: rychločinné brzdění"
+
 msgid "Local Brake Increase"
 msgstr "Přímočinná brzda: více"
 

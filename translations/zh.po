@@ -560,6 +560,9 @@ msgstr "列车制动：充风"
 msgid "Brake Level Drive"
 msgstr "列车制动：运转"
 
+msgid "Brake Level Emergency"
+msgstr "列车制动：紧急"
+
 msgid "Local Brake Increase"
 msgstr "机车制动：加"
 

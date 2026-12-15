@@ -15,6 +15,10 @@ extends Node
 
 ## A command coming this soon after the same one [ms of real time] is counted on its line
 const REPEAT_GAP_MSEC: int = 1000
+## Commands the simulation gives itself, not anybody's: an induction motor trainset's ED/EP brake
+## blending sends its vehicles their brake shares along the control line whenever they change -
+## every frame while it brakes - and nobody moved anything for them
+const UNLOGGED_COMMANDS: Array[String] = ["ed_brake_blending", "ep_brake_blending"]
 ## What a role's and a cabin kind's constant name starts with, left out of the log
 const ROLE_PREFIX: String = "VEHICLE_PERSON_ROLE_"
 const CABIN_PREFIX: String = "RAIL_VEHICLE_CABIN_"
@@ -150,6 +154,8 @@ func _close(subject: String, what: String) -> void:
 
 
 func _on_vehicle_command_received(vehicle_rid: RID, command: String, p1: Variant, p2: Variant) -> void:
+    if command in UNLOGGED_COMMANDS:
+        return
     var now: int = Time.get_ticks_msec()
     if _repeated_line and vehicle_rid == _repeated_vehicle and command == _repeated_command \
             and now - _repeated_msec <= REPEAT_GAP_MSEC:

@@ -19,8 +19,12 @@ var _progressed_msec: int = 0
 
 func _ready() -> void:
     visible = false
-    # sized and scaled by the window below, not by its anchors
-    %Board.set_anchors_preset(Control.PRESET_TOP_LEFT)
+    # sized and scaled from the top-left by the window below, not by its anchors; grow from the
+    # end so set_size() never shifts the board off (0, 0) when the scene's full-rect preset had
+    # GROW_DIRECTION_BOTH
+    %Board.grow_horizontal = Control.GROW_DIRECTION_END
+    %Board.grow_vertical = Control.GROW_DIRECTION_END
+    %Board.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
     _on_viewport_size_changed()
 
 
@@ -67,7 +71,10 @@ func _on_clock_timeout() -> void:
 ## The board laid out at REFERENCE_HEIGHT, scaled to the window
 func _on_viewport_size_changed() -> void:
     var window_size: Vector2 = get_viewport_rect().size
+    if window_size.y <= 0.0:
+        return
     var factor: float = window_size.y / REFERENCE_HEIGHT
+    %Board.position = Vector2.ZERO
     %Board.scale = Vector2(factor, factor)
     %Board.size = window_size / factor
 

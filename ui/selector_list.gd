@@ -26,7 +26,7 @@ const ITEM_SELECTED: StringName = &"ListItemSelected"
 ## Blinking triangle at the left edge of the selected row - the blink lives in the shader
 const SELECTION_MARKER_SHADER: Shader = preload("selection_marker.gdshader")
 const SELECTION_MARKER_SIZE: Vector2 = Vector2(10.0, 12.0)
-## Room kept for the note on the right of a row
+## Room kept for the note on the right of a row, unless the list keeps another (note_width)
 const NOTE_WIDTH: float = 180.0
 
 ## Rows PgUp and PgDown move over - about what a list shows at once
@@ -63,6 +63,8 @@ const FIRST_VISIBLE_ROW: int = -1
 ## What the bank calls a click and a hover on a row
 @export var click_event: StringName = &"list_item_click"
 @export var hover_event: StringName = &"list_item_hover"
+## Room kept for the note on the right of a row [px] - a count needs less than a text
+@export var note_width: float = NOTE_WIDTH
 
 var _titles: PackedStringArray = []
 var _notes: PackedStringArray = []
@@ -427,7 +429,7 @@ func _create_line(title: String, note_text: String, folder: TextureRect) -> Pane
     note.text = note_text
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
     note.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-    note.custom_minimum_size = Vector2(NOTE_WIDTH, 0.0)
+    note.custom_minimum_size = Vector2(note_width, 0.0)
     note.clip_text = true
     note.mouse_filter = Control.MOUSE_FILTER_IGNORE
     note.add_theme_font_size_override("font_size", 12)

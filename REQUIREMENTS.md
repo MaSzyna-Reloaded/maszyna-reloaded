@@ -18,9 +18,9 @@ too. Terrain3D comes built in it from reloaded-terrain.
 
 ## Engine
 
-Godot 4.8, double precision (`godot-double`): libmaszyna's `GODOT_VERSION`, built once by
-libmaszyna's CI and published as its release `godot-<build>-double` (editor and export templates),
-which the other repositories fetch (libmaszyna's `ci/fetch-godot.sh`). Single precision builds -
+Godot 4.8, double precision (`godot-double`): the release of godot-reloaded libreloaded names
+(`GODOT_BUILD`) - Godot with godot-reloaded's modules and patches, editor and export templates -
+which every repository fetches (libreloaded's `ci/fetch-godot.sh`). Single precision builds -
 Godot's own, Terrain3D's own - do not load.
 
 ## Windows binaries

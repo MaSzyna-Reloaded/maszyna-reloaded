@@ -173,10 +173,10 @@ release-clear-godot-cache:
 	rm -rf .godot/exported
 
 
-# The templates of the engine's build - its version and its godot-patches: libreloaded builds the
-# one missing (its Makefile), which takes hours and is done once per build (vendor/libreloaded/
-# ci/fetch-godot.sh fetches CI's instead), and the one newer than the installed one is installed -
-# a patch added is a new template, which upgrade-linux.sh and upgrade-windows.sh export with
+# The templates of the engine's build - the release of godot-reloaded libreloaded names: libreloaded
+# fetches the one missing (its Makefile, vendor/libreloaded/ci/fetch-godot.sh), and the one newer
+# than the installed one is installed - a new engine is a new template, which upgrade-linux.sh and
+# upgrade-windows.sh export with
 $(GODOT_EDITOR_BIN) $(LINUX_TEMPLATE) $(WINDOWS_TEMPLATE):
 	$(MAKE) -C $(LIBRELOADED) $(patsubst $(LIBRELOADED)/%,%,$@)
 

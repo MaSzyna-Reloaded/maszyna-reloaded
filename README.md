@@ -26,8 +26,9 @@ again: a submodule moved by the pull stays at its old commit, and libreloaded's 
 `addons/terrain_3d` as well - `make terrain3d` brings it back.
 
 The game needs the double precision Godot libreloaded is built for (`godot-double`); libreloaded's
-`ci/fetch-godot.sh` fetches it and its export templates from libreloaded's release
-`godot-<version>-double`. To build against a local checkout:
+`ci/fetch-godot.sh` fetches it and its export templates from the release of
+[godot-reloaded](https://github.com/MaSzyna-Reloaded/godot-reloaded) libreloaded names
+(`GODOT_BUILD`). To build against a local checkout:
 `make libreloaded-local LIBRELOADED_LOCAL=<path>` (back: `make libreloaded-submodule`),
 `make plugin-local PLUGIN=libmaszyna PLUGIN_LOCAL=<path>` (back:
 `make plugin-submodule PLUGIN=libmaszyna`).

@@ -85,13 +85,15 @@ func test_the_categories_are_listed_by_their_providers_name_in_its_order() -> vo
 
 
 func test_the_types_are_listed_by_their_manufacturers_designation_as_written_in_natural_order() -> void:
-    assert_eq(_rows(["6D", "6Dg", "411D", "Fals"] as Array[String]), ["6D", "6Dg", "411D", "Fals"] as Array[String])
-
-
-func test_a_type_is_under_each_of_its_carriers_designations_and_one_of_none_first() -> void:
     _browser.switch_group_by()
     # the rows replaced go at the end of the frame
     await get_tree().process_frame
+
+    assert_eq(_rows(["6D", "6Dg", "411D", "Fals"] as Array[String]), ["6D", "6Dg", "411D", "Fals"] as Array[String])
+
+
+## The carriers' designations are what "Group by" shows first
+func test_a_type_is_under_each_of_its_carriers_designations_and_one_of_none_first() -> void:
     var none: String = tr("No designation")
 
     assert_eq(_rows([none, "SM42", "SP42", "6D"] as Array[String]), [none, "SM42", "SP42"] as Array[String])
@@ -105,4 +107,5 @@ func test_the_vehicle_chosen_is_handed_on_in_its_livery() -> void:
 
     assert_signal_emitted(_browser, "vehicle_chosen")
     var chosen: VehicleData = get_signal_parameters(_browser, "vehicle_chosen")[0]
-    assert_eq([chosen.vehicle_provider, chosen.vehicle, chosen.livery], [PROVIDER_NAME, "test/6D", "green"])
+    # the first row is the types of no carriers' designation, the freight car first
+    assert_eq([chosen.vehicle_provider, chosen.vehicle, chosen.livery], [PROVIDER_NAME, "test/Fals", "brown"])

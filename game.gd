@@ -101,7 +101,10 @@ func _exit_tree() -> void:
 func _ready() -> void:
     UserSettings.config_changed.connect(_apply_music_settings)
     PythonScreenServer.python_runtime_failed.connect(_on_python_runtime_failed)
+    # the music starts at the player's settings, not at the scene's level before they are applied -
+    # the screens made before this _ready() take a second, heard with the music off
     _apply_music_settings()
+    $Music.play()
     var exported: bool = OS.has_feature("template")
     var args: PackedStringArray = OS.get_cmdline_user_args()
     if exported:

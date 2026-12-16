@@ -2132,51 +2132,6 @@ msgstr ""
 msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
 msgstr ""
 
-msgid "Electric locos"
-msgstr ""
-
-msgid "Diesel locos"
-msgstr ""
-
-msgid "Steam locos"
-msgstr ""
-
-msgid "Railcars"
-msgstr ""
-
-msgid "EMU"
-msgstr ""
-
-msgid "Utility"
-msgstr ""
-
-msgid "Draisines"
-msgstr ""
-
-msgid "Trams"
-msgstr ""
-
-msgid "Trucks"
-msgstr ""
-
-msgid "Buses"
-msgstr ""
-
-msgid "Cars"
-msgstr ""
-
-msgid "Passenger cars"
-msgstr ""
-
-msgid "Freight cars"
-msgstr ""
-
-msgid "Special vehicles"
-msgstr ""
-
-msgid "Other vehicles"
-msgstr ""
-
 msgid "%s leaves the trainset."
 msgstr ""
 

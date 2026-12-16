@@ -57,8 +57,9 @@ BUILD_TAG?=$(shell git -C $(PROJECT_DIR) describe --tags --exact-match HEAD 2>/d
 BUILD_BRANCH?=$(if $(BUILD_TAG),,$(shell git -C $(PROJECT_DIR) rev-parse --abbrev-ref HEAD))
 export BUILD_TAG BUILD_BRANCH
 # The engine the release is exported with - libreloaded's; the export looks its template up by its
-# version, and libreloaded builds it once per machine, outside its checkout, and says where
-GODOT_VERSION:=$(shell sed -n 's/^GODOT_VERSION:=//p' $(LIBRELOADED)/Makefile)
+# version, and libreloaded fetches it once per machine, outside its checkout, and says where - both
+# asked of libreloaded's Makefile, never read from its text
+GODOT_VERSION:=$(shell MAKEFLAGS= $(MAKE) -s --no-print-directory -C $(LIBRELOADED) godot-version)
 GODOT_BIN:=$(shell MAKEFLAGS= $(MAKE) -s --no-print-directory -C $(LIBRELOADED) godot-bin)
 GODOT_EDITOR_BIN:=$(GODOT_BIN)/godot.linuxbsd.editor.double.x86_64
 # The extension is built against double precision godot-cpp, so only a Godot built the same way

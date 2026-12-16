@@ -84,6 +84,8 @@ const GROUPS: Dictionary = {
         "coupler_disconnect_occupied",
         "coupler_adapter_attach",
         "coupler_adapter_remove",
+        "end_signals_toggle",
+        "redmarkers_toggle",
     ],
     "UI": [
         "hud_toggle",

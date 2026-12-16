@@ -2117,51 +2117,6 @@ msgstr "Bez označení"
 msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
 msgstr "Slova z názvu textury nátěru nebo jeho popisu; >1990 a <1990 pro rok revize, | před každým z alternativních slov, ! před slovem k vynechání"
 
-msgid "Electric locos"
-msgstr "Elektrické lokomotivy"
-
-msgid "Diesel locos"
-msgstr "Motorové lokomotivy"
-
-msgid "Steam locos"
-msgstr "Parní lokomotivy"
-
-msgid "Railcars"
-msgstr "Motorové vozy"
-
-msgid "EMU"
-msgstr "Elektrické jednotky"
-
-msgid "Utility"
-msgstr "Speciální vozidla"
-
-msgid "Draisines"
-msgstr "Drezíny"
-
-msgid "Trams"
-msgstr "Tramvaje"
-
-msgid "Trucks"
-msgstr "Nákladní auta"
-
-msgid "Buses"
-msgstr "Autobusy"
-
-msgid "Cars"
-msgstr "Automobily"
-
-msgid "Passenger cars"
-msgstr "Osobní vozy"
-
-msgid "Freight cars"
-msgstr "Nákladní vozy"
-
-msgid "Special vehicles"
-msgstr "Speciální vozidla"
-
-msgid "Other vehicles"
-msgstr "Ostatní vozidla"
-
 msgid "%s leaves the trainset."
 msgstr "%s bude odebrán ze soupravy."
 

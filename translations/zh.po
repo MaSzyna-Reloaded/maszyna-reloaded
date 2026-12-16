@@ -2117,51 +2117,6 @@ msgstr "无编号"
 msgid "Words of a skin's texture name or description; >1990 and <1990 for the year of its revision, | before each of alternative words, ! before a word to leave out"
 msgstr "涂装纹理名称或描述中的词；>1990 和 <1990 表示修订年份，| 置于每个备选词前，! 置于要排除的词前"
 
-msgid "Electric locos"
-msgstr "电力机车"
-
-msgid "Diesel locos"
-msgstr "内燃机车"
-
-msgid "Steam locos"
-msgstr "蒸汽机车"
-
-msgid "Railcars"
-msgstr "轨道车"
-
-msgid "EMU"
-msgstr "电动车组"
-
-msgid "Utility"
-msgstr "工程车辆"
-
-msgid "Draisines"
-msgstr "轨道巡检车"
-
-msgid "Trams"
-msgstr "有轨电车"
-
-msgid "Trucks"
-msgstr "卡车"
-
-msgid "Buses"
-msgstr "公共汽车"
-
-msgid "Cars"
-msgstr "汽车"
-
-msgid "Passenger cars"
-msgstr "客车"
-
-msgid "Freight cars"
-msgstr "货车"
-
-msgid "Special vehicles"
-msgstr "特种车辆"
-
-msgid "Other vehicles"
-msgstr "其他车辆"
-
 msgid "%s leaves the trainset."
 msgstr "%s 将从编组中移除。"
 

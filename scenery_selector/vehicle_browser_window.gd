@@ -2,13 +2,13 @@ class_name VehicleBrowserWindow
 extends Control
 
 ## Every vehicle of the catalogue (VehicleCatalogServer) in a window of the game (UIWindow) over the
-## screen that opened it: the kind in the first column (VehicleInfo.VehicleCategory), then the types
-## of vehicle of that kind (VehicleClass) by their manufacturer's designation ("6D") or by their
-## carriers' ("SM42"), as "Group by" chooses, and the side views of the vehicles of the row chosen,
-## PAGE_SIZE of them at a time, that the search keeps (VehicleCatalogServer.vehicle_search()). Enter
-## or "Select vehicle" chooses the selected vehicle, Escape or the close button leaves without; what
-## the choice means is its owner's. The categories, "Group by", the groups, the grid and the buttons
-## are its sections, Tab goes round them.
+## screen that opened it: the categories in the first column, named by their provider
+## (VehicleClass.category_name()), then the types of vehicle of that category (VehicleClass) by their
+## manufacturer's designation ("6D") or by their carriers' ("SM42"), as "Group by" chooses, and the
+## side views of the vehicles of the row chosen, PAGE_SIZE of them at a time, that the search keeps
+## (VehicleCatalogServer.vehicle_search()). Enter or "Select vehicle" chooses the selected vehicle,
+## Escape or the close button leaves without; what the choice means is its owner's. The categories,
+## "Group by", the groups, the grid and the buttons are its sections, Tab goes round them.
 
 ## A vehicle was chosen, in its livery - the browser's own copy, the owner's to keep
 signal vehicle_chosen(vehicle: VehicleData)
@@ -28,38 +28,20 @@ enum GroupBy {
 const WINDOW_RATIO: float = 0.8
 ## Vehicles on one page of the grid - as many as the editor's vehicles panel shows
 const PAGE_SIZE: int = 50
-## The sidebar's first row, every category together
-const ALL_CATEGORIES: int = -1
-## The categories' names on the sidebar, as msgids, in their order there
-const CATEGORY_NAMES: Dictionary[VehicleInfo.VehicleCategory, String] = {
-    VehicleInfo.VehicleCategory.ELECTRIC_LOCOMOTIVE: "Electric locos",
-    VehicleInfo.VehicleCategory.DIESEL_LOCOMOTIVE: "Diesel locos",
-    VehicleInfo.VehicleCategory.STEAM_LOCOMOTIVE: "Steam locos",
-    VehicleInfo.VehicleCategory.RAILCAR: "Railcars",
-    VehicleInfo.VehicleCategory.MULTIPLE_UNIT: "EMU",
-    VehicleInfo.VehicleCategory.UTILITY_VEHICLE: "Utility",
-    VehicleInfo.VehicleCategory.DRAISINE: "Draisines",
-    VehicleInfo.VehicleCategory.TRAM: "Trams",
-    VehicleInfo.VehicleCategory.ROAD_TRUCK: "Trucks",
-    VehicleInfo.VehicleCategory.ROAD_BUS: "Buses",
-    VehicleInfo.VehicleCategory.ROAD_CAR: "Cars",
-    VehicleInfo.VehicleCategory.PASSENGER_CAR: "Passenger cars",
-    VehicleInfo.VehicleCategory.FREIGHT_CAR: "Freight cars",
-    VehicleInfo.VehicleCategory.SPECIAL: "Special vehicles",
-    VehicleInfo.VehicleCategory.OTHER: "Other vehicles",
-}
+## The sidebar's first row, every category together; the categories the types are of follow it
+const ALL_CATEGORIES_ROW: int = 0
 
 
-## The catalogue's types of vehicle, by category in the sidebar's order - read at the first opening
-## and again at the next one after the game's data was asked to be read again - and the category of
-## each of their vehicles, in their order
+## The catalogue's types of vehicle, in their providers' order - read at the first opening and again
+## at the next one after the game's data was asked to be read again - and the category of each of
+## their vehicles, in their order
 var _classes: Array[VehicleClass] = []
 var _classes_read: bool = false
-var _vehicle_categories: Dictionary[VehicleData, VehicleInfo.VehicleCategory] = {}
-## The category of each sidebar row - ALL_CATEGORIES first, then those the types are of - and the
-## one chosen
-var _listed_categories: Array[int] = []
-var _category: int = ALL_CATEGORIES
+var _vehicle_categories: Dictionary[VehicleData, String] = {}
+## The category of each sidebar row - none on ALL_CATEGORIES_ROW, then those the types are of, in
+## the order the types are of them first - and the row chosen
+var _listed_categories: Array[String] = []
+var _category_row: int = ALL_CATEGORIES_ROW
 ## The vehicles of each row of the second column, and the row chosen
 var _row_vehicles: Array[Array] = []
 var _row: int = -1
@@ -101,24 +83,20 @@ func close() -> void:
     closed.emit()
 
 
-## The catalogue's types of vehicle and the categories they are of, in the sidebar's order; the list
-## selects the first row - every vehicle - and reports it back, so the second column follows from
-## there
+## The catalogue's types of vehicle and the categories they are of, in the order the types are of
+## them first; the list selects the first row - every vehicle - and reports it back, so the second
+## column follows from there
 func read_classes() -> void:
-    _classes.clear()
+    _classes = VehicleCatalogServer.class_list()
     _vehicle_categories.clear()
-    _listed_categories.assign([ALL_CATEGORIES])
+    _listed_categories.assign([""])
     var names: PackedStringArray = [tr("All vehicles")]
-    for category: VehicleInfo.VehicleCategory in CATEGORY_NAMES:
-        var of_category: Array[VehicleClass] = VehicleCatalogServer.class_list(category)
-        if not of_category:
-            continue
-        _listed_categories.append(category)
-        names.append(tr(CATEGORY_NAMES[category]))
-        _classes.append_array(of_category)
-        for vehicle_class: VehicleClass in of_category:
-            for vehicle: VehicleData in vehicle_class.vehicles:
-                _vehicle_categories[vehicle] = category
+    for vehicle_class: VehicleClass in _classes:
+        if not vehicle_class.category in _listed_categories:
+            _listed_categories.append(vehicle_class.category)
+            names.append(vehicle_class.category_name())
+        for vehicle: VehicleData in vehicle_class.vehicles:
+            _vehicle_categories[vehicle] = vehicle_class.category
     _classes_read = true
     var notes: PackedStringArray = []
     notes.resize(names.size())
@@ -126,7 +104,7 @@ func read_classes() -> void:
 
 
 func _on_category_list_item_selected(index: int) -> void:
-    _category = _listed_categories[index] if index >= 0 else ALL_CATEGORIES
+    _category_row = index if index >= 0 else ALL_CATEGORIES_ROW
     list_rows()
 
 
@@ -148,7 +126,8 @@ func list_rows() -> void:
     var by_designation: bool = %GroupBy.selected == GroupBy.DESIGNATION
     var rows: Dictionary[String, Array] = {}
     for vehicle_class: VehicleClass in _classes:
-        if not _category == ALL_CATEGORIES and not vehicle_class.category == _category:
+        if not _category_row == ALL_CATEGORIES_ROW \
+                and not vehicle_class.category == _listed_categories[_category_row]:
             continue
         var keys: PackedStringArray = (
             vehicle_class.designations if by_designation else PackedStringArray([vehicle_class.manufacturer_designation])
@@ -184,13 +163,13 @@ func search_vehicles() -> void:
     var vehicles: Array[VehicleData] = []
     vehicles.assign(_vehicle_categories.keys())
     var kept: Dictionary[VehicleData, bool] = {}
-    var counts: Dictionary[int, int] = {ALL_CATEGORIES: 0}
+    var counts: Dictionary[String, int] = {}
     for vehicle: VehicleData in VehicleCatalogServer.vehicle_search(vehicles, %SearchInput.get_text()):
         kept[vehicle] = true
-        counts[ALL_CATEGORIES] += 1
         counts[_vehicle_categories[vehicle]] = counts.get(_vehicle_categories[vehicle], 0) + 1
     for row: int in _listed_categories.size():
-        %CategoryList.set_row_note(row, str(counts.get(_listed_categories[row], 0)))
+        var count: int = kept.size() if row == ALL_CATEGORIES_ROW else counts.get(_listed_categories[row], 0)
+        %CategoryList.set_row_note(row, str(count))
     var is_kept: Callable = func(vehicle: VehicleData) -> bool: return kept.has(vehicle)
     for row: int in _row_vehicles.size():
         %GroupList.set_row_note(row, str(_row_vehicles[row].filter(is_kept).size()))

@@ -1,8 +1,9 @@
 extends GutTest
 
-## The vehicle browser (vehicle_browser_window.gd): the catalogue's types of vehicle
-## (VehicleCatalogServer.class_list()) by their manufacturer's or their carriers' designation, as
-## "Group by" chooses, and the vehicle chosen handed on in its livery. The vehicles come from a
+## The vehicle browser (vehicle_browser_window.gd): the categories of the catalogue's types of vehicle
+## (VehicleCatalogServer.class_list()) as their provider names them, the types by their
+## manufacturer's or their carriers' designation, as "Group by" chooses, and the vehicle chosen
+## handed on in its livery. The vehicles come from a
 ## catalogue provider of the test's own, the only one registered while it runs - no game directory
 ## is read.
 
@@ -16,23 +17,25 @@ const DIESEL_TYPES: Array[Array] = [
     ["411D", [], "plain"],
 ]
 const FREIGHT_TYPE: Array = ["Fals", [], "brown"]
+## The provider's categories, in its order, and their names in English
+const FREIGHT_CATEGORY: String = "freight"
+const DIESEL_CATEGORY: String = "diesel"
+const CATEGORY_NAMES: Dictionary[String, String] = {FREIGHT_CATEGORY: "Wagons", DIESEL_CATEGORY: "Diesels"}
 
 
-## The types of DIESEL_TYPES and FREIGHT_TYPE, a vehicle of one livery each
+## The types of FREIGHT_TYPE and DIESEL_TYPES, in their categories, a vehicle of one livery each
 class TestProvider extends VehicleCatalogProvider:
-    func class_list(category: VehicleInfo.VehicleCategory) -> Array[VehicleClass]:
+    func class_list() -> Array[VehicleClass]:
         var classes: Array[VehicleClass] = []
-        var types: Array[Array] = []
-        if category == VehicleInfo.VehicleCategory.DIESEL_LOCOMOTIVE:
-            types = DIESEL_TYPES
-        elif category == VehicleInfo.VehicleCategory.FREIGHT_CAR:
-            types.append(FREIGHT_TYPE)
+        var types: Array[Array] = [FREIGHT_TYPE]
+        types.append_array(DIESEL_TYPES)
         for type: Array in types:
             var vehicle_class: VehicleClass = VehicleClass.new()
             vehicle_class.vehicle_provider = PROVIDER_NAME
             vehicle_class.manufacturer_designation = type[0]
             vehicle_class.designations = PackedStringArray(type[1])
-            vehicle_class.category = category
+            vehicle_class.category = FREIGHT_CATEGORY if type == FREIGHT_TYPE else DIESEL_CATEGORY
+            vehicle_class.category_lang.assign({"en": CATEGORY_NAMES[vehicle_class.category]})
             var vehicle: VehicleData = VehicleData.new()
             vehicle.vehicle_provider = PROVIDER_NAME
             vehicle.vehicle = "test/%s" % type[0]
@@ -68,13 +71,17 @@ func after_each() -> void:
     _registered.clear()
 
 
-## The titles of the second column's rows, top first - those of [param titles] it shows
-func _rows(titles: Array[String]) -> Array[String]:
+## The titles of [param column]'s rows, top first - those of [param titles] it shows
+func _rows(titles: Array[String], column: String = "%GroupList") -> Array[String]:
     var shown: Array[String] = []
-    for label: Label in _browser.get_node("%GroupList").find_children("*", "Label", true, false):
+    for label: Label in _browser.get_node(column).find_children("*", "Label", true, false):
         if not label.is_queued_for_deletion() and label.text in titles:
             shown.append(label.text)
     return shown
+
+
+func test_the_categories_are_listed_by_their_providers_name_in_its_order() -> void:
+    assert_eq(_rows(["Wagons", "Diesels"] as Array[String], "%CategoryList"), ["Wagons", "Diesels"] as Array[String])
 
 
 func test_the_types_are_listed_by_their_manufacturers_designation_as_written_in_natural_order() -> void:

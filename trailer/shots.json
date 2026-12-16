@@ -23,7 +23,7 @@
         {"shot": "bz_181_over", "from": 4.6, "length": 3.1},
         {"shot": "ev_ep09_cabin", "from": 0.6, "length": 1.7},
         {"shot": "ev_ep09_crane", "from": 0.4, "length": 2.4},
-        {"shot": "ev_en71_nose", "from": 1, "length": 1.6},
+        {"shot": "ei_impuls_nose", "from": 1, "length": 1.6},
         {"shot": "ev_ep09_pass", "from": 3, "length": 2.4},
         {"shot": "ev_ep09_over", "from": 3, "length": 2.4},
         {"shot": "fs_nose2", "from": 1, "length": 1.6},
@@ -79,7 +79,7 @@
             ]
         },
         {
-            "name": "eve", "scenery": "baltyk_euro2012.scn", "cab_lights": true,
+            "name": "eve", "scenery": "baltyk_euro2012.scn", "start": "ep09-018", "replace": {"ep09-018": {"vehicle": "dynamic/pkp/vectron_v1/wariant_2n", "livery": "EU46-511"}}, "cab_lights": true,
             "shots": [
                 {"name": "ev_eu07_nose", "vehicle": "eu07-222", "view": "rig", "from": [2.6, 0.5, 22], "to": [3.4, 0.9, 17], "fov": 38, "look": [0, 1.8, 8], "pre_roll": 0.4, "duration": 3.5, "at": 345.0},
                 {"name": "ev_eu07_pass", "vehicle": "eu07-222", "view": "rig", "from": [4.0, 0.6, 110], "anchor": "ground", "fov": 42, "look": [0, 1.6, 0], "pre_roll": 0.3, "duration": 7.5},
@@ -89,10 +89,15 @@
                 {"name": "ev_ep09_cabin", "vehicle": "ep09-018", "view": "cabin", "pre_roll": 1.5, "duration": 3.5},
                 {"name": "ev_ep09_crane", "vehicle": "ep09-018", "view": "rig", "from": [7, 1.2, 28], "to": [10, 8, 40], "fov": 32, "look": [0, 1.5, 0], "pre_roll": 0.4, "duration": 4.5},
                 {"name": "ev_ep09_over", "vehicle": "ep09-018", "view": "rig", "from": [1.5, 7.5, 140], "anchor": "ground", "fov": 35, "look": [0, 1, 0], "pre_roll": 0.3, "duration": 7.0},
-                {"name": "ev_ep09_tele", "vehicle": "ep09-018", "view": "rig", "from": [1.9, 1.4, 300], "anchor": "ground", "fov": 9, "look": [0, 2, 0], "pre_roll": 0.3, "duration": 5.0},
-                {"name": "ev_en71_pass", "vehicle": "en71-052ra", "view": "rig", "from": [4.0, 0.6, 110], "anchor": "ground", "fov": 42, "look": [0, 1.6, 0], "pre_roll": 0.3, "duration": 7.5, "at": 505.0},
-                {"name": "ev_en71_nose", "vehicle": "en71-052ra", "view": "rig", "from": [2.0, 1.6, 22], "to": [2.4, 1.8, 17], "fov": 38, "look": [0, 1.8, 8], "pre_roll": 0.4, "duration": 3.5},
-                {"name": "ev_en71_crane", "vehicle": "en71-052ra", "view": "rig", "from": [7, 1.2, 28], "to": [10, 8, 40], "fov": 32, "look": [0, 1.5, 0], "pre_roll": 0.4, "duration": 4.5}
+                {"name": "ev_ep09_tele", "vehicle": "ep09-018", "view": "rig", "from": [1.9, 1.4, 300], "anchor": "ground", "fov": 9, "look": [0, 2, 0], "pre_roll": 0.3, "duration": 5.0}
+            ]
+        },
+        {
+            "name": "eve_impuls", "scenery": "baltyk_euro2012.scn", "start": "en57-1120ra", "replace": {"en57-1120ra": {"vehicle": "dynamic/pkp/impuls_v1/36wea-a_zachpom", "livery": "EN63A-039A"}, "en57-1120s": {"vehicle": "dynamic/pkp/impuls_v1/36wea-b_zachpom", "livery": "EN63A-039B"}, "en57-1120rb": {"vehicle": "dynamic/pkp/impuls_v1/36wea-c_zachpom", "livery": "EN63A-039C"}}, "cab_lights": true,
+            "shots": [
+                {"name": "ei_impuls_pass", "vehicle": "en57-1120ra", "view": "rig", "from": [4.0, 0.6, 110], "anchor": "ground", "fov": 42, "look": [0, 1.6, 0], "pre_roll": 0.3, "duration": 7.5, "at": 505.0},
+                {"name": "ei_impuls_nose", "vehicle": "en57-1120ra", "view": "rig", "from": [2.0, 1.6, 22], "to": [2.4, 1.8, 17], "fov": 38, "look": [0, 1.8, 8], "pre_roll": 0.4, "duration": 3.5},
+                {"name": "ei_impuls_crane", "vehicle": "en57-1120ra", "view": "rig", "from": [7, 1.2, 28], "to": [10, 8, 40], "fov": 32, "look": [0, 1.5, 0], "pre_roll": 0.4, "duration": 4.5}
             ]
         },
         {
@@ -103,7 +108,7 @@
             ]
         },
         {
-            "name": "hero_eve", "scenery": "baltyk_euro2012.scn", "cab_lights": true, "fog": {"density": 0.45, "distance": 400.0},
+            "name": "hero_eve", "scenery": "baltyk_euro2012.scn", "start": "ep09-018", "replace": {"ep09-018": {"vehicle": "dynamic/pkp/vectron_v1/wariant_2n", "livery": "EU46-511"}}, "cab_lights": true, "fog": {"density": 0.45, "distance": 400.0},
             "shots": [
                 {"name": "he_sweep", "vehicle": "ep09-018", "view": "rig", "from": [-3.5, 1.0, 17.4], "to": [3.5, 1.0, 17.4], "fov": 28, "look": [0, 1.7, 8.4], "pre_roll": 0.5, "duration": 7.0, "at": 25.0},
                 {"name": "he_lamp", "vehicle": "ep09-018", "view": "rig", "from": [1.9, 1.15, 11.600000000000001], "to": [1.1, 1.45, 10.4], "fov": 22, "look": [0.8, 1.5, 8.4], "pre_roll": 0.5, "duration": 6.0},

@@ -55,11 +55,9 @@ const WEATHERS: Dictionary[String, SimulationServer.Weather] = {
 ## The cab's light switches a take's "cab_lights" turns on in a cab shot: the instruments' and the
 ## dashboard's, as a driver has them at night - the cab light itself stays off
 const CAB_LIGHT_CONTROLS: Array[StringName] = [
-    LegacyCabinCabLights.INSTRUMENT_LIGHT, LegacyCabinCabLights.DASHBOARD_LIGHT,
+    MaszynaCabinCabLights.INSTRUMENT_LIGHT, MaszynaCabinCabLights.DASHBOARD_LIGHT,
 ]
 
-## The trainsets as the scenery declares them
-const DECLARED_TRAINSET: Array[MaszynaDynamicData] = []
 
 # The rig shot shown, empty with none; its train's first vehicle on the way it runs, whether that
 # vehicle runs tail first, where it was when the shot began and the seconds since
@@ -74,16 +72,6 @@ var _focused: Camera3D
 var _driven: RID
 # Seconds of the take since its scenery was loaded
 var _elapsed: float = 0.0
-
-
-## Before _ready(): the original's driver thinks for the drivers a scenery declares, as in the
-## game (game.gd)
-func _enter_tree() -> void:
-    DriverServer.implementation_register(SceneryInstancer.DRIVER_IMPLEMENTATION, MaszynaLegacyAIDriver.new())
-
-
-func _exit_tree() -> void:
-    DriverServer.implementation_unregister(SceneryInstancer.DRIVER_IMPLEMENTATION)
 
 
 func _ready() -> void:
@@ -101,7 +89,16 @@ func _ready() -> void:
         return
     SimulationServer.simulation_unpause()
     SimulationServer.simulation_reset_speed()
-    await %World.load_scenery(take["scenery"], DECLARED_TRAINSET)
+    # a take's "scenery" is a .scn of the game directory - a "$" one too, which the provider's list
+    # leaves out
+    var scenery: SceneryInfo = SceneryInfo.new()
+    scenery.provider = MaszynaSceneryProvider.NAME
+    scenery.id = take["scenery"]
+    # a take's "start": the vehicle the player starts in, as the scenery selector gives one - the
+    # world's first vehicle may be a car, which has no cab to start in
+    await %World.load_scenery(
+        scenery, _replaced_trainset(scenery, take.get("replace", {})), take.get("start", "")
+    )
     # after the scenery's own declarations, which its load applies
     if take.has("time_of_day"):
         SimulationServer.time_of_day = take["time_of_day"]
@@ -226,7 +223,7 @@ func _show_rig(shot: Dictionary, vehicle: RID) -> void:
             vehicle, end, RailVehicleController.COUPLING_FLAG_COUPLER)[0]
         if (VehicleServer.vehicle_get_position(last) - VehicleServer.vehicle_get_position(_rig_vehicle)).dot(way) > 0.0:
             _rig_vehicle = last
-    _rig_reversed = RailVehicleServer.vehicle_get_transform(_rig_vehicle).basis.z.dot(way) > 0.0
+    _rig_reversed = VehicleServer.vehicle_get_transform(_rig_vehicle).basis.z.dot(way) > 0.0
     # a train standing has no way: ahead is where its driver's cab looks
     if way.is_zero_approx():
         _rig_reversed = RailVehicleServer.cabin_get_kind(RailVehicleServer.vehicle_get_driver_cabin(
@@ -240,7 +237,7 @@ func _show_rig(shot: Dictionary, vehicle: RID) -> void:
 
 ## The rig's vehicle as the rig's points are given: x to the right of the way it runs, y up, -z ahead
 func _travel_frame() -> Transform3D:
-    var body: Transform3D = RailVehicleServer.vehicle_get_transform(_rig_vehicle)
+    var body: Transform3D = VehicleServer.vehicle_get_transform(_rig_vehicle)
     var ahead: Vector3 = body.basis.z.normalized() if _rig_reversed else -body.basis.z.normalized()
     var up: Vector3 = body.basis.y.normalized()
     return Transform3D(Basis(ahead.cross(up), up, -ahead), body.origin)
@@ -249,6 +246,32 @@ func _travel_frame() -> Transform3D:
 ## A rig's point of SHOTS_FILE - metres to the right, up and ahead of the vehicle's middle
 func _rig_point(values: Array) -> Vector3:
     return Vector3(values[0], values[1], -values[2])
+
+
+## The trainset of the vehicle a take's "replace" names ({id: {"vehicle", "livery"}}) with that
+## vehicle swapped for another of the catalogue, as the scenery selector changes one: its id, place,
+## direction and crew stay, so the shots find it by its id still. Empty - the trainsets as the
+## scenery declares them - without one
+func _replaced_trainset(scenery: SceneryInfo, replace: Dictionary) -> Array[TrainsetMemberData]:
+    var trainset: Array[TrainsetMemberData] = []
+    if not replace:
+        return trainset
+    var provider: SceneryProvider = instance_from_id(SceneryServer.provider_get(scenery.provider)) as SceneryProvider
+    for declared: TrainsetData in provider.describe(scenery).trainsets:
+        if not declared.members.any(func(member: TrainsetMemberData) -> bool:
+                return replace.has(member.vehicle.vehicle_id)):
+            continue
+        for member: TrainsetMemberData in declared.members:
+            var copy: TrainsetMemberData = member.duplicate() as TrainsetMemberData
+            copy.vehicle = member.vehicle.duplicate() as VehicleData
+            if replace.has(copy.vehicle.vehicle_id):
+                var chosen: Dictionary = replace[copy.vehicle.vehicle_id]
+                copy.vehicle.vehicle = chosen["vehicle"]
+                copy.vehicle.livery = chosen["livery"]
+                copy.vehicle.name = chosen["livery"]
+            trainset.append(copy)
+        return trainset
+    return trainset
 
 
 ## A take's "drive": after its "after" seconds the vehicle's driver is let go and the master
@@ -268,14 +291,14 @@ func _drive(drive: Dictionary) -> void:
 
 
 ## The alerter and the cab signal of the vehicle driven answered as its driver did (the AI
-## driver's own step, MaszynaLegacyDriverHints), or they would brake the train
+## driver's own step, MaszynaDriverHints), or they would brake the train
 func _acknowledge_alerter() -> void:
     var security: RailVehicleSecuritySystem = RailVehicleServer.vehicle_component_get(
         _driven, RailVehicleComponentType.COMPONENT_SECURITY) as RailVehicleSecuritySystem
     if not security or not security.get_blinking():
         return
     var cabin: RID = RailVehicleServer.vehicle_get_driver_cabin(_driven)
-    for control: StringName in [MaszynaLegacyDriverHints.SECURITY_RESET, MaszynaLegacyDriverHints.CABSIGNAL_RESET]:
+    for control: StringName in [MaszynaDriverHints.SECURITY_RESET, MaszynaDriverHints.CABSIGNAL_RESET]:
         if CabinSystem.has_control(cabin, control):
             CabinSystem.act(cabin, control, &"hold")
             CabinSystem.act(cabin, control, &"release")

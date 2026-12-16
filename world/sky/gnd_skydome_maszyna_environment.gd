@@ -153,8 +153,8 @@ func _process(delta: float) -> void:
 ## own target the same way (player.gd's own catch-up, bounded by _follow_jump_distance): anchoring
 ## the sun's shadow cascades to that vehicle's own position removes the travel term 0009's
 ## hysteresis margin could only buy time against, for as long as either camera is on
-## (godot-patches/0010-local-directional-shadow-cascade-anchor.patch) - the free view keeps reading
-## the plain camera frustum centroid, as every view did before 0010 existed.
+## (godot-reloaded's patches/0010-local-directional-shadow-cascade-anchor.patch) - the free view
+## keeps reading the plain camera frustum centroid, as every view did before 0010 existed.
 ## camera_get_target() is PlayerCameraServer's FOLLOW target only - it is never set on entering
 ## CABIN mode (PlayerCameraServer.cpp's camera_set_mode(), _on_player_vehicle_entered()), so the
 ## driven vehicle is read from PlayerServer.player_get_vehicle() there instead.

@@ -4,7 +4,7 @@ extends MaszynaGutTest
 const LOG_PATH: String = "user://test_game_play_log/gameplay.log"
 const GAMEPLAY_LOGGER: String = "gameplay"
 const LOG_HANDLER: String = "test_game_play_log"
-## A gameplay log line's fields: time, simulation time, kind, subject, details
+## A gameplay log line's fields: time, simulation time (the file handler's), kind, subject, details
 const COLUMN_KIND: int = 2
 const COLUMN_DETAILS: int = 4
 ## An EN57's motor car: its main switch and its pantographs, and cabs the player can sit in
@@ -44,10 +44,14 @@ func test_a_repeated_command_is_counted_on_one_line() -> void:
     assert_eq(lines.size(), 4, "a dragged lever should be one line, the next command another: %s" % lines)
     var dragged: PackedStringArray = _fields(lines[1])
     assert_eq(dragged[COLUMN_KIND], "command")
-    assert_eq(Array(dragged.slice(COLUMN_DETAILS, COLUMN_DETAILS + 4)), ["brake_level_set", "p1=0.1", "p2=<null>", "repeats=3"])
+    assert_eq(Array(dragged.slice(COLUMN_DETAILS, COLUMN_DETAILS + 3)), ["brake_level_set", "p1=0.1", "p2=<null>"])
+    assert_true(dragged[COLUMN_DETAILS + 3].begins_with("at="), "the line should say when the first one came")
+    assert_eq(dragged[COLUMN_DETAILS + 4], "repeats=3")
     assert_eq(dragged[-1], "last=0.3,<null>", "the line should end with the last values")
-    assert_eq(Array(_fields(lines[2]).slice(COLUMN_DETAILS)), ["converter", "p1=true", "p2=<null>"],
+    var single: PackedStringArray = _fields(lines[2])
+    assert_eq(Array(single.slice(COLUMN_DETAILS, COLUMN_DETAILS + 3)), ["converter", "p1=true", "p2=<null>"],
             "a single command should stand as it came")
+    assert_eq(single.size(), COLUMN_DETAILS + 4, "a single command should end with when it came: %s" % single)
 
 
 func test_the_persons_made_renamed_and_freed_are_named() -> void:
@@ -94,8 +98,10 @@ func test_a_line_below_the_handlers_level_is_left_out() -> void:
 
     # the player's line came before the level was raised, the scenery left after it
     var lines: PackedStringArray = _read_lines()
-    assert_eq(lines[-1], "a warning line", "the warning should reach the file, not what came after it")
-    assert_does_not_have(lines, "an info line", "the info line should be left out")
+    assert_eq(" ".join(_fields(lines[-1]).slice(COLUMN_KIND)), "a warning line",
+            "the warning should reach the file, not what came after it")
+    assert_false(FileAccess.get_file_as_string(LOG_PATH).contains("an info line"),
+            "the info line should be left out")
 
 
 ## reports#16: a main switch that tripped and the pantograph that lost the wire before it left

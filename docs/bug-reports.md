@@ -121,7 +121,8 @@ and the report, and to publishing them on GitHub".
 
 From the scenery's start (`GamePlayLogRecorder`, to the loggers `gameplay`, `scenario` and `ai`), one
 line per happening: `<time> <simulation time> <kind> <subject>
-<details>`, the subject a name and its RID (`SN61-02#2`), the details `key=value`:
+<details>` - the times those the log file was written at (`GameLogFileHandler`, every line of
+the three files), the subject a name and its RID (`SN61-02#2`), the details `key=value`:
 
 ```
 07:16:42 0.000 player marcin#3 present
@@ -133,8 +134,8 @@ line per happening: `<time> <simulation time> <kind> <subject>
 07:16:45 2.904 ai SN61-02#812 role=observer vehicle=SN61-02#2 cab=rear
 07:16:45 2.904 player marcin#3 entered vehicle=SN61-02#2 cab=rear role=driver
 07:17:20 37.640 player Marcin#3 renamed previous=marcin
-07:17:33 50.281 command SN61-02#2 direction_increase p1=<null> p2=<null>
-07:17:49 66.631 command SN61-02#2 local_brake_set p1=0.016 p2=<null> repeats=60 until=67.631 last=1.0,<null>
+07:17:34 51.284 command SN61-02#2 direction_increase p1=<null> p2=<null> at=50.281
+07:17:51 68.640 command SN61-02#2 local_brake_set p1=0.016 p2=<null> at=66.631 repeats=60 until=67.631 last=1.0,<null>
 07:21:45 108.186 event wylacz_wilis_hi activator=SP42-260
 08:16:58 1758.119 scenery left
 ```
@@ -147,7 +148,8 @@ line per happening: `<time> <simulation time> <kind> <subject>
 * `vehicle` - `created` (in the simulation from its configuration on) or `freed`;
 * `trainset` - the vehicles coupled together, in their order, whenever they change;
 * `command` - a command to a vehicle (it carries no sender): to the player's vehicle in
-  `gameplay.log`, to any other in `ai.log`; a command repeated without a pause is one line with
+  `gameplay.log`, to any other in `ai.log`, written once another comes or it has not come again for a
+  second - `at=` is the simulation time it came at; a command repeated without a pause is one line with
   `repeats=`, the last one's `until=` simulation time and `last=` values; the brake shares an
   induction motor trainset's ED/EP blending sends its vehicles (`ed_brake_blending`,
   `ep_brake_blending`) are left out - the simulation's own, every frame while it brakes;
@@ -156,7 +158,11 @@ line per happening: `<time> <simulation time> <kind> <subject>
 * `scenery left` when the player leaves the scenery, `game closed` when the game quits with it
   running - the last line of `gameplay.log` either way.
 
-`ai.log` also has the AI drivers' orders (`MaszynaAIDriver`, at DEBUG).
+`ai.log` also has the AI drivers' orders (`MaszynaAIDriver`, at DEBUG), and their uncoupling:
+a `disconnect <vehicle>` line per update of it (the driver's state; while pressing the buffers,
+the vehicle uncoupled, its neighbour and the `distance=` between their couplers) and a
+`press <vehicle>` line per push (`force=` against `pressing_force=`, `increased=` when the power
+went up).
 
 ### `snapshot.json`
 

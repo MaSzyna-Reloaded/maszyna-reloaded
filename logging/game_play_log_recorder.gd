@@ -11,7 +11,8 @@ extends Node
 ## handlers as they come, not into memory (the log files, game.gd), so a session of
 ## any length goes with a problem report. A command repeated without a pause - a lever dragged with
 ## the mouse, a key held - is one line: the first one, its count and the last one's time and
-## values, written once the command has not come again for REPEAT_GAP_MSEC.
+## values, written once the command has not come again for REPEAT_GAP_MSEC - so a command's line
+## carries the simulation time it came at (at=), the time of the file handler being its writing's.
 
 ## A command coming this soon after the same one [ms of real time] is counted on its line
 const REPEAT_GAP_MSEC: int = 1000
@@ -25,13 +26,14 @@ const CABIN_PREFIX: String = "RAIL_VEHICLE_CABIN_"
 const CONTACT_LOSS_PREFIX: String = "PANTOGRAPH_CONTACT_LOSS_"
 const DERAIL_CAUSE_PREFIX: String = "DERAIL_CAUSE_"
 
-## Lines: "<time> <simulation time> <kind> <subject> <details>", the subject a name and
+## Lines: "<kind> <subject> <details>", after the time and simulation time the log file handler
+## writes each line at (GameLogFileHandler); the subject a name and
 ## its RID ("SN61-02#2"), the details key=value:
 ##   player|ai|person <name#rid> present|created|freed|attached|renamed previous=<name>
 ##       |entered vehicle=<name#rid> cab=<front|rear|machine> role=<driver|observer>
 ##       |left vehicle= cab=|moved vehicle= cab= from_vehicle= from_cab=|role=<role> vehicle= cab=
 ##   vehicle <name#rid> created|freed;  trainset <first#rid> vehicles=<name#rid>,...
-##   command <name#rid> <command> p1=<p1> p2=<p2> [repeats=<n> until=<simulation time> last=<p1>,<p2>]
+##   command <name#rid> <command> p1=<p1> p2=<p2> at=<simulation time> [repeats=<n> until=<simulation time> last=<p1>,<p2>]
 ##   main_switch <name#rid> opened cause=<no_voltage|overvoltage|ground_fault|overload|switched_off>
 ##   pantograph <name#rid> lost index=<0|1> cause=<not_reaching|no_wire|dead_wire> track=<name> along=<m>
 ##   vehicle <name#rid> derailed cause=<no_rail|curve|wide_gauge|track_category|collision> track=<name> along=<m>
@@ -169,7 +171,7 @@ func _on_vehicle_command_received(vehicle_rid: RID, command: String, p1: Variant
         _repeated_vehicle = vehicle_rid
         _repeated_command = command
         _repeated_line = _entry("command", _named(vehicle_rid, VehicleServer.vehicle_get_id(vehicle_rid)),
-                "%s p1=%s p2=%s" % [command, p1, p2])
+                "%s p1=%s p2=%s at=%.3f" % [command, p1, p2, SimulationServer.simulation_get_time()])
         _repeats = 1
     _repeated_msec = now
     # started once, not by every command: the AI's commands come by the thousand
@@ -343,11 +345,9 @@ func _named(rid: RID, name: String) -> String:
     return "%s#%d" % [name, rid.get_id()]
 
 
-## A line: "<time> <simulation time> <kind> <subject> <details>", one space between
+## A line: "<kind> <subject> <details>", one space between; the times are the file handler's
 func _entry(kind: String, subject: String, details: String) -> String:
-    return ("%s %.3f %s %s %s" % [
-        Time.get_time_string_from_system(), SimulationServer.simulation_get_time(), kind, subject, details
-    ]).strip_edges()
+    return ("%s %s %s" % [kind, subject, details]).strip_edges()
 
 
 ## The command being counted goes to the log, and the next one starts a line of its own

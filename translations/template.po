@@ -2726,3 +2726,6 @@ msgstr ""
 
 msgid "Deactivate cabin"
 msgstr ""
+
+msgid "R%d"
+msgstr ""

@@ -2377,3 +2377,6 @@ msgstr "用司机室内的开关升起受电弓 B"
 
 msgid "Lower pantograph B with the switch in the cab"
 msgstr "用司机室内的开关降下受电弓 B"
+
+msgid "R%d"
+msgstr "R%d"

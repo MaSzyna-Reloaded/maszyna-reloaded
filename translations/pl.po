@@ -2726,3 +2726,6 @@ msgstr "Aktywować kabinę"
 
 msgid "Deactivate cabin"
 msgstr "Deaktywować kabinę"
+
+msgid "R%d"
+msgstr "R%d"

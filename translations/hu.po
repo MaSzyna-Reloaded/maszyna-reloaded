@@ -2377,3 +2377,6 @@ msgstr "B áramszedő felengedése a vezetőfülke kapcsolójával"
 
 msgid "Lower pantograph B with the switch in the cab"
 msgstr "B áramszedő leeresztése a vezetőfülke kapcsolójával"
+
+msgid "R%d"
+msgstr "R%d"

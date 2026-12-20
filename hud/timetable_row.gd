@@ -70,6 +70,10 @@ func show_entry(run:RID, entry:int, place:Place, velocity:float) -> void:
         marks.append(tr("Change of direction"))
     %Facilities.text = " · ".join(marks)
     %Facilities.visible = not marks.is_empty()
+    # the radio channel in force at the station: the timetable's from the entry on
+    var channel:int = StationServer.timetable_entry_get_radio_channel(timetable, entry)
+    %RadioChannel.text = tr("R%d") % channel
+    %RadioChip.visible = not channel == StationServer.NO_RADIO_CHANNEL
     %Speed.text = "%d" % velocity
     %SpeedChip.visible = velocity > 0.0
     var arrival:float = TrainRun.arrival(run, entry)

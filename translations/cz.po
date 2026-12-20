@@ -2377,3 +2377,6 @@ msgstr "Zvednout pantograf B přepínačem v kabině"
 
 msgid "Lower pantograph B with the switch in the cab"
 msgstr "Spustit pantograf B přepínačem v kabině"
+
+msgid "R%d"
+msgstr "R%d"

@@ -100,10 +100,14 @@ func _follow_trainset() -> void:
         if known and StationServer.timetable_get_required_mass(timetable) > 0.0:
             details.append(tr("%d t, actual %d t") % [StationServer.timetable_get_required_mass(timetable),
                     roundi(RailVehicleServer.trainset_get_mass(StationServer.run_get_trainset(_run)) / KILOGRAMS_PER_TONNE)])
+        # the required braking on a line of its own, below the locomotive and the mass
+        var lines:PackedStringArray = []
+        if details.size() > 0:
+            lines.append("  ·  ".join(details))
         if known and StationServer.timetable_get_required_brake_ratio(timetable) > 0.0:
-            details.append(tr("required braking %d%%") % StationServer.timetable_get_required_brake_ratio(timetable))
-        %Details.text = "  ·  ".join(details)
-        %Details.visible = details.size() > 0
+            lines.append(tr("required braking %d%%") % StationServer.timetable_get_required_brake_ratio(timetable))
+        %Details.text = "\n".join(lines)
+        %Details.visible = lines.size() > 0
         var count:int = StationServer.timetable_get_entry_count(timetable) if known else 0
         # a timetable of no stations is only the train's speed limit (mtable.cpp:279)
         var speed_limit:float = StationServer.timetable_get_speed_limit(timetable) if known else 0.0

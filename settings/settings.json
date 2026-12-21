@@ -61,14 +61,6 @@
                     ]
                 },
                 {
-                    "title": "Motion blur",
-                    "store": "user",
-                    "section": "render",
-                    "key": "motion_blur_enabled",
-                    "type": "bool",
-                    "default": true
-                },
-                {
                     "title": "Multisample anti-aliasing",
                     "store": "user",
                     "section": "render",
@@ -348,54 +340,6 @@
                     "default": 0.12,
                     "advanced": true,
                     "depends_on": "film_grain_enabled"
-                },
-                {
-                    "title": "Motion blur intensity",
-                    "store": "user",
-                    "section": "render",
-                    "key": "motion_blur_intensity",
-                    "type": "float",
-                    "hint": "range",
-                    "hint_string": "0,1,0.01",
-                    "default": 0.5,
-                    "advanced": true,
-                    "depends_on": "motion_blur_enabled"
-                },
-                {
-                    "title": "Object motion blur intensity",
-                    "store": "user",
-                    "section": "render",
-                    "key": "motion_blur_object_multiplier",
-                    "type": "float",
-                    "hint": "range",
-                    "hint_string": "0,2,0.01",
-                    "default": 0.5,
-                    "advanced": true,
-                    "depends_on": "motion_blur_enabled"
-                },
-                {
-                    "title": "Camera movement motion blur intensity",
-                    "store": "user",
-                    "section": "render",
-                    "key": "motion_blur_camera_movement_multiplier",
-                    "type": "float",
-                    "hint": "range",
-                    "hint_string": "0,1,0.01",
-                    "default": 0.3,
-                    "advanced": true,
-                    "depends_on": "motion_blur_enabled"
-                },
-                {
-                    "title": "Camera rotation motion blur intensity",
-                    "store": "user",
-                    "section": "render",
-                    "key": "motion_blur_camera_rotation_multiplier",
-                    "type": "float",
-                    "hint": "range",
-                    "hint_string": "0,1,0.01",
-                    "default": 0.0,
-                    "advanced": true,
-                    "depends_on": "motion_blur_enabled"
                 },
                 {
                     "title": "Shadow texture quality",
@@ -1491,7 +1435,6 @@
                     "ssr_enabled": false,
                     "volumetric_fog_enabled": false,
                     "glow_enabled": false,
-                    "motion_blur_enabled": false,
                     "film_grain_enabled": false
                 },
                 "project_settings": {
@@ -1543,7 +1486,6 @@
                     "ssr_enabled": false,
                     "volumetric_fog_enabled": true,
                     "glow_enabled": true,
-                    "motion_blur_enabled": true,
                     "film_grain_enabled": false
                 },
                 "project_settings": {
@@ -1595,7 +1537,6 @@
                     "ssr_enabled": true,
                     "volumetric_fog_enabled": true,
                     "glow_enabled": true,
-                    "motion_blur_enabled": true,
                     "film_grain_enabled": false
                 },
                 "project_settings": {
@@ -1647,7 +1588,6 @@
                     "ssr_enabled": true,
                     "volumetric_fog_enabled": true,
                     "glow_enabled": true,
-                    "motion_blur_enabled": true,
                     "film_grain_enabled": false
                 },
                 "project_settings": {
@@ -1699,7 +1639,6 @@
                     "ssr_enabled": true,
                     "volumetric_fog_enabled": true,
                     "glow_enabled": true,
-                    "motion_blur_enabled": true,
                     "film_grain_enabled": true
                 },
                 "project_settings": {

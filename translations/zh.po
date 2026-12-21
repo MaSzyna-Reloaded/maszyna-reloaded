@@ -1769,21 +1769,6 @@ msgstr "胶片颗粒"
 msgid "Film grain intensity"
 msgstr "胶片颗粒强度"
 
-msgid "Motion blur"
-msgstr "运动模糊"
-
-msgid "Motion blur intensity"
-msgstr "运动模糊强度"
-
-msgid "Object motion blur intensity"
-msgstr "物体运动模糊强度"
-
-msgid "Camera movement motion blur intensity"
-msgstr "摄像机移动模糊强度"
-
-msgid "Camera rotation motion blur intensity"
-msgstr "摄像机旋转模糊强度"
-
 msgid "Vertical sync"
 msgstr "垂直同步"
 

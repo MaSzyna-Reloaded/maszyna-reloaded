@@ -1769,21 +1769,6 @@ msgstr "Filmové zrno"
 msgid "Film grain intensity"
 msgstr "Intenzita filmového zrna"
 
-msgid "Motion blur"
-msgstr "Rozmazání pohybu"
-
-msgid "Motion blur intensity"
-msgstr "Intenzita rozmazání pohybu"
-
-msgid "Object motion blur intensity"
-msgstr "Intenzita rozmazání pohybu objektů"
-
-msgid "Camera movement motion blur intensity"
-msgstr "Intenzita rozmazání pohybu kamery"
-
-msgid "Camera rotation motion blur intensity"
-msgstr "Intenzita rozmazání otáčení kamery"
-
 msgid "Vertical sync"
 msgstr "Vertikální synchronizace"
 

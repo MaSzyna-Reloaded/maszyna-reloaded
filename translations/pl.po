@@ -1784,21 +1784,6 @@ msgstr "Ziarno filmowe"
 msgid "Film grain intensity"
 msgstr "Intensywność ziarna filmowego"
 
-msgid "Motion blur"
-msgstr "Rozmycie ruchu"
-
-msgid "Motion blur intensity"
-msgstr "Intensywność rozmycia ruchu"
-
-msgid "Object motion blur intensity"
-msgstr "Intensywność rozmycia ruchu obiektów"
-
-msgid "Camera movement motion blur intensity"
-msgstr "Intensywność rozmycia ruchu kamery"
-
-msgid "Camera rotation motion blur intensity"
-msgstr "Intensywność rozmycia obrotu kamery"
-
 msgid "Vertical sync"
 msgstr "Synchronizacja pionowa"
 

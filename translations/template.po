@@ -1784,21 +1784,6 @@ msgstr ""
 msgid "Film grain intensity"
 msgstr ""
 
-msgid "Motion blur"
-msgstr ""
-
-msgid "Motion blur intensity"
-msgstr ""
-
-msgid "Object motion blur intensity"
-msgstr ""
-
-msgid "Camera movement motion blur intensity"
-msgstr ""
-
-msgid "Camera rotation motion blur intensity"
-msgstr ""
-
 msgid "Vertical sync"
 msgstr ""
 

@@ -11,7 +11,8 @@ extends Control
 ## reads at its init take effect on the next start (setting_row.gd). The window (UIWindow) keeps
 ## the keys and the mouse to itself.
 ##
-## settings.json lists "sections", each with a "title" and its "settings". A setting has a "title",
+## settings.json lists "sections", each with a "title" and its "settings"; the plugins add their own
+## through UserSettings (UserSettingsProvider), a section of a title the file has adding its settings to it. A setting has a "title",
 ## a "store" ("project": "key" is the full name of a project setting; "user": "section" and "key"
 ## of UserSettings), a "type" ("bool", "int", "float", "String" - a text typed into a field), a
 ## "default" for a "user" one (a project setting has the project's own: SettingRow.get_default_value())
@@ -34,14 +35,26 @@ extends Control
 ## by section and key) are chosen above every section, at the top of the window (SettingPreset):
 ## every value of the chosen one is set at once and shown on every page (apply_preset()).
 ##
+## A section with "runtime_plugins" in place of its "settings" holds a switch for each plugin the
+## game found in user://plugins/ (RuntimePluginServer.plugin_get_list()), the player's choice kept in
+## UserSettings, section "plugins", a key per plugin's directory; a switch takes effect at the next start.
+##
+## A section with a "repeat_group" besides its "settings" has the group's settings once for each of
+## the things the section counts - monitors, say: "count_section" and "count_key" name the setting of
+## the section that says how many, "section_template" the UserSettings section of each ("%d" its
+## number from 0) and "instance_title" the name of each ("%d" its number from 1), put before the
+## title of every setting. The rows of every instance up to the count's largest are there; one beyond
+## the count set is unavailable.
+##
 ## A section with an "input_group" in place of its "settings" holds the keys of the input actions
 ## of that group (InputBindings.GROUPS), a row each (setting_input.gd): the player's binding of an
 ## action is in effect at once, saved and discarded as any setting. A keyboard preset chosen above
 ## any key section sets the keys of every key section at once.
 
-const DEFINITION: JSON = preload("settings.json")
 const PAGE: PackedScene = preload("settings_page.tscn")
 const TOGGLE: PackedScene = preload("setting_toggle.tscn")
+## A plugin's switch, with its info button
+const PLUGIN: PackedScene = preload("setting_plugin.tscn")
 const SLIDER: PackedScene = preload("setting_slider.tscn")
 const OPTION: PackedScene = preload("setting_option.tscn")
 const RESOLUTION: PackedScene = preload("setting_resolution.tscn")
@@ -96,12 +109,15 @@ func _ready() -> void:
     UserSettings.config_changed.connect(_update_restart_note)
     _apply_graphics()
     var notes: PackedStringArray = []
+    # the game's settings (settings.json) with the sections the plugins added to them - those taken at
+    # run time (RuntimePluginServer) too, whose library registers its own as it is loaded
+    var sections: Array = UserSettings.get_declarations()["sections"]
     # a key row names the section of an action in conflict with its own, any section's
     var group_titles: Dictionary[String, String] = {}
-    for section: Dictionary in DEFINITION.data["sections"]:
+    for section: Dictionary in sections:
         if section.has("input_group"):
             group_titles[section["input_group"]] = section["title"]
-    for section: Dictionary in DEFINITION.data["sections"]:
+    for section: Dictionary in sections:
         var settings: Array = section.get("settings", [])
         # a key section: a row per action of the group, its value the action's events
         if section.has("input_group"):
@@ -114,6 +130,40 @@ func _ready() -> void:
                     "type": "input",
                     "default": InputBindings.get_default_events(action),
                 })
+        # a plugins section: a switch per plugin found, one that cannot be turned on saying why
+        if section.get("runtime_plugins", false):
+            for plugin: Dictionary in RuntimePluginServer.plugin_get_list():
+                var title: String = "%s %s" % [plugin["name"], plugin["version"]]
+                if plugin["reasons"]:
+                    title += " (%s)" % ", ".join(plugin["reasons"])
+                settings.append({
+                    "title": title,
+                    "store": "user",
+                    "section": RuntimePluginServer.plugin_get_settings_section(),
+                    "key": plugin["dir_name"],
+                    "type": "bool",
+                    "hint": "plugin",
+                    "plugin": plugin,
+                    "default": false,
+                    "restart_required": true,
+                })
+        # a repeat group: the group's settings once for each instance the count can reach
+        if section.has("repeat_group"):
+            var group: Dictionary = section["repeat_group"]
+            var count_setting: Dictionary = settings.filter(
+                func(setting: Dictionary) -> bool: return setting["key"] == group["count_key"]
+            )[0]
+            var most: int = int(count_setting["hint_string"].split(",")[1])
+            for instance: int in most:
+                for group_setting: Dictionary in group["settings"]:
+                    var instance_setting: Dictionary = group_setting.duplicate()
+                    instance_setting["title"] = "%s: %s" % [group["instance_title"] % (instance + 1), group_setting["title"]]
+                    instance_setting["store"] = "user"
+                    instance_setting["section"] = group["section_template"] % instance
+                    instance_setting["instance"] = instance
+                    instance_setting["count_key"] = group["count_key"]
+                    instance_setting["row_id"] = "%s#%d" % [group_setting["key"], instance]
+                    settings.append(instance_setting)
         var page: SettingsPage = PAGE.instantiate()
         page.sounds = sounds
         page.visible = false
@@ -127,7 +177,8 @@ func _ready() -> void:
         var rows: Dictionary[String, SettingRow] = {}
         for setting: Dictionary in settings:
             var row: SettingRow = (
-                TOGGLE if setting["type"] == "bool"
+                PLUGIN if setting.get("hint") == "plugin"
+                else TOGGLE if setting["type"] == "bool"
                 else INPUT if setting["type"] == "input"
                 else SLIDER if setting.get("hint") == "range"
                 else RESOLUTION if setting.get("hint") == "resolution"
@@ -148,14 +199,23 @@ func _ready() -> void:
                 page.add_advanced_row(row)
             else:
                 page.add_row(row)
-            rows[row.key] = row
+            rows[setting.get("row_id", row.key)] = row
+            if row is SettingPlugin:
+                row.plugin = setting["plugin"]
+                row.info_requested.connect(show_plugin_info.bind(row))
             if row is SettingGameDir:
                 row.game_dir_chosen.connect(choose_game_dir.bind(row))
             if row is SettingInput:
                 row.group_titles = group_titles
                 _input_rows.append(row)
         for setting: Dictionary in settings:
-            var row: SettingRow = rows[setting["key"]]
+            var row: SettingRow = rows[setting.get("row_id", setting["key"])]
+            # an instance beyond the first is available while the count reaches it
+            if setting.get("instance", 0) > 0:
+                var count_row: SettingRow = rows[setting["count_key"]]
+                row.disabling_rows.append(count_row)
+                row.disabling_values = range(1, setting["instance"] + 1)
+                count_row.affected_rows.append(row)
             for excluded: String in setting.get("excludes", []):
                 rows[excluded].excluding_rows.append(row)
                 row.affected_rows.append(rows[excluded])
@@ -290,6 +350,33 @@ func focus_section_list() -> void:
     %ActionsSection.release_section_focus()
     %ActionButtons.release_button_focus()
     %SectionList.grab_section_focus()
+
+
+## Everything a plugin says of itself - what its manifest holds, where it stands and what it
+## requires - in a notice
+func show_plugin_info(row: SettingPlugin) -> void:
+    var plugin: Dictionary = row.plugin
+    var status: String = tr("Off")
+    if plugin["loaded"]:
+        status = tr("Running")
+    elif plugin["reasons"]:
+        status = tr("Cannot be turned on: %s") % "; ".join(plugin["reasons"])
+    elif plugin["enabled"]:
+        status = tr("On, from the next start of the game")
+    var lines: PackedStringArray = []
+    if plugin["description"]:
+        lines.append(plugin["description"])
+        lines.append("")
+    lines.append("%s: %s" % [tr("Version"), plugin["version"]])
+    lines.append("%s: %s" % [tr("Author"), plugin["author"] if plugin["author"] else "-"])
+    lines.append("%s: user://plugins/%s" % [tr("Directory"), plugin["dir_name"]])
+    lines.append("%s: %s" % [tr("Platforms"), ", ".join(plugin["platforms"])])
+    lines.append("%s: %s" % [tr("Status"), status])
+    lines.append("%s:" % tr("Requires") if plugin["requirements"] else "%s: -" % tr("Requires"))
+    %PluginInfoDialog.title = plugin["name"]
+    %PluginInfoDialog.message = "\n".join(lines)
+    %PluginInfoDialog.details = plugin["requirements"]
+    %PluginInfoDialog.ask()
 
 
 func focus_page() -> void:

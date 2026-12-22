@@ -33,6 +33,8 @@ What lives here:
   `DriverImplementation` libmaszyna's `DriverServer` runs for the drivers a scenery declares.
 * **[Problem reports](bug-reports)** - `bug_report/`: what the game sends to the reporting
   endpoint.
+* **[Plugins](plugins)** - `game_component.gd` and the Plugins section of the settings: the
+  plugins a player adds to `user://plugins/`.
 * **Releases** - `make release-linux`, `release-windows` (with the Python runtimes; `-nopython`
   without them), `release-android` and the CI workflow keeping each run's games as its artifacts - a
   pull request's (`maszyna-reloaded-<branch>-<build>`) - and publishing a push on main as the

@@ -1397,6 +1397,10 @@
             "input_group": "UI"
         },
         {
+            "title": "Plugins",
+            "runtime_plugins": true
+        },
+        {
             "title": "Debug",
             "settings": [
                 {

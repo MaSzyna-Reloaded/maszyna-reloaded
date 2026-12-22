@@ -480,6 +480,23 @@ script = ExtResource("18_button")
 intent = 2
 text = "Configure"
 
+[node name="PluginsNotice" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 0
+offset_left = 48.0
+offset_top = 6.0
+mouse_filter = 2
+script = ExtResource("16_chip")
+
+[node name="PluginsLabel" type="Label" parent="PluginsNotice"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.88, 1, 0.8)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
 [node name="DevelopmentNotice" parent="." instance=ExtResource("13_notice")]
 unique_name_in_owner = true
 layout_mode = 1

@@ -38,6 +38,7 @@ static func collect(world: SceneryWorld, started_msec: int, settings_definition:
             "upcoming": upcoming_events(),
         },
         "plugins": plugins(),
+        "runtime_plugins": RuntimePluginServer.dump_state(),
     }
 
 

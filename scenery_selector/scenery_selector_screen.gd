@@ -127,6 +127,7 @@ func _ready() -> void:
     MaszynaGameDirectory.game_dir_changed.connect(list_sceneries)
     MaszynaGameDirectory.game_dir_changed.connect(update_game_dir_warning)
     update_game_dir_warning()
+    update_plugins_notice()
     # without the game's data the development notice says nothing yet - the problem goes first
     if MaszynaGameDirectory.is_game_dir_valid():
         show_development_notice()
@@ -850,6 +851,17 @@ func _format_trainset_note(trainset: TrainsetData) -> String:
 func update_game_dir_warning() -> void:
     %GameDirWarning.visible = not MaszynaGameDirectory.is_game_dir_valid()
     %WarningDir.text = MaszynaGameDirectory.get_game_dir()
+
+
+## The running plugins of other authors than the game's are named, with the risk of running their
+## code - the game's own are no cause for a warning
+func update_plugins_notice() -> void:
+    var names: PackedStringArray = []
+    for plugin: Dictionary in RuntimePluginServer.plugin_get_list():
+        if plugin["loaded"] and not plugin["author"] == GameComponent.OFFICIAL_AUTHOR:
+            names.append(plugin["name"])
+    %PluginsNotice.visible = not names.is_empty()
+    %PluginsLabel.text = tr("Plugins of other authors on: %s. Used at your own risk, no technical support is given for a modded game.") % ", ".join(names)
 
 
 ## The directory was changed in a game, which ended for it - the data is the new one's now

@@ -66,6 +66,8 @@ MaszynaSceneryProvider="*uid://d33kyubri6utw"
 GameWindow="*res://game_window.gd"
 EngineOverrides="*res://engine_overrides.gd"
 InputBindings="*res://input_bindings.gd"
+GameComponent="*res://game_component.gd"
+RuntimePlugins="*res://addons/libreloaded/plugins/runtime_plugins.gd"
 
 [debug]
 

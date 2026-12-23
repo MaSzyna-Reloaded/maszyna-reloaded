@@ -9,17 +9,16 @@ shader_type canvas_item;
 
 global uniform bool reloaded_hdr_output;
 
-uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+#include "res://ui/screen_average.gdshaderinc"
+
 // The background brightness the plate starts to darken at, and where it is darkest
 uniform float bright_from = 0.3;
 uniform float bright_to = 0.8;
 // The plate's alpha over the brightest background, as a multiple of the tile's own
 uniform float bright_alpha_scale = 7.0;
-// The screen's mip level the brightness is read from, softening the plate at a wire's edge
-uniform float background_lod = 2.0;
 
 void fragment() {
-	vec3 background = textureLod(screen_texture, SCREEN_UV, background_lod).rgb;
+	vec3 background = screen_average(SCREEN_UV, SCREEN_PIXEL_SIZE);
 	if (reloaded_hdr_output) {
 		background = clamp(background, vec3(0.0), vec3(1.0));
 		// linear to sRGB, as an ordinary screen holds it

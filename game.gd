@@ -411,6 +411,13 @@ func _on_scenery_loaded(_first_vehicle_id: String) -> void:
             lines.append(tr("Not all elements may be displayed correctly."))
         %MissingFilesNotice.message = "\n\n".join(lines)
         %MissingFilesNotice.ask()
+    # started without Python (the installer's "no Python" shortcut), its cab screens stay blank:
+    # the player is told so, not left to take it for a fault
+    if not PythonScreenServer.runtime_is_enabled():
+        %PythonRuntimeProblem.message = tr(
+            "The game was started without Python (no Python shortcut, --no-python): the cab screens "
+            + "drawn by Python scripts, such as the Vectron's or the EP09's, stay blank.")
+        %PythonRuntimeProblem.ask()
     $GameHud.attach_world(_world)
     _music_tween = create_tween()
     _music_tween.tween_property($Music, "volume_linear", 0.0, MUSIC_FADE_OUT_TIME)

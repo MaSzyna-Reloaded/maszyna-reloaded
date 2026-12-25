@@ -2368,3 +2368,6 @@ msgstr "R%d"
 
 msgid "The game was started without Python (no Python shortcut, --no-python): the cab screens drawn by Python scripts, such as the Vectron's or the EP09's, stay blank."
 msgstr "A játék Python nélkül indult („no Python” parancsikon, --no-python): a Python-szkriptek által rajzolt vezetőfülke-kijelzők, például a Vectronban vagy az EP09-ben, üresek maradnak."
+
+msgid "The game was updated: its caches are being built anew, so this loading takes longer."
+msgstr "A játék frissült: a gyorsítótár újraépül, ezért ez a betöltés tovább tart."

@@ -163,6 +163,15 @@ theme_override_colors/font_color = Color(1, 0.71, 0.28, 1)
 theme_override_font_sizes/font_size = 16
 text = "Still working"
 
+[node name="CacheRebuilding" type="Label" parent="Progress/Rows/Details"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.72, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "The game was updated: its caches are being built anew, so this loading takes longer."
+autowrap_mode = 3
+
 [node name="Detail" type="Label" parent="Progress/Rows/Details"]
 unique_name_in_owner = true
 layout_mode = 2

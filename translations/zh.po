@@ -2365,3 +2365,9 @@ msgstr "用司机室内的开关降下受电弓 B"
 
 msgid "R%d"
 msgstr "R%d"
+
+msgid "The game was started without Python (no Python shortcut, --no-python): the cab screens drawn by Python scripts, such as the Vectron's or the EP09's, stay blank."
+msgstr "游戏在没有 Python 的情况下启动（“no Python”快捷方式，--no-python）：由 Python 脚本绘制的驾驶室屏幕（例如 Vectron 或 EP09 的屏幕）将保持空白。"
+
+msgid "The game was updated: its caches are being built anew, so this loading takes longer."
+msgstr "游戏已更新：缓存正在重新构建，因此本次加载需要更长时间。"

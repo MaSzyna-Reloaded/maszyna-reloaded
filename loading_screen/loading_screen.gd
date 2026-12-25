@@ -15,6 +15,9 @@ const REFERENCE_HEIGHT: float = 1080.0
 var _progress: float = 0.0
 var _started_msec: int = 0
 var _progressed_msec: int = 0
+## The player was told that the caches a new build cleared are built anew - on the session's first
+## load, which builds them
+var _cache_rebuilding_told: bool = false
 
 
 func _ready() -> void:
@@ -47,6 +50,8 @@ func show_loading(display_name: String) -> void:
     %Board.show_progress(0.0, SceneryContentNode.LoadStage.FILES, "")
     %Board.show_elapsed(0)
     %Board.show_stalled(false)
+    %Board.show_cache_rebuilding(GameDataServer.cache_is_cleared_for_build() and not _cache_rebuilding_told)
+    _cache_rebuilding_told = true
     visible = true
     %Clock.start()
 

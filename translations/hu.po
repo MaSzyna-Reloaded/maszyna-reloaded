@@ -2365,3 +2365,6 @@ msgstr "B áramszedő leeresztése a vezetőfülke kapcsolójával"
 
 msgid "R%d"
 msgstr "R%d"
+
+msgid "The game was started without Python (no Python shortcut, --no-python): the cab screens drawn by Python scripts, such as the Vectron's or the EP09's, stay blank."
+msgstr "A játék Python nélkül indult („no Python” parancsikon, --no-python): a Python-szkriptek által rajzolt vezetőfülke-kijelzők, például a Vectronban vagy az EP09-ben, üresek maradnak."

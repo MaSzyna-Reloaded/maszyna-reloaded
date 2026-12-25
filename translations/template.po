@@ -2714,3 +2714,6 @@ msgstr ""
 
 msgid "R%d"
 msgstr ""
+
+msgid "The game was started without Python (no Python shortcut, --no-python): the cab screens drawn by Python scripts, such as the Vectron's or the EP09's, stay blank."
+msgstr ""

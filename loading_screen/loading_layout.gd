@@ -85,6 +85,11 @@ func show_elapsed(seconds: int) -> void:
     %Elapsed.text = tr("Time %d:%02d") % [floori(seconds / 60.0), seconds % 60]
 
 
+## The caches are built anew under this load (a new build cleared them), so it takes longer
+func show_cache_rebuilding(rebuilding: bool) -> void:
+    %CacheRebuilding.visible = rebuilding
+
+
 ## The progress has stood a while, yet the load goes on: a pulsing "still working"
 func show_stalled(stalled: bool) -> void:
     if stalled == %Stalled.visible:

@@ -2368,3 +2368,6 @@ msgstr "R%d"
 
 msgid "The game was started without Python (no Python shortcut, --no-python): the cab screens drawn by Python scripts, such as the Vectron's or the EP09's, stay blank."
 msgstr "Hra byla spuštěna bez Pythonu (zástupce „no Python“, --no-python): obrazovky kabiny kreslené skripty Pythonu, např. ve Vectronu nebo EP09, zůstanou prázdné."
+
+msgid "The game was updated: its caches are being built anew, so this loading takes longer."
+msgstr "Hra byla aktualizována: mezipaměť se vytváří znovu, proto toto načítání potrvá déle."

@@ -99,6 +99,15 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
+    for plugin: Dictionary in RuntimePluginServer.plugin_get_list():
+        print("Plugin %s %s (%s): %s, %s%s" % [
+            plugin["name"],
+            plugin["version"],
+            plugin["dir_path"],
+            "enabled" if plugin["enabled"] else "disabled",
+            "certified" if plugin["signed"] else "not certified",
+            " - cannot be turned on: %s" % "; ".join(plugin["reasons"]) if plugin["reasons"] else "",
+        ])
     UserSettings.config_changed.connect(_apply_music_settings)
     PythonScreenServer.python_runtime_failed.connect(_on_python_runtime_failed)
     # the music starts at the player's settings, not at the scene's level before they are applied -

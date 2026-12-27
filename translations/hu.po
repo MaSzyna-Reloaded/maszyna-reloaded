@@ -2371,3 +2371,33 @@ msgstr "A játék Python nélkül indult („no Python” parancsikon, --no-pyth
 
 msgid "The game was updated: its caches are being built anew, so this loading takes longer."
 msgstr "A játék frissült: a gyorsítótár újraépül, ezért ez a betöltés tovább tart."
+
+msgid "Plugins"
+msgstr "Bővítmények"
+
+msgid "Plugin information"
+msgstr "A bővítmény adatai"
+
+msgid "Version"
+msgstr "Verzió"
+
+msgid "Author"
+msgstr "Szerző"
+
+msgid "Directory"
+msgstr "Könyvtár"
+
+msgid "Requires"
+msgstr "Igényli"
+
+msgid "Enabled plugins are not certified by MaSzyna: Reloaded. Use at your own risk, no technical support is given for a modded game"
+msgstr "A bekapcsolt bővítményeket a MaSzyna: Reloaded nem hitelesítette. Használatuk saját felelősségre történik, módosított játékhoz nem biztosítunk technikai támogatást"
+
+msgid "Plugin found in several directories"
+msgstr "A bővítmény több könyvtárban is megtalálható"
+
+msgid "The plugin was found in several directories. It is loaded from the first of them:"
+msgstr "A bővítményt több könyvtárban is megtalálták. Az elsőből töltődik be:"
+
+msgid "<Builtin>"
+msgstr "<Beépített>"

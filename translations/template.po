@@ -2719,4 +2719,33 @@ msgid "The game was started without Python (no Python shortcut, --no-python): th
 msgstr ""
 
 msgid "The game was updated: its caches are being built anew, so this loading takes longer."
+
+msgid "Plugins"
+msgstr ""
+
+msgid "Plugin information"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Author"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "Requires"
+msgstr ""
+
+msgid "Enabled plugins are not certified by MaSzyna: Reloaded. Use at your own risk, no technical support is given for a modded game"
+msgstr ""
+
+msgid "Plugin found in several directories"
+msgstr ""
+
+msgid "The plugin was found in several directories. It is loaded from the first of them:"
+msgstr ""
+
+msgid "<Builtin>"
 msgstr ""

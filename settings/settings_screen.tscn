@@ -122,6 +122,12 @@ confirm_text = "Restart"
 back_text = "Later"
 confirm_intent = 2
 
+[node name="PluginInfoDialog" parent="SettingsWindow" instance=ExtResource("6_dialog")]
+unique_name_in_owner = true
+title = "Plugin"
+confirm_text = "OK"
+confirm_intent = 0
+
 [connection signal="close_requested" from="SettingsWindow" to="." method="ask_save_or_discard"]
 [connection signal="window_input" from="SettingsWindow" to="." method="_on_settings_window_window_input"]
 [connection signal="activated" from="SettingsWindow/Frame/Layout/Body/Content/SectionList" to="." method="focus_page"]

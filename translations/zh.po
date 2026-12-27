@@ -2371,3 +2371,33 @@ msgstr "游戏在没有 Python 的情况下启动（“no Python”快捷方式�
 
 msgid "The game was updated: its caches are being built anew, so this loading takes longer."
 msgstr "游戏已更新：缓存正在重新构建，因此本次加载需要更长时间。"
+
+msgid "Plugins"
+msgstr "插件"
+
+msgid "Plugin information"
+msgstr "插件信息"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Author"
+msgstr "作者"
+
+msgid "Directory"
+msgstr "目录"
+
+msgid "Requires"
+msgstr "需要"
+
+msgid "Enabled plugins are not certified by MaSzyna: Reloaded. Use at your own risk, no technical support is given for a modded game"
+msgstr "已启用的插件未经 MaSzyna: Reloaded 认证。使用风险自负,不为修改过的游戏提供技术支持"
+
+msgid "Plugin found in several directories"
+msgstr "在多个目录中找到该插件"
+
+msgid "The plugin was found in several directories. It is loaded from the first of them:"
+msgstr "在多个目录中找到了该插件。将从其中第一个加载:"
+
+msgid "<Builtin>"
+msgstr "<内置>"
